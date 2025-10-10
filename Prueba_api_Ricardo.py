@@ -1,6 +1,6 @@
 import requests
 
-API_KEY = "7570b366241421fdb3b2d704cfc39b59"
+API_KEY = "4520aec7d7f6c29947098345d758e916"
 AFFILIATION_ID = "3965"
 
 url = "https://api.elsevier.com/content/search/scopus"
