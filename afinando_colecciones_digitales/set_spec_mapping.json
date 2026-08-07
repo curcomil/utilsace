@@ -1,0 +1,1594 @@
+[
+    {
+        "coleccion": {
+            "name_collection": "Archivo Histórico de la Provincia del Santo Evangelio de México",
+            "setspec_collection": "archivo_historico_de_la_provincia_del_santo_evangelio_de_mexico"
+        },
+        "subcolecciones": [
+            {
+                "name_subcollection": "Documentos",
+                "setspec_subcollection": "documentos"
+            },
+            {
+                "name_subcollection": "Libros",
+                "setspec_subcollection": "libros"
+            }
+        ]
+    },
+    {
+        "coleccion": {
+            "name_collection": "Archivo Miguel Covarrubias",
+            "setspec_collection": "archivo_miguel_covarrubias"
+        },
+        "subcolecciones": [
+            {
+                "name_subcollection": "Abstracto Decorativo - Recortes",
+                "setspec_subcollection": "abstracto_decorativo_recortes"
+            },
+            {
+                "name_subcollection": "África: Batouala - Bocetos, dibujos, y recortes",
+                "setspec_subcollection": "africa_batouala_bocetos_dibujos_y_recortes"
+            },
+            {
+                "name_subcollection": "África: Costa de Marfil, Ashtant, Dan, Pahooin, Bakota e Ibo I - Fotografías",
+                "setspec_subcollection": "africa_costa_de_marfil_ashtant_dan_pahooin_bakota_e_ibo_i_fotografias"
+            },
+            {
+                "name_subcollection": "África: Costa de Marfil, Ashtant, Dan, Pahooin, Bakota e Ibo II - Fotografías",
+                "setspec_subcollection": "africa_costa_de_marfil_ashtant_dan_pahooin_bakota_e_ibo_ii_fotografias"
+            },
+            {
+                "name_subcollection": "África: Culturas I - Bocetos, notas y recortes",
+                "setspec_subcollection": "africa_culturas_i_bocetos_notas_y_recortes"
+            },
+            {
+                "name_subcollection": "África: Culturas II - Bocetos, notas y recortes",
+                "setspec_subcollection": "africa_culturas_ii_bocetos_notas_y_recortes"
+            },
+            {
+                "name_subcollection": "África: Infa, Benin, Yorunga - Fotografías y recortes",
+                "setspec_subcollection": "africa_infa_benin_yorunga_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "África: Ornamentos, mapas, dibujos y simbología",
+                "setspec_subcollection": "africa_ornamentos_mapas_dibujos_y_simbologia"
+            },
+            {
+                "name_subcollection": "África: Sudán, Nigeria, Congo, Camerún, Sierra Leona - Bocetos",
+                "setspec_subcollection": "africa_sudan_nigeria_congo_camerun_sierra_leona_bocetos"
+            },
+            {
+                "name_subcollection": "África - Dibujos",
+                "setspec_subcollection": "africa_dibujos"
+            },
+            {
+                "name_subcollection": "África - Fotografías",
+                "setspec_subcollection": "africa_fotografias"
+            },
+            {
+                "name_subcollection": "Amazon Carib Arawak - Documentos y recortes",
+                "setspec_subcollection": "amazon_carib_arawak_documentos_y_recortes"
+            },
+            {
+                "name_subcollection": "Amazon Carib Arawak - Fotografías",
+                "setspec_subcollection": "amazon_carib_arawak_fotografias"
+            },
+            {
+                "name_subcollection": "Animales de América - Dibujos y recortes",
+                "setspec_subcollection": "animales_de_america_dibujos_y_recortes"
+            },
+            {
+                "name_subcollection": "Animales - Dibujos",
+                "setspec_subcollection": "animales_dibujos"
+            },
+            {
+                "name_subcollection": "Antonio Ruiz - Fotografías",
+                "setspec_subcollection": "antonio_ruiz_fotografias"
+            },
+            {
+                "name_subcollection": "Antropología: Sudamérica - Dibujos, fotografías, mapas y recortes",
+                "setspec_subcollection": "antropologia_sudamerica_dibujos_fotografias_mapas_y_recortes"
+            },
+            {
+                "name_subcollection": "Arqueología: Jalisco - Fotografías",
+                "setspec_subcollection": "arqueologia_jalisco_fotografias"
+            },
+            {
+                "name_subcollection": "Arqueología: México I - Fotografías",
+                "setspec_subcollection": "arqueologia_mexico_i_fotografias"
+            },
+            {
+                "name_subcollection": "Arqueología: Sureste de Estados Unidos - Dibujos, documentos y fotografías",
+                "setspec_subcollection": "arqueologia_sureste_de_estados_unidos_dibujos_documentos_y_fotografias"
+            },
+            {
+                "name_subcollection": "Arqueología - Dibujos y notas",
+                "setspec_subcollection": "arqueologia_dibujos_y_notas"
+            },
+            {
+                "name_subcollection": "Arqueología Mexicana I - Dibujos, fotografías, notas y recortes",
+                "setspec_subcollection": "arqueologia_mexicana_i_dibujos_fotografias_notas_y_recortes"
+            },
+            {
+                "name_subcollection": "Arqueología Mexicana II - Dibujos, fotografías, notas y recortes",
+                "setspec_subcollection": "arqueologia_mexicana_ii_dibujos_fotografias_notas_y_recortes"
+            },
+            {
+                "name_subcollection": "Arquitectura: México - Fotografías",
+                "setspec_subcollection": "arquitectura_mexico_fotografias"
+            },
+            {
+                "name_subcollection": "Arquitectura: México - Notas y recortes",
+                "setspec_subcollection": "arquitectura_mexico_notas_y_recortes"
+            },
+            {
+                "name_subcollection": "Arquitectura: Michoacán, Chupícuaro - Documentos y recortes",
+                "setspec_subcollection": "arquitectura_michoacan_chupicuaro_documentos_y_recortes"
+            },
+            {
+                "name_subcollection": "Arquitectura: Yucatán - Dibujos, fotografías y recortes",
+                "setspec_subcollection": "arquitectura_yucatan_dibujos_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "Arquitectura Maya Antigua I - Dibujos, fotografías y recortes",
+                "setspec_subcollection": "arquitectura_maya_antigua_i_dibujos_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "Arquitectura Maya Antigua II - Dibujos, fotografías, mapas y recortes",
+                "setspec_subcollection": "arquitectura_maya_antigua_ii_dibujos_fotografias_mapas_y_recortes"
+            },
+            {
+                "name_subcollection": "Arte Europeo Antiguo I - Fotografías y recortes",
+                "setspec_subcollection": "arte_europeo_antiguo_i_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "Arte Mexicano: Colonial - Dibujos y fotografías",
+                "setspec_subcollection": "arte_mexicano_colonial_dibujos_y_fotografias"
+            },
+            {
+                "name_subcollection": "Arte Mexicano: Contemporáneo - Documentos, fotografías y recortes",
+                "setspec_subcollection": "arte_mexicano_contemporaneo_documentos_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "Arte Moderno Mexicano - Recortes",
+                "setspec_subcollection": "arte_moderno_mexicano_recortes"
+            },
+            {
+                "name_subcollection": "Artes Teatrales: Mei Lan Fang - Dibujos, fotografías y recortes",
+                "setspec_subcollection": "artes_teatrales_mei_lan_fang_dibujos_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "Australia: Nueva Guinea - Fotografías y recortes",
+                "setspec_subcollection": "australia_nueva_guinea_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "Australia - Fotografías y recortes",
+                "setspec_subcollection": "australia_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "Aztecas - Dibujos y fotografías",
+                "setspec_subcollection": "aztecas_dibujos_y_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Ancianos - Fotografías",
+                "setspec_subcollection": "bali_ancianos_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Árboles - Fotografías",
+                "setspec_subcollection": "bali_arboles_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Arqueología - Fotografías",
+                "setspec_subcollection": "bali_arqueologia_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Botes - Fotografías",
+                "setspec_subcollection": "bali_botes_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Cremaciones I - Fotografías",
+                "setspec_subcollection": "bali_cremaciones_i_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Danzas I - Fotografías",
+                "setspec_subcollection": "bali_danzas_i_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Danzas II - Fotografías",
+                "setspec_subcollection": "bali_danzas_ii_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Danzas III - Fotografías",
+                "setspec_subcollection": "bali_danzas_iii_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Danzas IV - Fotografías",
+                "setspec_subcollection": "bali_danzas_iv_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Danzas IX - Fotografías",
+                "setspec_subcollection": "bali_danzas_ix_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Gente I - Fotografías",
+                "setspec_subcollection": "bali_gente_i_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Gente II - Fotografías",
+                "setspec_subcollection": "bali_gente_ii_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Gente trabajando - Fotografías",
+                "setspec_subcollection": "bali_gente_trabajando_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Miguel y Rosa Covarrubias - Dibujos y fotografías",
+                "setspec_subcollection": "bali_miguel_y_rosa_covarrubias_dibujos_y_fotografias"
+            },
+            {
+                "name_subcollection": "Bali: Miguel y Rosa Covarrubias - Fotografías",
+                "setspec_subcollection": "bali_miguel_y_rosa_covarrubias_fotografias"
+            },
+            {
+                "name_subcollection": "Bali - Caricaturas y recortes",
+                "setspec_subcollection": "bali_caricaturas_y_recortes"
+            },
+            {
+                "name_subcollection": "Ballet Walters Nicks Co I - Fotografías y negativos",
+                "setspec_subcollection": "ballet_walters_nicks_co_i_fotografias_y_negativos"
+            },
+            {
+                "name_subcollection": "Bernal Díaz Prescott - Dibujos",
+                "setspec_subcollection": "bernal_diaz_prescott_dibujos"
+            },
+            {
+                "name_subcollection": "Bocetos: Lugares",
+                "setspec_subcollection": "bocetos_lugares"
+            },
+            {
+                "name_subcollection": "Caricaturas: Personajes Históricos",
+                "setspec_subcollection": "caricaturas_personajes_historicos"
+            },
+            {
+                "name_subcollection": "Caricaturas - Fotografías",
+                "setspec_subcollection": "caricaturas_fotografias"
+            },
+            {
+                "name_subcollection": "Caricaturas I",
+                "setspec_subcollection": "caricaturas_i"
+            },
+            {
+                "name_subcollection": "Caricaturas II",
+                "setspec_subcollection": "caricaturas_ii"
+            },
+            {
+                "name_subcollection": "Caricaturas III",
+                "setspec_subcollection": "caricaturas_iii"
+            },
+            {
+                "name_subcollection": "Centroamérica y Sudamérica - Fotografías, notas y recortes",
+                "setspec_subcollection": "centroamerica_y_sudamerica_fotografias_notas_y_recortes"
+            },
+            {
+                "name_subcollection": "Cerro de las Mesas, Veracruz - Dibujos, fotografías y recortes",
+                "setspec_subcollection": "cerro_de_las_mesas_veracruz_dibujos_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "China: Danza Popular I - Fotografías, notas y recortes",
+                "setspec_subcollection": "china_danza_popular_i_fotografias_notas_y_recortes"
+            },
+            {
+                "name_subcollection": "China - Dibujos",
+                "setspec_subcollection": "china_dibujos"
+            },
+            {
+                "name_subcollection": "Chulpa Inca - Dibujos, documentos, fotografías y recortes",
+                "setspec_subcollection": "chulpa_inca_dibujos_documentos_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "Cinematografía: México - Fotografías",
+                "setspec_subcollection": "cinematografia_mexico_fotografias"
+            },
+            {
+                "name_subcollection": "Colima - Dibujos y fotografías",
+                "setspec_subcollection": "colima_dibujos_y_fotografias"
+            },
+            {
+                "name_subcollection": "Correspondencia K",
+                "setspec_subcollection": "correspondencia_k"
+            },
+            {
+                "name_subcollection": "Costa del Golfo: Cerámica - Dibujos, fotografías y notas",
+                "setspec_subcollection": "costa_del_golfo_ceramica_dibujos_fotografias_y_notas"
+            },
+            {
+                "name_subcollection": "Costa del Golfo: Monumentos Estilo del Tajín - Bocetos",
+                "setspec_subcollection": "costa_del_golfo_monumentos_estilo_del_tajin_bocetos"
+            },
+            {
+                "name_subcollection": "Culturas Indígenas Americanas - Notas",
+                "setspec_subcollection": "culturas_indigenas_americanas_notas"
+            },
+            {
+                "name_subcollection": "Danza Regional: México - Dibujos, notas y recortes",
+                "setspec_subcollection": "danza_regional_mexico_dibujos_notas_y_recortes"
+            },
+            {
+                "name_subcollection": "Diego Rivera - Fotografías",
+                "setspec_subcollection": "diego_rivera_fotografias"
+            },
+            {
+                "name_subcollection": "Exposición UDLAP: Carpeta I - Caricaturas, fotografías y notas",
+                "setspec_subcollection": "exposicion_udlap_carpeta_i_caricaturas_fotografias_y_notas"
+            },
+            {
+                "name_subcollection": "Exposición UDLAP: Carpeta II - Caricaturas, fotografías y notas",
+                "setspec_subcollection": "exposicion_udlap_carpeta_ii_caricaturas_fotografias_y_notas"
+            },
+            {
+                "name_subcollection": "Exposición UDLAP: Carpeta III - Caricaturas, fotografías y notas",
+                "setspec_subcollection": "exposicion_udlap_carpeta_iii_caricaturas_fotografias_y_notas"
+            },
+            {
+                "name_subcollection": "Exposición UDLAP: Carpeta IV - Caricaturas, fotografías y notas",
+                "setspec_subcollection": "exposicion_udlap_carpeta_iv_caricaturas_fotografias_y_notas"
+            },
+            {
+                "name_subcollection": "Frida Kahlo Rivera - Fotografías y recortes",
+                "setspec_subcollection": "frida_kahlo_rivera_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "Ilustraciones: Impossible Interviews and others - Recortes",
+                "setspec_subcollection": "ilustraciones_impossible_interviews_and_others_recortes"
+            },
+            {
+                "name_subcollection": "Indígenas I - Fotografías",
+                "setspec_subcollection": "indigenas_i_fotografias"
+            },
+            {
+                "name_subcollection": "Indígenas III - Fotografías",
+                "setspec_subcollection": "indigenas_iii_fotografias"
+            },
+            {
+                "name_subcollection": "Mesopotamia - Bocetos, fotografías y textos",
+                "setspec_subcollection": "mesopotamia_bocetos_fotografias_y_textos"
+            },
+            {
+                "name_subcollection": "Miguel Covarrubias II - Fotografías personales",
+                "setspec_subcollection": "miguel_covarrubias_ii_fotografias_personales"
+            },
+            {
+                "name_subcollection": "Miguel y Rosa Covarrubias I - Fotografías",
+                "setspec_subcollection": "miguel_y_rosa_covarrubias_i_fotografias"
+            },
+            {
+                "name_subcollection": "Nayarit - Dibujos, fotografías y recortes",
+                "setspec_subcollection": "nayarit_dibujos_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "Olmecas - Dibujos, fotografías y recortes",
+                "setspec_subcollection": "olmecas_dibujos_fotografias_y_recortes"
+            },
+            {
+                "name_subcollection": "Rosa Covarrubias I - Fotografías",
+                "setspec_subcollection": "rosa_covarrubias_i_fotografias"
+            },
+            {
+                "name_subcollection": "Rosa Covarrubias II - Fotografías",
+                "setspec_subcollection": "rosa_covarrubias_ii_fotografias"
+            },
+            {
+                "name_subcollection": "Rosa Covarrubias IV - Fotografías",
+                "setspec_subcollection": "rosa_covarrubias_iv_fotografias"
+            },
+            {
+                "name_subcollection": "Rosa Covarrubias V - Fotografías",
+                "setspec_subcollection": "rosa_covarrubias_v_fotografias"
+            },
+            {
+                "name_subcollection": "Rosa Covarrubias VI - Fotografías",
+                "setspec_subcollection": "rosa_covarrubias_vi_fotografias"
+            },
+            {
+                "name_subcollection": "Rosa Covarrubias VII - Fotografías",
+                "setspec_subcollection": "rosa_covarrubias_vii_fotografias"
+            },
+            {
+                "name_subcollection": "Teotihuacán, Xochicalco I - Fotografías",
+                "setspec_subcollection": "teotihuacan_xochicalco_i_fotografias"
+            },
+            {
+                "name_subcollection": "Tlatilco: Cerámica - Dibujos, fotografías y notas",
+                "setspec_subcollection": "tlatilco_ceramica_dibujos_fotografias_y_notas"
+            }
+        ]
+    },
+    {
+        "coleccion": {
+            "name_collection": "Biblioteca Franciscana",
+            "setspec_collection": "biblioteca_franciscana"
+        },
+        "subcolecciones": [
+            {
+                "name_subcollection": "San Andrés Calpan",
+                "setspec_subcollection": "san_andres_calpan"
+            },
+            {
+                "name_subcollection": "San Francisco Puebla",
+                "setspec_subcollection": "san_francisco_puebla"
+            },
+            {
+                "name_subcollection": "San Gabriel Cholula",
+                "setspec_subcollection": "san_gabriel_cholula"
+            },
+            {
+                "name_subcollection": "San José de Gracia Orizaba",
+                "setspec_subcollection": "san_jose_de_gracia_orizaba"
+            },
+            {
+                "name_subcollection": "San Juan Bautista Coyoacán",
+                "setspec_subcollection": "san_juan_bautista_coyoacan"
+            },
+            {
+                "name_subcollection": "Santa Úrsula Coapa",
+                "setspec_subcollection": "santa_ursula_coapa"
+            }
+        ]
+    },
+    {
+        "coleccion": {
+            "name_collection": "Exposiciones Virtuales",
+            "setspec_collection": "exposiciones_virtuales"
+        },
+        "subcolecciones": [
+            {
+                "name_subcollection": "Biblioteca Franciscana, resiliencia: testimonio de una reconstrucción",
+                "setspec_subcollection": "biblioteca_franciscana_resiliencia_testimonio_de_una_reconstruccion"
+            },
+            {
+                "name_subcollection": "Conquistadores y Frailes: perspectivas distintas de la conquista",
+                "setspec_subcollection": "conquistadores_y_frailes_perspectivas_distintas_de_la_conquista"
+            },
+            {
+                "name_subcollection": "Educación, ilustración y musas del arte. México, siglo XIX",
+                "setspec_subcollection": "educacion_ilustracion_y_musas_del_arte_mexico_siglo_xix"
+            },
+            {
+                "name_subcollection": "Ex libris, una marca de propiedad de los libros: del heráldico al caligráfico",
+                "setspec_subcollection": "ex_libris_una_marca_de_propiedad_de_los_libros_del_heraldico_al_caligrafico"
+            },
+            {
+                "name_subcollection": "Instantes de la memoria, Biblioteca UDLAP",
+                "setspec_subcollection": "instantes_de_la_memoria_biblioteca_udlap"
+            },
+            {
+                "name_subcollection": "Libros bilingües y multilingües: historia y usos",
+                "setspec_subcollection": "libros_bilingues_y_multilingues_historia_y_usos"
+            },
+            {
+                "name_subcollection": "Marcas tipográficas: las huellas de antiguos impresores",
+                "setspec_subcollection": "marcas_tipograficas_las_huellas_de_antiguos_impresores"
+            },
+            {
+                "name_subcollection": "Navegantes infinitos: del cielo al papel",
+                "setspec_subcollection": "navegantes_infinitos_del_cielo_al_papel"
+            },
+            {
+                "name_subcollection": "Propiedad y uso: ex libris, marcas de fuego, sellos y anotaciones manuscritas en la Biblioteca Franciscana",
+                "setspec_subcollection": "propiedad_y_uso_ex_libris_marcas_de_fuego_sellos_y_anotaciones_manuscritas_en_la_biblioteca_franciscana"
+            },
+            {
+                "name_subcollection": "Repertorio de manuscritos antiguos",
+                "setspec_subcollection": "repertorio_de_manuscritos_antiguos"
+            },
+            {
+                "name_subcollection": "Rescate del Portal de Peregrinos",
+                "setspec_subcollection": "rescate_del_portal_de_peregrinos"
+            },
+            {
+                "name_subcollection": "Rutas y territorios: cartografía histórica",
+                "setspec_subcollection": "rutas_y_territorios_cartografia_historica"
+            },
+            {
+                "name_subcollection": "Sobre un campo blanco. Las formas de lo impreso en  el libro antiguo mexicano",
+                "setspec_subcollection": "sobre_un_campo_blanco_las_formas_de_lo_impreso_en_el_libro_antiguo_mexicano"
+            }
+        ]
+    },
+    {
+        "coleccion": {
+            "name_collection": "Colección Juan de Palafox y Mendoza",
+            "setspec_collection": "coleccion_juan_de_palafox_y_mendoza"
+        },
+        "subcolecciones": [
+            {
+                "name_subcollection": "General",
+                "setspec_subcollection": "general"
+            }
+        ]
+    },
+    {
+        "coleccion": {
+            "name_collection": "Periódicos Universitarios",
+            "setspec_collection": "periodicos_universitarios"
+        },
+        "subcolecciones": [
+            {
+                "name_subcollection": "El Conquistador de Mexico City College",
+                "setspec_subcollection": "el_conquistador_de_mexico_city_college"
+            },
+            {
+                "name_subcollection": "El Grito de Mexico City College",
+                "setspec_subcollection": "el_grito_de_mexico_city_college"
+            },
+            {
+                "name_subcollection": "Mexico City Collegian",
+                "setspec_subcollection": "mexico_city_collegian"
+            },
+            {
+                "name_subcollection": "University of the Americas Collegian",
+                "setspec_subcollection": "university_of_the_americas_collegian"
+            },
+            {
+                "name_subcollection": "The Collegian",
+                "setspec_subcollection": "the_collegian"
+            }
+        ]
+    },
+    {
+        "coleccion": {
+            "name_collection": "Sala de Archivo y Colecciones Especiales",
+            "setspec_collection": "sala_de_archivo_y_colecciones_especiales"
+        },
+        "subcolecciones": [
+            {
+                "name_subcollection": "Documentos",
+                "setspec_subcollection": "documentos"
+            },
+            {
+                "name_subcollection": "Fondo Antiguo",
+                "setspec_subcollection": "fondo_antiguo"
+            },
+            {
+                "name_subcollection": "Fondo Histórico",
+                "setspec_subcollection": "fondo_historico"
+            },
+            {
+                "name_subcollection": "Fondo Moderno",
+                "setspec_subcollection": "fondo_moderno"
+            }
+        ]
+    },
+    {
+        "coleccion": {
+            "name_collection": "Archivo Porfirio Díaz Telegramas 1910",
+            "setspec_collection": "archivo_porfirio_diaz_telegramas_1910"
+        },
+        "subcolecciones": [
+            {
+                "name_subcollection": "Luz, Verdad y Justicia",
+                "setspec_subcollection": "luz_verdad_y_justicia"
+            },
+            {
+                "name_subcollection": "Abastos",
+                "setspec_subcollection": "abastos"
+            },
+            {
+                "name_subcollection": "Abuso de Autoridad",
+                "setspec_subcollection": "abuso_de_autoridad"
+            },
+            {
+                "name_subcollection": "Abuso de autoridad",
+                "setspec_subcollection": "abuso_de_autoridad"
+            },
+            {
+                "name_subcollection": "Accidentes",
+                "setspec_subcollection": "accidentes"
+            },
+            {
+                "name_subcollection": "Aclaraciones",
+                "setspec_subcollection": "aclaraciones"
+            },
+            {
+                "name_subcollection": "Acusaciones",
+                "setspec_subcollection": "acusaciones"
+            },
+            {
+                "name_subcollection": "Adhesiones",
+                "setspec_subcollection": "adhesiones"
+            },
+            {
+                "name_subcollection": "Administración",
+                "setspec_subcollection": "administracion"
+            },
+            {
+                "name_subcollection": "Agitación",
+                "setspec_subcollection": "agitacion"
+            },
+            {
+                "name_subcollection": "Agradecimientos",
+                "setspec_subcollection": "agradecimientos"
+            },
+            {
+                "name_subcollection": "Agradecimientos familiares",
+                "setspec_subcollection": "agradecimientos_familiares"
+            },
+            {
+                "name_subcollection": "Agricultura",
+                "setspec_subcollection": "agricultura"
+            },
+            {
+                "name_subcollection": "Agua",
+                "setspec_subcollection": "agua"
+            },
+            {
+                "name_subcollection": "Agua potable",
+                "setspec_subcollection": "agua_potable"
+            },
+            {
+                "name_subcollection": "Amenazas",
+                "setspec_subcollection": "amenazas"
+            },
+            {
+                "name_subcollection": "Aministía",
+                "setspec_subcollection": "aministia"
+            },
+            {
+                "name_subcollection": "Amnistía",
+                "setspec_subcollection": "amnistia"
+            },
+            {
+                "name_subcollection": "Amparos",
+                "setspec_subcollection": "amparos"
+            },
+            {
+                "name_subcollection": "Animales",
+                "setspec_subcollection": "animales"
+            },
+            {
+                "name_subcollection": "Antireeleccionistas",
+                "setspec_subcollection": "antireeleccionistas"
+            },
+            {
+                "name_subcollection": "Aprehensiones",
+                "setspec_subcollection": "aprehensiones"
+            },
+            {
+                "name_subcollection": "Armas",
+                "setspec_subcollection": "armas"
+            },
+            {
+                "name_subcollection": "Asaltos",
+                "setspec_subcollection": "asaltos"
+            },
+            {
+                "name_subcollection": "Asesinatos",
+                "setspec_subcollection": "asesinatos"
+            },
+            {
+                "name_subcollection": "Asuntos financieros",
+                "setspec_subcollection": "asuntos_financieros"
+            },
+            {
+                "name_subcollection": "Asuntos judiciales",
+                "setspec_subcollection": "asuntos_judiciales"
+            },
+            {
+                "name_subcollection": "Asuntos laborales",
+                "setspec_subcollection": "asuntos_laborales"
+            },
+            {
+                "name_subcollection": "Asuntos militares",
+                "setspec_subcollection": "asuntos_militares"
+            },
+            {
+                "name_subcollection": "Audiencias",
+                "setspec_subcollection": "audiencias"
+            },
+            {
+                "name_subcollection": "Ayuda Económica",
+                "setspec_subcollection": "ayuda_economica"
+            },
+            {
+                "name_subcollection": "Ayuda económica",
+                "setspec_subcollection": "ayuda_economica"
+            },
+            {
+                "name_subcollection": "Ayuntamientos",
+                "setspec_subcollection": "ayuntamientos"
+            },
+            {
+                "name_subcollection": "A. Ignacio Bravo",
+                "setspec_subcollection": "a_ignacio_bravo"
+            },
+            {
+                "name_subcollection": "Bancos",
+                "setspec_subcollection": "bancos"
+            },
+            {
+                "name_subcollection": "Bandidos",
+                "setspec_subcollection": "bandidos"
+            },
+            {
+                "name_subcollection": "Bandoleros",
+                "setspec_subcollection": "bandoleros"
+            },
+            {
+                "name_subcollection": "Campañas",
+                "setspec_subcollection": "campanas"
+            },
+            {
+                "name_subcollection": "Campañas militares",
+                "setspec_subcollection": "campanas_militares"
+            },
+            {
+                "name_subcollection": "Campañas políticas",
+                "setspec_subcollection": "campanas_politicas"
+            },
+            {
+                "name_subcollection": "Candidatos",
+                "setspec_subcollection": "candidatos"
+            },
+            {
+                "name_subcollection": "candidatos",
+                "setspec_subcollection": "candidatos"
+            },
+            {
+                "name_subcollection": "Carreteras",
+                "setspec_subcollection": "carreteras"
+            },
+            {
+                "name_subcollection": "Carretera",
+                "setspec_subcollection": "carretera"
+            },
+            {
+                "name_subcollection": "Central Jaliscience",
+                "setspec_subcollection": "central_jaliscience"
+            },
+            {
+                "name_subcollection": "Ceremonias cívicas",
+                "setspec_subcollection": "ceremonias_civicas"
+            },
+            {
+                "name_subcollection": "Chemax (Yuc.:Mpio.)",
+                "setspec_subcollection": "chemax_yuc_mpio"
+            },
+            {
+                "name_subcollection": "Chihuahua (Edo.)",
+                "setspec_subcollection": "chihuahua_edo"
+            },
+            {
+                "name_subcollection": "Círculos Políticos",
+                "setspec_subcollection": "circulos_politicos"
+            },
+            {
+                "name_subcollection": "Claves (Telegramas)",
+                "setspec_subcollection": "claves_telegramas"
+            },
+            {
+                "name_subcollection": "Claves (telegramas)",
+                "setspec_subcollection": "claves_telegramas"
+            },
+            {
+                "name_subcollection": "Colocaciones",
+                "setspec_subcollection": "colocaciones"
+            },
+            {
+                "name_subcollection": "Colonización",
+                "setspec_subcollection": "colonizacion"
+            },
+            {
+                "name_subcollection": "Comerciantes",
+                "setspec_subcollection": "comerciantes"
+            },
+            {
+                "name_subcollection": "Compras",
+                "setspec_subcollection": "compras"
+            },
+            {
+                "name_subcollection": "Congreso Constitucional",
+                "setspec_subcollection": "congreso_constitucional"
+            },
+            {
+                "name_subcollection": "Consignaciones",
+                "setspec_subcollection": "consignaciones"
+            },
+            {
+                "name_subcollection": "Conspiraciones",
+                "setspec_subcollection": "conspiraciones"
+            },
+            {
+                "name_subcollection": "Construcción",
+                "setspec_subcollection": "construccion"
+            },
+            {
+                "name_subcollection": "Cónsules",
+                "setspec_subcollection": "consules"
+            },
+            {
+                "name_subcollection": "Correspondencia",
+                "setspec_subcollection": "correspondencia"
+            },
+            {
+                "name_subcollection": "Corrupción",
+                "setspec_subcollection": "corrupcion"
+            },
+            {
+                "name_subcollection": "Decomiso",
+                "setspec_subcollection": "decomiso"
+            },
+            {
+                "name_subcollection": "Decretos",
+                "setspec_subcollection": "decretos"
+            },
+            {
+                "name_subcollection": "Demandas",
+                "setspec_subcollection": "demandas"
+            },
+            {
+                "name_subcollection": "Demandas judiciales",
+                "setspec_subcollection": "demandas_judiciales"
+            },
+            {
+                "name_subcollection": "Demandas (Judiciales)",
+                "setspec_subcollection": "demandas_judiciales"
+            },
+            {
+                "name_subcollection": "Denuncias",
+                "setspec_subcollection": "denuncias"
+            },
+            {
+                "name_subcollection": "Despedidas",
+                "setspec_subcollection": "despedidas"
+            },
+            {
+                "name_subcollection": "Despojo",
+                "setspec_subcollection": "despojo"
+            },
+            {
+                "name_subcollection": "Deudas personales",
+                "setspec_subcollection": "deudas_personales"
+            },
+            {
+                "name_subcollection": "Deutshe Bank",
+                "setspec_subcollection": "deutshe_bank"
+            },
+            {
+                "name_subcollection": "Diputados",
+                "setspec_subcollection": "diputados"
+            },
+            {
+                "name_subcollection": "Educación",
+                "setspec_subcollection": "educacion"
+            },
+            {
+                "name_subcollection": "Ejecuciones",
+                "setspec_subcollection": "ejecuciones"
+            },
+            {
+                "name_subcollection": "Elecciones",
+                "setspec_subcollection": "elecciones"
+            },
+            {
+                "name_subcollection": "Embajadores",
+                "setspec_subcollection": "embajadores"
+            },
+            {
+                "name_subcollection": "Empleados",
+                "setspec_subcollection": "empleados"
+            },
+            {
+                "name_subcollection": "Empleados (Gobierno)",
+                "setspec_subcollection": "empleados_gobierno"
+            },
+            {
+                "name_subcollection": "Empleo",
+                "setspec_subcollection": "empleo"
+            },
+            {
+                "name_subcollection": "Empresas",
+                "setspec_subcollection": "empresas"
+            },
+            {
+                "name_subcollection": "Enfermedades",
+                "setspec_subcollection": "enfermedades"
+            },
+            {
+                "name_subcollection": "Envíos",
+                "setspec_subcollection": "envios"
+            },
+            {
+                "name_subcollection": "Envios",
+                "setspec_subcollection": "envios"
+            },
+            {
+                "name_subcollection": "Esteban Arechiga",
+                "setspec_subcollection": "esteban_arechiga"
+            },
+            {
+                "name_subcollection": "Excarcelaciones",
+                "setspec_subcollection": "excarcelaciones"
+            },
+            {
+                "name_subcollection": "Excarcelamientos",
+                "setspec_subcollection": "excarcelamientos"
+            },
+            {
+                "name_subcollection": "Expropiaciones",
+                "setspec_subcollection": "expropiaciones"
+            },
+            {
+                "name_subcollection": "Fallecimientos",
+                "setspec_subcollection": "fallecimientos"
+            },
+            {
+                "name_subcollection": "Familiares",
+                "setspec_subcollection": "familiares"
+            },
+            {
+                "name_subcollection": "Felicitaciones",
+                "setspec_subcollection": "felicitaciones"
+            },
+            {
+                "name_subcollection": "Ferrocarriles",
+                "setspec_subcollection": "ferrocarriles"
+            },
+            {
+                "name_subcollection": "Ferrocarril",
+                "setspec_subcollection": "ferrocarril"
+            },
+            {
+                "name_subcollection": "Ferrocarril Sur Pacífico",
+                "setspec_subcollection": "ferrocarril_sur_pacifico"
+            },
+            {
+                "name_subcollection": "Finanzas públicas",
+                "setspec_subcollection": "finanzas_publicas"
+            },
+            {
+                "name_subcollection": "Francisco Ignacio Madero 1873-1913",
+                "setspec_subcollection": "francisco_ignacio_madero_1873_1913"
+            },
+            {
+                "name_subcollection": "Francisco Indalecio Madero 1873-1913",
+                "setspec_subcollection": "francisco_indalecio_madero_1873_1913"
+            },
+            {
+                "name_subcollection": "Fraude",
+                "setspec_subcollection": "fraude"
+            },
+            {
+                "name_subcollection": "Funcionarios (Gobierno)",
+                "setspec_subcollection": "funcionarios_gobierno"
+            },
+            {
+                "name_subcollection": "Garantías individuales",
+                "setspec_subcollection": "garantias_individuales"
+            },
+            {
+                "name_subcollection": "Garantías Individuales",
+                "setspec_subcollection": "garantias_individuales"
+            },
+            {
+                "name_subcollection": "Gastos",
+                "setspec_subcollection": "gastos"
+            },
+            {
+                "name_subcollection": "Gavillas",
+                "setspec_subcollection": "gavillas"
+            },
+            {
+                "name_subcollection": "Gestiones",
+                "setspec_subcollection": "gestiones"
+            },
+            {
+                "name_subcollection": "Gobernadores",
+                "setspec_subcollection": "gobernadores"
+            },
+            {
+                "name_subcollection": "Gobierno",
+                "setspec_subcollection": "gobierno"
+            },
+            {
+                "name_subcollection": "Gonzalo Luque",
+                "setspec_subcollection": "gonzalo_luque"
+            },
+            {
+                "name_subcollection": "Grupos políicos",
+                "setspec_subcollection": "grupos_poliicos"
+            },
+            {
+                "name_subcollection": "Haciendas",
+                "setspec_subcollection": "haciendas"
+            },
+            {
+                "name_subcollection": "Heridos",
+                "setspec_subcollection": "heridos"
+            },
+            {
+                "name_subcollection": "Huelgas",
+                "setspec_subcollection": "huelgas"
+            },
+            {
+                "name_subcollection": "Ignacio Mariscal",
+                "setspec_subcollection": "ignacio_mariscal"
+            },
+            {
+                "name_subcollection": "Ignacio A. Bravo",
+                "setspec_subcollection": "ignacio_a_bravo"
+            },
+            {
+                "name_subcollection": "Inauguraciones",
+                "setspec_subcollection": "inauguraciones"
+            },
+            {
+                "name_subcollection": "Incendios",
+                "setspec_subcollection": "incendios"
+            },
+            {
+                "name_subcollection": "Independencia",
+                "setspec_subcollection": "independencia"
+            },
+            {
+                "name_subcollection": "Indígenas",
+                "setspec_subcollection": "indigenas"
+            },
+            {
+                "name_subcollection": "Indultos",
+                "setspec_subcollection": "indultos"
+            },
+            {
+                "name_subcollection": "Industrias",
+                "setspec_subcollection": "industrias"
+            },
+            {
+                "name_subcollection": "Informes",
+                "setspec_subcollection": "informes"
+            },
+            {
+                "name_subcollection": "Inspecciones",
+                "setspec_subcollection": "inspecciones"
+            },
+            {
+                "name_subcollection": "Instruccciones",
+                "setspec_subcollection": "instruccciones"
+            },
+            {
+                "name_subcollection": "Instrucciones",
+                "setspec_subcollection": "instrucciones"
+            },
+            {
+                "name_subcollection": "Intercesion presidencial",
+                "setspec_subcollection": "intercesion_presidencial"
+            },
+            {
+                "name_subcollection": "Intercesión presidencial",
+                "setspec_subcollection": "intercesion_presidencial"
+            },
+            {
+                "name_subcollection": "Intervencion (Personal)",
+                "setspec_subcollection": "intervencion_personal"
+            },
+            {
+                "name_subcollection": "Intervención (Personal)",
+                "setspec_subcollection": "intervencion_personal"
+            },
+            {
+                "name_subcollection": "Intrigas",
+                "setspec_subcollection": "intrigas"
+            },
+            {
+                "name_subcollection": "Intrucciones",
+                "setspec_subcollection": "intrucciones"
+            },
+            {
+                "name_subcollection": "Inundaciones",
+                "setspec_subcollection": "inundaciones"
+            },
+            {
+                "name_subcollection": "Invasiones",
+                "setspec_subcollection": "invasiones"
+            },
+            {
+                "name_subcollection": "Inversión extranjera",
+                "setspec_subcollection": "inversion_extranjera"
+            },
+            {
+                "name_subcollection": "Invitaciones",
+                "setspec_subcollection": "invitaciones"
+            },
+            {
+                "name_subcollection": "Invitación",
+                "setspec_subcollection": "invitacion"
+            },
+            {
+                "name_subcollection": "Ixtlán (Oax.:Cd.)",
+                "setspec_subcollection": "ixtlan_oax_cd"
+            },
+            {
+                "name_subcollection": "Jalapa (Ver.:Cd.)",
+                "setspec_subcollection": "jalapa_ver_cd"
+            },
+            {
+                "name_subcollection": "Jefes de zona",
+                "setspec_subcollection": "jefes_de_zona"
+            },
+            {
+                "name_subcollection": "Jefes políticos",
+                "setspec_subcollection": "jefes_politicos"
+            },
+            {
+                "name_subcollection": "Jefes politicos",
+                "setspec_subcollection": "jefes_politicos"
+            },
+            {
+                "name_subcollection": "Joaquín Maass Flores 1855-1914",
+                "setspec_subcollection": "joaquin_maass_flores_1855_1914"
+            },
+            {
+                "name_subcollection": "José Cantú",
+                "setspec_subcollection": "jose_cantu"
+            },
+            {
+                "name_subcollection": "Juárez Benito, 1806-1872.",
+                "setspec_subcollection": "juarez_benito_1806_1872"
+            },
+            {
+                "name_subcollection": "Jueces",
+                "setspec_subcollection": "jueces"
+            },
+            {
+                "name_subcollection": "Jueces Suplentes",
+                "setspec_subcollection": "jueces_suplentes"
+            },
+            {
+                "name_subcollection": "Juzgados",
+                "setspec_subcollection": "juzgados"
+            },
+            {
+                "name_subcollection": "Legislación",
+                "setspec_subcollection": "legislacion"
+            },
+            {
+                "name_subcollection": "Licencias",
+                "setspec_subcollection": "licencias"
+            },
+            {
+                "name_subcollection": "Logías (Masonería)",
+                "setspec_subcollection": "logias_masoneria"
+            },
+            {
+                "name_subcollection": "Maderistas",
+                "setspec_subcollection": "maderistas"
+            },
+            {
+                "name_subcollection": "Magistrados",
+                "setspec_subcollection": "magistrados"
+            },
+            {
+                "name_subcollection": "Maximiliano Ramírez Bonilla",
+                "setspec_subcollection": "maximiliano_ramirez_bonilla"
+            },
+            {
+                "name_subcollection": "Mediación",
+                "setspec_subcollection": "mediacion"
+            },
+            {
+                "name_subcollection": "Mensajes presidenciales",
+                "setspec_subcollection": "mensajes_presidenciales"
+            },
+            {
+                "name_subcollection": "Mexican Pacific Co.",
+                "setspec_subcollection": "mexican_pacific_co"
+            },
+            {
+                "name_subcollection": "Miahutlán (Oax.:Pob.)",
+                "setspec_subcollection": "miahutlan_oax_pob"
+            },
+            {
+                "name_subcollection": "Miguel Hidalgo y Costilla",
+                "setspec_subcollection": "miguel_hidalgo_y_costilla"
+            },
+            {
+                "name_subcollection": "Minería",
+                "setspec_subcollection": "mineria"
+            },
+            {
+                "name_subcollection": "Ministros",
+                "setspec_subcollection": "ministros"
+            },
+            {
+                "name_subcollection": "Monumentos",
+                "setspec_subcollection": "monumentos"
+            },
+            {
+                "name_subcollection": "Morelos",
+                "setspec_subcollection": "morelos"
+            },
+            {
+                "name_subcollection": "Movimiento obrero",
+                "setspec_subcollection": "movimiento_obrero"
+            },
+            {
+                "name_subcollection": "Negocios",
+                "setspec_subcollection": "negocios"
+            },
+            {
+                "name_subcollection": "Nombramientos",
+                "setspec_subcollection": "nombramientos"
+            },
+            {
+                "name_subcollection": "Obras públicas",
+                "setspec_subcollection": "obras_publicas"
+            },
+            {
+                "name_subcollection": "Obreros",
+                "setspec_subcollection": "obreros"
+            },
+            {
+                "name_subcollection": "Obsequios",
+                "setspec_subcollection": "obsequios"
+            },
+            {
+                "name_subcollection": "Oficiales (ejército)",
+                "setspec_subcollection": "oficiales_ejercito"
+            },
+            {
+                "name_subcollection": "Oficiales (Ejército)",
+                "setspec_subcollection": "oficiales_ejercito"
+            },
+            {
+                "name_subcollection": "Ofrecimientos de ayuda",
+                "setspec_subcollection": "ofrecimientos_de_ayuda"
+            },
+            {
+                "name_subcollection": "Ofrecimientos de servicio",
+                "setspec_subcollection": "ofrecimientos_de_servicio"
+            },
+            {
+                "name_subcollection": "Ofrecimiento de ayuda",
+                "setspec_subcollection": "ofrecimiento_de_ayuda"
+            },
+            {
+                "name_subcollection": "Ofrecimiento de servicio",
+                "setspec_subcollection": "ofrecimiento_de_servicio"
+            },
+            {
+                "name_subcollection": "Onofre Jiménez",
+                "setspec_subcollection": "onofre_jimenez"
+            },
+            {
+                "name_subcollection": "Opiniones",
+                "setspec_subcollection": "opiniones"
+            },
+            {
+                "name_subcollection": "Opiniones extranjeras",
+                "setspec_subcollection": "opiniones_extranjeras"
+            },
+            {
+                "name_subcollection": "Oposición política",
+                "setspec_subcollection": "oposicion_politica"
+            },
+            {
+                "name_subcollection": "Ordenanzas",
+                "setspec_subcollection": "ordenanzas"
+            },
+            {
+                "name_subcollection": "Orizaba (Ver.:Cd.)",
+                "setspec_subcollection": "orizaba_ver_cd"
+            },
+            {
+                "name_subcollection": "Pagos",
+                "setspec_subcollection": "pagos"
+            },
+            {
+                "name_subcollection": "Palizada (Camp.:Mpio.)",
+                "setspec_subcollection": "palizada_camp_mpio"
+            },
+            {
+                "name_subcollection": "Partidos políticos",
+                "setspec_subcollection": "partidos_politicos"
+            },
+            {
+                "name_subcollection": "Pavimentación",
+                "setspec_subcollection": "pavimentacion"
+            },
+            {
+                "name_subcollection": "Paz",
+                "setspec_subcollection": "paz"
+            },
+            {
+                "name_subcollection": "Periódicos",
+                "setspec_subcollection": "periodicos"
+            },
+            {
+                "name_subcollection": "Periodistas",
+                "setspec_subcollection": "periodistas"
+            },
+            {
+                "name_subcollection": "Permisos",
+                "setspec_subcollection": "permisos"
+            },
+            {
+                "name_subcollection": "Persecución",
+                "setspec_subcollection": "persecucion"
+            },
+            {
+                "name_subcollection": "Persecusion",
+                "setspec_subcollection": "persecusion"
+            },
+            {
+                "name_subcollection": "Pésames",
+                "setspec_subcollection": "pesames"
+            },
+            {
+                "name_subcollection": "Pesames",
+                "setspec_subcollection": "pesames"
+            },
+            {
+                "name_subcollection": "Peticiones",
+                "setspec_subcollection": "peticiones"
+            },
+            {
+                "name_subcollection": "Plazas militares",
+                "setspec_subcollection": "plazas_militares"
+            },
+            {
+                "name_subcollection": "Poder legislativo",
+                "setspec_subcollection": "poder_legislativo"
+            },
+            {
+                "name_subcollection": "Policía",
+                "setspec_subcollection": "policia"
+            },
+            {
+                "name_subcollection": "Porfiristas",
+                "setspec_subcollection": "porfiristas"
+            },
+            {
+                "name_subcollection": "Prensa",
+                "setspec_subcollection": "prensa"
+            },
+            {
+                "name_subcollection": "Presentaciones",
+                "setspec_subcollection": "presentaciones"
+            },
+            {
+                "name_subcollection": "Presidentes Municipales",
+                "setspec_subcollection": "presidentes_municipales"
+            },
+            {
+                "name_subcollection": "Presos",
+                "setspec_subcollection": "presos"
+            },
+            {
+                "name_subcollection": "Presos políticos",
+                "setspec_subcollection": "presos_politicos"
+            },
+            {
+                "name_subcollection": "Prisiones",
+                "setspec_subcollection": "prisiones"
+            },
+            {
+                "name_subcollection": "Procesos judiciales",
+                "setspec_subcollection": "procesos_judiciales"
+            },
+            {
+                "name_subcollection": "Prófugos",
+                "setspec_subcollection": "profugos"
+            },
+            {
+                "name_subcollection": "Protección militar",
+                "setspec_subcollection": "proteccion_militar"
+            },
+            {
+                "name_subcollection": "Protección militat",
+                "setspec_subcollection": "proteccion_militat"
+            },
+            {
+                "name_subcollection": "Publicaciones",
+                "setspec_subcollection": "publicaciones"
+            },
+            {
+                "name_subcollection": "Rafael Izabal",
+                "setspec_subcollection": "rafael_izabal"
+            },
+            {
+                "name_subcollection": "Rebeldes",
+                "setspec_subcollection": "rebeldes"
+            },
+            {
+                "name_subcollection": "Rebeliones",
+                "setspec_subcollection": "rebeliones"
+            },
+            {
+                "name_subcollection": "Reclamaciones",
+                "setspec_subcollection": "reclamaciones"
+            },
+            {
+                "name_subcollection": "Reclutamiento",
+                "setspec_subcollection": "reclutamiento"
+            },
+            {
+                "name_subcollection": "Recomendaciones",
+                "setspec_subcollection": "recomendaciones"
+            },
+            {
+                "name_subcollection": "Reelecciones",
+                "setspec_subcollection": "reelecciones"
+            },
+            {
+                "name_subcollection": "Reeleccionista",
+                "setspec_subcollection": "reeleccionista"
+            },
+            {
+                "name_subcollection": "Reeleciones",
+                "setspec_subcollection": "reeleciones"
+            },
+            {
+                "name_subcollection": "Refuerzos (Ejército)",
+                "setspec_subcollection": "refuerzos_ejercito"
+            },
+            {
+                "name_subcollection": "Refuerzos (Ejercito)",
+                "setspec_subcollection": "refuerzos_ejercito"
+            },
+            {
+                "name_subcollection": "Relaciones comerciales",
+                "setspec_subcollection": "relaciones_comerciales"
+            },
+            {
+                "name_subcollection": "Relaciones diplomáticas",
+                "setspec_subcollection": "relaciones_diplomaticas"
+            },
+            {
+                "name_subcollection": "Releeciones",
+                "setspec_subcollection": "releeciones"
+            },
+            {
+                "name_subcollection": "Renuncias",
+                "setspec_subcollection": "renuncias"
+            },
+            {
+                "name_subcollection": "Representantes",
+                "setspec_subcollection": "representantes"
+            },
+            {
+                "name_subcollection": "Represión",
+                "setspec_subcollection": "represion"
+            },
+            {
+                "name_subcollection": "Respuestas",
+                "setspec_subcollection": "respuestas"
+            },
+            {
+                "name_subcollection": "Revolucionarios",
+                "setspec_subcollection": "revolucionarios"
+            },
+            {
+                "name_subcollection": "Revolución",
+                "setspec_subcollection": "revolucion"
+            },
+            {
+                "name_subcollection": "rio Blanco",
+                "setspec_subcollection": "rio_blanco"
+            },
+            {
+                "name_subcollection": "Rubén Dario",
+                "setspec_subcollection": "ruben_dario"
+            },
+            {
+                "name_subcollection": "Saludos",
+                "setspec_subcollection": "saludos"
+            },
+            {
+                "name_subcollection": "Salud",
+                "setspec_subcollection": "salud"
+            },
+            {
+                "name_subcollection": "Segarra y Julia",
+                "setspec_subcollection": "segarra_y_julia"
+            },
+            {
+                "name_subcollection": "Segarra y julia",
+                "setspec_subcollection": "segarra_y_julia"
+            },
+            {
+                "name_subcollection": "Senadores",
+                "setspec_subcollection": "senadores"
+            },
+            {
+                "name_subcollection": "Solicitudes",
+                "setspec_subcollection": "solicitudes"
+            },
+            {
+                "name_subcollection": "Sospechosos",
+                "setspec_subcollection": "sospechosos"
+            },
+            {
+                "name_subcollection": "Sublevaciones",
+                "setspec_subcollection": "sublevaciones"
+            },
+            {
+                "name_subcollection": "Suplentes",
+                "setspec_subcollection": "suplentes"
+            },
+            {
+                "name_subcollection": "Sustituciones (Ejército)",
+                "setspec_subcollection": "sustituciones_ejercito"
+            },
+            {
+                "name_subcollection": "Sustituciones (Gobierno)",
+                "setspec_subcollection": "sustituciones_gobierno"
+            },
+            {
+                "name_subcollection": "Sustituciones (gobierno)",
+                "setspec_subcollection": "sustituciones_gobierno"
+            },
+            {
+                "name_subcollection": "Tamazulapan del Espiritu Santo (Oax.:Mpio.)",
+                "setspec_subcollection": "tamazulapan_del_espiritu_santo_oax_mpio"
+            },
+            {
+                "name_subcollection": "Telégrafo",
+                "setspec_subcollection": "telegrafo"
+            },
+            {
+                "name_subcollection": "Sin clasificación",
+                "setspec_subcollection": "sin_clasificacion"
+            },
+            {
+                "name_subcollection": "Telegramas",
+                "setspec_subcollection": "telegramas"
+            },
+            {
+                "name_subcollection": "Teposcolula (Oax.:Pob.)",
+                "setspec_subcollection": "teposcolula_oax_pob"
+            },
+            {
+                "name_subcollection": "Terrenos",
+                "setspec_subcollection": "terrenos"
+            },
+            {
+                "name_subcollection": "Tierras",
+                "setspec_subcollection": "tierras"
+            },
+            {
+                "name_subcollection": "Timbres",
+                "setspec_subcollection": "timbres"
+            },
+            {
+                "name_subcollection": "Vacunas",
+                "setspec_subcollection": "vacunas"
+            },
+            {
+                "name_subcollection": "Valladolid (Yuc.:Cd.)",
+                "setspec_subcollection": "valladolid_yuc_cd"
+            },
+            {
+                "name_subcollection": "Vapores",
+                "setspec_subcollection": "vapores"
+            },
+            {
+                "name_subcollection": "Viajes",
+                "setspec_subcollection": "viajes"
+            },
+            {
+                "name_subcollection": "Visitas",
+                "setspec_subcollection": "visitas"
+            },
+            {
+                "name_subcollection": "Hacienda",
+                "setspec_subcollection": "hacienda"
+            },
+            {
+                "name_subcollection": "Reglamentos militares",
+                "setspec_subcollection": "reglamentos_militares"
+            },
+            {
+                "name_subcollection": "Estudiantes",
+                "setspec_subcollection": "estudiantes"
+            }
+        ]
+    }
+]

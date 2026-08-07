@@ -1,0 +1,745 @@
+[{
+  "_id": {
+    "$oid": "69f3a4ac6c97095d84e997b7"
+  },
+  "coleccion": {
+    "name_collection": "Tesis Licenciatura",
+    "setspec_collection": "tesis_licenciatura"
+  },
+  "subcolecciones": [
+    {
+      "name_subcollection": "Actuaría",
+      "setspec_subcollection": "actuaria"
+    },
+    {
+      "name_subcollection": "Administración de Empresas",
+      "setspec_subcollection": "administracion_de_empresas"
+    },
+    {
+      "name_subcollection": "Administración de Empresas módulo en Administración de Servicios",
+      "setspec_subcollection": "administracion_de_empresas_modulo_en_administracion_de_servicios"
+    },
+    {
+      "name_subcollection": "Administración de Empresas módulo en Finanzas",
+      "setspec_subcollection": "administracion_de_empresas_modulo_en_finanzas"
+    },
+    {
+      "name_subcollection": "Administración de Empresas módulo en Mercadotecnia",
+      "setspec_subcollection": "administracion_de_empresas_modulo_en_mercadotecnia"
+    },
+    {
+      "name_subcollection": "Administración de Empresas módulo en Negocios Internacionales",
+      "setspec_subcollection": "administracion_de_empresas_modulo_en_negocios_internacionales"
+    },
+    {
+      "name_subcollection": "Administración de Empresas módulo en Organizaciones y Recursos Humanos",
+      "setspec_subcollection": "administracion_de_empresas_modulo_en_organizaciones_y_recursos_humanos"
+    },
+    {
+      "name_subcollection": "Administración de Hoteles y Restaurantes",
+      "setspec_subcollection": "administracion_de_hoteles_y_restaurantes"
+    },
+    {
+      "name_subcollection": "Administración de Negocios Internacionales",
+      "setspec_subcollection": "administracion_de_negocios_internacionales"
+    },
+    {
+      "name_subcollection": "Administración de Tecnologías de Información",
+      "setspec_subcollection": "administracion_de_tecnologias_de_informacion"
+    },
+    {
+      "name_subcollection": "Animación Digital",
+      "setspec_subcollection": "animacion_digital"
+    },
+    {
+      "name_subcollection": "Antropología",
+      "setspec_subcollection": "antropologia"
+    },
+    {
+      "name_subcollection": "Antropología Cultural",
+      "setspec_subcollection": "antropologia_cultural"
+    },
+    {
+      "name_subcollection": "Antropología con especialidad en Arqueología",
+      "setspec_subcollection": "antropologia_con_especialidad_en_arqueologia"
+    },
+    {
+      "name_subcollection": "Antropología con área en Antropología Cultural",
+      "setspec_subcollection": "antropologia_con_area_en_antropologia_cultural"
+    },
+    {
+      "name_subcollection": "Antropología con área en Arqueología",
+      "setspec_subcollection": "antropologia_con_area_en_arqueologia"
+    },
+    {
+      "name_subcollection": "Arqueología",
+      "setspec_subcollection": "arqueologia"
+    },
+    {
+      "name_subcollection": "Arquitectura",
+      "setspec_subcollection": "arquitectura"
+    },
+    {
+      "name_subcollection": "Arquitectura de Interiores",
+      "setspec_subcollection": "arquitectura_de_interiores"
+    },
+    {
+      "name_subcollection": "Artes Culinarias",
+      "setspec_subcollection": "artes_culinarias"
+    },
+    {
+      "name_subcollection": "Artes Plásticas",
+      "setspec_subcollection": "artes_plasticas"
+    },
+    {
+      "name_subcollection": "Artes Plásticas con especialidad en Escultura",
+      "setspec_subcollection": "artes_plasticas_con_especialidad_en_escultura"
+    },
+    {
+      "name_subcollection": "Banca e Inversiones",
+      "setspec_subcollection": "banca_e_inversiones"
+    },
+    {
+      "name_subcollection": "Biología",
+      "setspec_subcollection": "biologia"
+    },
+    {
+      "name_subcollection": "Biología con área en Biotecnología",
+      "setspec_subcollection": "biologia_con_area_en_biotecnologia"
+    },
+    {
+      "name_subcollection": "Biología con área en Ecología",
+      "setspec_subcollection": "biologia_con_area_en_ecologia"
+    },
+    {
+      "name_subcollection": "Bioquímica Clínica",
+      "setspec_subcollection": "bioquimica_clinica"
+    },
+    {
+      "name_subcollection": "Ciencia Política",
+      "setspec_subcollection": "ciencia_politica"
+    },
+    {
+      "name_subcollection": "Ciencia de Datos",
+      "setspec_subcollection": "ciencia_de_datos"
+    },
+    {
+      "name_subcollection": "Ciencias Farmacéuticas",
+      "setspec_subcollection": "ciencias_farmaceuticas"
+    },
+    {
+      "name_subcollection": "Ciencias de la Comunicación",
+      "setspec_subcollection": "ciencias_de_la_comunicacion"
+    },
+    {
+      "name_subcollection": "Ciencias de la Comunicación con especialidad en Comunicación Aplicada e Investigación",
+      "setspec_subcollection": "ciencias_de_la_comunicacion_con_especialidad_en_comunicacion_aplicada_e_investigacion"
+    },
+    {
+      "name_subcollection": "Ciencias de la Comunicación con especialidad en Producción Audiovisual y Periodismo",
+      "setspec_subcollection": "ciencias_de_la_comunicacion_con_especialidad_en_produccion_audiovisual_y_periodismo"
+    },
+    {
+      "name_subcollection": "Ciencias de la Educación",
+      "setspec_subcollection": "ciencias_de_la_educacion"
+    },
+    {
+      "name_subcollection": "Ciencias de la Nutrición",
+      "setspec_subcollection": "ciencias_de_la_nutricion"
+    },
+    {
+      "name_subcollection": "Cirujano Dentista",
+      "setspec_subcollection": "cirujano_dentista"
+    },
+    {
+      "name_subcollection": "Comunicación",
+      "setspec_subcollection": "comunicacion"
+    },
+    {
+      "name_subcollection": "Comunicación y Producción de Medios",
+      "setspec_subcollection": "comunicacion_y_produccion_de_medios"
+    },
+    {
+      "name_subcollection": "Comunicación y Relaciones Públicas",
+      "setspec_subcollection": "comunicacion_y_relaciones_publicas"
+    },
+    {
+      "name_subcollection": "Contaduría y Finanzas",
+      "setspec_subcollection": "contaduria_y_finanzas"
+    },
+    {
+      "name_subcollection": "Contaduría y Finanzas con orientación en Alta Dirección",
+      "setspec_subcollection": "contaduria_y_finanzas_con_orientacion_en_alta_direccion"
+    },
+    {
+      "name_subcollection": "Contaduría y Finanzas con orientación en Asesoría Externa",
+      "setspec_subcollection": "contaduria_y_finanzas_con_orientacion_en_asesoria_externa"
+    },
+    {
+      "name_subcollection": "Danza",
+      "setspec_subcollection": "danza"
+    },
+    {
+      "name_subcollection": "Derecho",
+      "setspec_subcollection": "derecho"
+    },
+    {
+      "name_subcollection": "Derecho con especialidad en Derecho Fiscal",
+      "setspec_subcollection": "derecho_con_especialidad_en_derecho_fiscal"
+    },
+    {
+      "name_subcollection": "Derecho con especialidad en Derecho Internacional",
+      "setspec_subcollection": "derecho_con_especialidad_en_derecho_internacional"
+    },
+    {
+      "name_subcollection": "Derecho con área en Derecho Fiscal",
+      "setspec_subcollection": "derecho_con_area_en_derecho_fiscal"
+    },
+    {
+      "name_subcollection": "Derecho con área en Derecho Internacional",
+      "setspec_subcollection": "derecho_con_area_en_derecho_internacional"
+    },
+    {
+      "name_subcollection": "Diseño Gráfico",
+      "setspec_subcollection": "diseno_grafico"
+    },
+    {
+      "name_subcollection": "Diseño de Información",
+      "setspec_subcollection": "diseno_de_informacion"
+    },
+    {
+      "name_subcollection": "Diseño de Información Visual",
+      "setspec_subcollection": "diseno_de_informacion_visual"
+    },
+    {
+      "name_subcollection": "Diseño de Interiores",
+      "setspec_subcollection": "diseno_de_interiores"
+    },
+    {
+      "name_subcollection": "Economía",
+      "setspec_subcollection": "economia"
+    },
+    {
+      "name_subcollection": "Enfermería",
+      "setspec_subcollection": "enfermeria"
+    },
+    {
+      "name_subcollection": "Estrategias Financieras y Contaduría Pública",
+      "setspec_subcollection": "estrategias_financieras_y_contaduria_publica"
+    },
+    {
+      "name_subcollection": "Finanzas y Contaduría",
+      "setspec_subcollection": "finanzas_y_contaduria"
+    },
+    {
+      "name_subcollection": "Finanzas y Contaduría con orientación en Alta Dirección",
+      "setspec_subcollection": "finanzas_y_contaduria_con_orientacion_en_alta_direccion"
+    },
+    {
+      "name_subcollection": "Finanzas y Contaduría con orientación en Consultoría Externa",
+      "setspec_subcollection": "finanzas_y_contaduria_con_orientacion_en_consultoria_externa"
+    },
+    {
+      "name_subcollection": "Física",
+      "setspec_subcollection": "fisica"
+    },
+    {
+      "name_subcollection": "Historia",
+      "setspec_subcollection": "historia"
+    },
+    {
+      "name_subcollection": "Historia del Arte",
+      "setspec_subcollection": "historia_del_arte"
+    },
+    {
+      "name_subcollection": "Historia del Arte y Curaduría",
+      "setspec_subcollection": "historia_del_arte_y_curaduria"
+    },
+    {
+      "name_subcollection": "Hotelería",
+      "setspec_subcollection": "hoteleria"
+    },
+    {
+      "name_subcollection": "Humanidades",
+      "setspec_subcollection": "humanidades"
+    },
+    {
+      "name_subcollection": "Idiomas",
+      "setspec_subcollection": "idiomas"
+    },
+    {
+      "name_subcollection": "Ingeniería Ambiental",
+      "setspec_subcollection": "ingenieria_ambiental"
+    },
+    {
+      "name_subcollection": "Ingeniería Biomédica",
+      "setspec_subcollection": "ingenieria_biomedica"
+    },
+    {
+      "name_subcollection": "Ingeniería Civil",
+      "setspec_subcollection": "ingenieria_civil"
+    },
+    {
+      "name_subcollection": "Ingeniería Electrónica y Sistemas Inteligentes",
+      "setspec_subcollection": "ingenieria_electronica_y_sistemas_inteligentes"
+    },
+    {
+      "name_subcollection": "Ingeniería Industrial",
+      "setspec_subcollection": "ingenieria_industrial"
+    },
+    {
+      "name_subcollection": "Ingeniería Industrial con área de manufactura",
+      "setspec_subcollection": "ingenieria_industrial_con_area_de_manufactura"
+    },
+    {
+      "name_subcollection": "Ingeniería Industrial con área en Ingeniería Textil",
+      "setspec_subcollection": "ingenieria_industrial_con_area_en_ingenieria_textil"
+    },
+    {
+      "name_subcollection": "Ingeniería Mecatrónica",
+      "setspec_subcollection": "ingenieria_mecatronica"
+    },
+    {
+      "name_subcollection": "Ingeniería Mecánica",
+      "setspec_subcollection": "ingenieria_mecanica"
+    },
+    {
+      "name_subcollection": "Ingeniería Mecánica Módulo Automotriz",
+      "setspec_subcollection": "ingenieria_mecanica_modulo_automotriz"
+    },
+    {
+      "name_subcollection": "Ingeniería Mecánica Módulo en Automatización",
+      "setspec_subcollection": "ingenieria_mecanica_modulo_en_automatizacion"
+    },
+    {
+      "name_subcollection": "Ingeniería Química",
+      "setspec_subcollection": "ingenieria_quimica"
+    },
+    {
+      "name_subcollection": "Ingeniería Química Industrial",
+      "setspec_subcollection": "ingenieria_quimica_industrial"
+    },
+    {
+      "name_subcollection": "Ingeniería Química con área en Ingeniería Ambiental",
+      "setspec_subcollection": "ingenieria_quimica_con_area_en_ingenieria_ambiental"
+    },
+    {
+      "name_subcollection": "Ingeniería Química con área en Ingeniería de Procesos",
+      "setspec_subcollection": "ingenieria_quimica_con_area_en_ingenieria_de_procesos"
+    },
+    {
+      "name_subcollection": "Ingeniería Química con área en Procesos Químicos",
+      "setspec_subcollection": "ingenieria_quimica_con_area_en_procesos_quimicos"
+    },
+    {
+      "name_subcollection": "Ingeniería Textil",
+      "setspec_subcollection": "ingenieria_textil"
+    },
+    {
+      "name_subcollection": "Ingeniería de Alimentos",
+      "setspec_subcollection": "ingenieria_de_alimentos"
+    },
+    {
+      "name_subcollection": "Ingeniería en Electrónica",
+      "setspec_subcollection": "ingenieria_en_electronica"
+    },
+    {
+      "name_subcollection": "Ingeniería en Electrónica y Computadoras",
+      "setspec_subcollection": "ingenieria_en_electronica_y_computadoras"
+    },
+    {
+      "name_subcollection": "Ingeniería en Electrónica y Comunicaciones",
+      "setspec_subcollection": "ingenieria_en_electronica_y_comunicaciones"
+    },
+    {
+      "name_subcollection": "Ingeniería en Energía",
+      "setspec_subcollection": "ingenieria_en_energia"
+    },
+    {
+      "name_subcollection": "Ingeniería en Industrias Alimentarias",
+      "setspec_subcollection": "ingenieria_en_industrias_alimentarias"
+    },
+    {
+      "name_subcollection": "Ingeniería en Robótica y Telecomunicaciones",
+      "setspec_subcollection": "ingenieria_en_robotica_y_telecomunicaciones"
+    },
+    {
+      "name_subcollection": "Ingeniería en Sistemas Computacionales",
+      "setspec_subcollection": "ingenieria_en_sistemas_computacionales"
+    },
+    {
+      "name_subcollection": "Ingeniería en Sistemas y Tecnologías de Información",
+      "setspec_subcollection": "ingenieria_en_sistemas_y_tecnologias_de_informacion"
+    },
+    {
+      "name_subcollection": "Innovaciones Educativas",
+      "setspec_subcollection": "innovaciones_educativas"
+    },
+    {
+      "name_subcollection": "International Business Administration",
+      "setspec_subcollection": "international_business_administration"
+    },
+    {
+      "name_subcollection": "Lengua y Lingüística Aplicada",
+      "setspec_subcollection": "lengua_y_linguistica_aplicada"
+    },
+    {
+      "name_subcollection": "Lengua y Lingüística Aplicada con especialidad en enseñanza de una segunda lengua",
+      "setspec_subcollection": "lengua_y_linguistica_aplicada_con_especialidad_en_ensenanza_de_una_segunda_lengua"
+    },
+    {
+      "name_subcollection": "Literatura",
+      "setspec_subcollection": "literatura"
+    },
+    {
+      "name_subcollection": "Literatura con área en Literatura",
+      "setspec_subcollection": "literatura_con_area_en_literatura"
+    },
+    {
+      "name_subcollection": "Matemáticas",
+      "setspec_subcollection": "matematicas"
+    },
+    {
+      "name_subcollection": "Matemáticas y Economía",
+      "setspec_subcollection": "matematicas_y_economia"
+    },
+    {
+      "name_subcollection": "Mercadotecnia",
+      "setspec_subcollection": "mercadotecnia"
+    },
+    {
+      "name_subcollection": "Médico Cirujano",
+      "setspec_subcollection": "medico_cirujano"
+    },
+    {
+      "name_subcollection": "Médico cirujano",
+      "setspec_subcollection": "medico_cirujano"
+    },
+    {
+      "name_subcollection": "Música",
+      "setspec_subcollection": "musica"
+    },
+    {
+      "name_subcollection": "Música con especialidad en música general",
+      "setspec_subcollection": "musica_con_especialidad_en_musica_general"
+    },
+    {
+      "name_subcollection": "Música con área en intérpretes",
+      "setspec_subcollection": "musica_con_area_en_interpretes"
+    },
+    {
+      "name_subcollection": "Nanotecnología e Ingeniería Molecular",
+      "setspec_subcollection": "nanotecnologia_e_ingenieria_molecular"
+    },
+    {
+      "name_subcollection": "Pedagogía",
+      "setspec_subcollection": "pedagogia"
+    },
+    {
+      "name_subcollection": "Psicología",
+      "setspec_subcollection": "psicologia"
+    },
+    {
+      "name_subcollection": "Psicología Clínica",
+      "setspec_subcollection": "psicologia_clinica"
+    },
+    {
+      "name_subcollection": "Psicología Organizacional",
+      "setspec_subcollection": "psicologia_organizacional"
+    },
+    {
+      "name_subcollection": "Quimicofarmacobiología",
+      "setspec_subcollection": "quimicofarmacobiologia"
+    },
+    {
+      "name_subcollection": "Química",
+      "setspec_subcollection": "quimica"
+    },
+    {
+      "name_subcollection": "Químico Farmaceútico Biólogo",
+      "setspec_subcollection": "quimico_farmaceutico_biologo"
+    },
+    {
+      "name_subcollection": "Químico Farmacéutico Biólogo",
+      "setspec_subcollection": "quimico_farmaceutico_biologo"
+    },
+    {
+      "name_subcollection": "Relaciones Internacionales",
+      "setspec_subcollection": "relaciones_internacionales"
+    },
+    {
+      "name_subcollection": "Relaciones Multiculturales",
+      "setspec_subcollection": "relaciones_multiculturales"
+    },
+    {
+      "name_subcollection": "Teatro",
+      "setspec_subcollection": "teatro"
+    },
+    {
+      "name_subcollection": "Tecnologías de Información y Negocios",
+      "setspec_subcollection": "tecnologias_de_informacion_y_negocios"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "69f3a4ac6c97095d84e997b8"
+  },
+  "coleccion": {
+    "name_collection": "Tesis Doctorado",
+    "setspec_collection": "tesis_doctorado"
+  },
+  "subcolecciones": [
+    {
+      "name_subcollection": "Biomedicina Molecular",
+      "setspec_subcollection": "biomedicina_molecular"
+    },
+    {
+      "name_subcollection": "Ciencia de Alimentos",
+      "setspec_subcollection": "ciencia_de_alimentos"
+    },
+    {
+      "name_subcollection": "Ciencias de la Computación",
+      "setspec_subcollection": "ciencias_de_la_computacion"
+    },
+    {
+      "name_subcollection": "Ciencias del Agua",
+      "setspec_subcollection": "ciencias_del_agua"
+    },
+    {
+      "name_subcollection": "Creación y Teorías de la Cultura",
+      "setspec_subcollection": "creacion_y_teorias_de_la_cultura"
+    },
+    {
+      "name_subcollection": "Creation and Culture Theories",
+      "setspec_subcollection": "creation_and_culture_theories"
+    },
+    {
+      "name_subcollection": "Economía",
+      "setspec_subcollection": "economia"
+    },
+    {
+      "name_subcollection": "Educación de las Ciencias, Ingenierías y Tecnologías",
+      "setspec_subcollection": "educacion_de_las_ciencias_ingenierias_y_tecnologias"
+    },
+    {
+      "name_subcollection": "Psicología",
+      "setspec_subcollection": "psicologia"
+    },
+    {
+      "name_subcollection": "Relaciones Internacionales",
+      "setspec_subcollection": "relaciones_internacionales"
+    },
+    {
+      "name_subcollection": "Sistemas Inteligentes",
+      "setspec_subcollection": "sistemas_inteligentes"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "69f3a4ac6c97095d84e997b9"
+  },
+  "coleccion": {
+    "name_collection": "Tesis Maestría",
+    "setspec_collection": "tesis_maestria"
+  },
+  "subcolecciones": [
+    {
+      "name_subcollection": "Administración con área de concentración en finanzas",
+      "setspec_subcollection": "administracion_con_area_de_concentracion_en_finanzas"
+    },
+    {
+      "name_subcollection": "Administración de Empresas con especialidad en Mercadotecnia de Servicios",
+      "setspec_subcollection": "administracion_de_empresas_con_especialidad_en_mercadotecnia_de_servicios"
+    },
+    {
+      "name_subcollection": "Administración de Empresas con especialidad en Negocios Internacionales",
+      "setspec_subcollection": "administracion_de_empresas_con_especialidad_en_negocios_internacionales"
+    },
+    {
+      "name_subcollection": "Administración de Empresas con especialidad en Proyectos de Inversión",
+      "setspec_subcollection": "administracion_de_empresas_con_especialidad_en_proyectos_de_inversion"
+    },
+    {
+      "name_subcollection": "Administración de Empresas con área de concentración en Administración de Proyectos",
+      "setspec_subcollection": "administracion_de_empresas_con_area_de_concentracion_en_administracion_de_proyectos"
+    },
+    {
+      "name_subcollection": "Administración de Empresas con área de concentración en Marketing",
+      "setspec_subcollection": "administracion_de_empresas_con_area_de_concentracion_en_marketing"
+    },
+    {
+      "name_subcollection": "Administración de la Manufactura",
+      "setspec_subcollection": "administracion_de_la_manufactura"
+    },
+    {
+      "name_subcollection": "Administración y Dirección de Empresas",
+      "setspec_subcollection": "administracion_y_direccion_de_empresas"
+    },
+    {
+      "name_subcollection": "Anthropological Studies of Mexico",
+      "setspec_subcollection": "anthropological_studies_of_mexico"
+    },
+    {
+      "name_subcollection": "Antropología",
+      "setspec_subcollection": "antropologia"
+    },
+    {
+      "name_subcollection": "Applied Linguistics",
+      "setspec_subcollection": "applied_linguistics"
+    },
+    {
+      "name_subcollection": "Biomedicina Clínica",
+      "setspec_subcollection": "biomedicina_clinica"
+    },
+    {
+      "name_subcollection": "Biotecnología",
+      "setspec_subcollection": "biotecnologia"
+    },
+    {
+      "name_subcollection": "Calidad de la Educación",
+      "setspec_subcollection": "calidad_de_la_educacion"
+    },
+    {
+      "name_subcollection": "Ciencia de Alimentos",
+      "setspec_subcollection": "ciencia_de_alimentos"
+    },
+    {
+      "name_subcollection": "Ciencias con Especialidad en Ingeniería Electrónica",
+      "setspec_subcollection": "ciencias_con_especialidad_en_ingenieria_electronica"
+    },
+    {
+      "name_subcollection": "Ciencias con Especialidad en Ingeniería Industrial",
+      "setspec_subcollection": "ciencias_con_especialidad_en_ingenieria_industrial"
+    },
+    {
+      "name_subcollection": "Ciencias con Especialidad en Ingeniería Química",
+      "setspec_subcollection": "ciencias_con_especialidad_en_ingenieria_quimica"
+    },
+    {
+      "name_subcollection": "Ciencias con Especialidad en Ingeniería en Sistemas Computacionales",
+      "setspec_subcollection": "ciencias_con_especialidad_en_ingenieria_en_sistemas_computacionales"
+    },
+    {
+      "name_subcollection": "Ciencias de la Computación",
+      "setspec_subcollection": "ciencias_de_la_computacion"
+    },
+    {
+      "name_subcollection": "Ciencias en Ingeniería Industrial",
+      "setspec_subcollection": "ciencias_en_ingenieria_industrial"
+    },
+    {
+      "name_subcollection": "Ciencias en Ingeniería Industrial con área de concentración en Estadística Aplicada",
+      "setspec_subcollection": "ciencias_en_ingenieria_industrial_con_area_de_concentracion_en_estadistica_aplicada"
+    },
+    {
+      "name_subcollection": "Ciencias en Ingeniería Industrial con área de concentración en Optimización y Sistemas Logísticos",
+      "setspec_subcollection": "ciencias_en_ingenieria_industrial_con_area_de_concentracion_en_optimizacion_y_sistemas_logisticos"
+    },
+    {
+      "name_subcollection": "Comunicación Pública",
+      "setspec_subcollection": "comunicacion_publica"
+    },
+    {
+      "name_subcollection": "Comunicación y Medios Digitales",
+      "setspec_subcollection": "comunicacion_y_medios_digitales"
+    },
+    {
+      "name_subcollection": "Derecho Empresarial",
+      "setspec_subcollection": "derecho_empresarial"
+    },
+    {
+      "name_subcollection": "Diseño de Información",
+      "setspec_subcollection": "diseno_de_informacion"
+    },
+    {
+      "name_subcollection": "Economía",
+      "setspec_subcollection": "economia"
+    },
+    {
+      "name_subcollection": "Estudios Antropológicos de México",
+      "setspec_subcollection": "estudios_antropologicos_de_mexico"
+    },
+    {
+      "name_subcollection": "Estudios de Norteamérica",
+      "setspec_subcollection": "estudios_de_norteamerica"
+    },
+    {
+      "name_subcollection": "Estudios sobre Estados Unidos de Norteamérica",
+      "setspec_subcollection": "estudios_sobre_estados_unidos_de_norteamerica"
+    },
+    {
+      "name_subcollection": "Gerencia de Proyectos de Construcción",
+      "setspec_subcollection": "gerencia_de_proyectos_de_construccion"
+    },
+    {
+      "name_subcollection": "Gerencia de Proyectos de Ductos",
+      "setspec_subcollection": "gerencia_de_proyectos_de_ductos"
+    },
+    {
+      "name_subcollection": "Gobernanza y Globalización",
+      "setspec_subcollection": "gobernanza_y_globalizacion"
+    },
+    {
+      "name_subcollection": "Ingeniería Electrónica",
+      "setspec_subcollection": "ingenieria_electronica"
+    },
+    {
+      "name_subcollection": "Ingeniería Química",
+      "setspec_subcollection": "ingenieria_quimica"
+    },
+    {
+      "name_subcollection": "Ingeniería de Procesos",
+      "setspec_subcollection": "ingenieria_de_procesos"
+    },
+    {
+      "name_subcollection": "Lengua y Literatura",
+      "setspec_subcollection": "lengua_y_literatura"
+    },
+    {
+      "name_subcollection": "Lengua y Literatura Hispanoamericana",
+      "setspec_subcollection": "lengua_y_literatura_hispanoamericana"
+    },
+    {
+      "name_subcollection": "Lingüística Aplicada",
+      "setspec_subcollection": "linguistica_aplicada"
+    },
+    {
+      "name_subcollection": "Marketing",
+      "setspec_subcollection": "marketing"
+    },
+    {
+      "name_subcollection": "Negocios Intenacionales (Master in International Management)",
+      "setspec_subcollection": "negocios_intenacionales_master_in_international_management"
+    },
+    {
+      "name_subcollection": "Orientación Familiar",
+      "setspec_subcollection": "orientacion_familiar"
+    },
+    {
+      "name_subcollection": "Psicología",
+      "setspec_subcollection": "psicologia"
+    },
+    {
+      "name_subcollection": "Psicología Clínica",
+      "setspec_subcollection": "psicologia_clinica"
+    },
+    {
+      "name_subcollection": "Psicología con orientación Clínica",
+      "setspec_subcollection": "psicologia_con_orientacion_clinica"
+    },
+    {
+      "name_subcollection": "Psicología con orientación Organizacional",
+      "setspec_subcollection": "psicologia_con_orientacion_organizacional"
+    },
+    {
+      "name_subcollection": "Sociologia",
+      "setspec_subcollection": "sociologia"
+    },
+    {
+      "name_subcollection": "Teoría y Crítica Literaria Latinoamericana",
+      "setspec_subcollection": "teoria_y_critica_literaria_latinoamericana"
+    }
+  ]
+}]

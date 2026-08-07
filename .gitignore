@@ -1,1 +1,16 @@
-afinando_colecciones_digitales/
+output/
+.claude/
+check_before_migration/
+amc_mets/
+__pycache__/
+tesis_doctorado/
+tesis_licenciatura/
+tesis_maestria/
+tesis_maestria_alma/
+tesis_doctorado_alma/
+dicts_metadata_colecciones/
+check_mets_collection/
+colecciones/
+items_colecciones_publicados/
+migracion_nuevadb/
+tesis/

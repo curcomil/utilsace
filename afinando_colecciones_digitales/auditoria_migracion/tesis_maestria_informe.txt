@@ -1,0 +1,1154 @@
+======================================================================
+  INFORME DE GENERACIÓN METS AIP
+======================================================================
+  Colección   : Tesis Maestría
+  Set         : tesis_maestria
+  Inicio      : 2026-07-21 17:27:59
+  Fin         : 2026-07-21 17:54:41
+  Duración    : 0:26:41
+  Items total : 598
+  Procesados  : 598
+  Errores item: 0
+  Imgs faltantes: 166
+
+──────────────────────────────────────────────────────────────────────
+  ARCHIVOS NO DESCARGADOS (166)
+  (el ZIP existe pero sin estas imágenes)
+──────────────────────────────────────────────────────────────────────
+
+  ZIP: ITEM@2341781781026910600.zip
+  Título: Diseño de Células de Manufactura en el área seamless
+  internal_id: 2341781781026910600
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mam/quevedo_l_xd/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mam/quevedo_l_xd/portada.pdf
+
+  ZIP: ITEM@17779389688221165.zip
+  Título: Determinacion del efecto antiinflamatorio de los extractos hexánicos, etanólicos y clorofórmicos de las plantas medicinales: Bursera aloexylon, Amphypteryngium adstringens, Tilia mexicana, Verbascum thapsus, Rosmarinus officinalis, Salvia hispanica, Aloe vera, Opuntia ficus-indica en un modelo animal
+  internal_id: 17779389688221165
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mbc/baez_c_g/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mbc/baez_c_g/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mbc/baez_c_g/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mbc/baez_c_g/indice.pdf
+
+  ZIP: ITEM@17779389688226107.zip
+  Título: Efectos electrofisiológicos del trióxido de arsénico sobre la corriente transitoria de potasio dependiente de voltaje en miocitos ventriculares del corazón de mamífero
+  internal_id: 17779389688226107
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mbc/mancilla_s_c/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mbc/mancilla_s_c/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mbc/mancilla_s_c/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mbc/mancilla_s_c/portada.pdf
+
+  ZIP: ITEM@6390121781026902566.zip
+  Título: Aplicación de películas comestibles a base de quitosano y mucílago de nopal en fresa (Fragaria ananassa) almacenada en refrigeración
+  internal_id: 6390121781026902566
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mca/ruiz_h_f/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mca/ruiz_h_f/portada.pdf
+
+  ZIP: ITEM@9754021781026998330.zip
+  Título: Agentes bactericidas/bacteriostaticos a partir de sorbato de potasio, carvacrol y timol
+  internal_id: 9754021781026998330
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mca/garcia_g_rm/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mca/garcia_g_rm/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mca/garcia_g_rm/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mca/garcia_g_rm/indice.pdf
+
+  ZIP: ITEM@17779389688223970.zip
+  Título: Desarrollo y evaluación de tratamientos con microondas de fresas
+  internal_id: 17779389688223970
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mca/villa_r_r/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mca/villa_r_r/portada.pdf
+
+  ZIP: ITEM@17779389688222109.zip
+  Título: Viabilidad y propiedades fisicoquímicas de leche fermentada probiótica
+  internal_id: 17779389688222109
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mca/vazquez_a_mm/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mca/vazquez_a_mm/portada.pdf
+
+  ZIP: ITEM@17779389688226111.zip
+  Título: Query Optimization Using Case-Based Reasoning
+  internal_id: 17779389688226111
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/martinez_m_la/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/martinez_m_la/portada.pdf
+
+  ZIP: ITEM@17779389688223929.zip
+  Título: Rotaciones multidimensionales generales
+  internal_id: 17779389688223929
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/cruz_m_ia/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/cruz_m_ia/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/cruz_m_ia/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/cruz_m_ia/portada.pdf
+
+  ZIP: ITEM@5583881781026917374.zip
+  Título: Modelado de un sistema de detección de intrusos
+  internal_id: 5583881781026917374
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/muniz_b_p/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/muniz_b_p/portada.pdf
+
+  ZIP: ITEM@17779389688222295.zip
+  Título: Modelado y Desarrollo de Objetos de Aprendizaje Móvil para Teléfono Celular de Pantalla Táctil
+  internal_id: 17779389688222295
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/olivares_g_md/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/olivares_g_md/portada.pdf
+
+  ZIP: ITEM@3439871781026977623.zip
+  Título: Indexation Service for Dataspaces
+  internal_id: 3439871781026977623
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/lopez_e_cm/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/lopez_e_cm/portada.pdf
+
+  ZIP: ITEM@9575541781026965340.zip
+  Título: Construcción de recursos de aprendizaje a partir de patrones de interacción
+  internal_id: 9575541781026965340
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/nava_z_a/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/nava_z_a/portada.pdf
+
+  ZIP: ITEM@3085311781026962227.zip
+  Título: Diseño de una aplicación para la simulación del Acoplamiento Molecular "Proteína-Ligando" Mediante Herramientas Basadas en Java
+  internal_id: 3085311781026962227
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/sepulveda_r_de/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/sepulveda_r_de/portada.pdf
+
+  ZIP: ITEM@4595781781026975231.zip
+  Título: Modelo de indexación de formas en sistemas VIR basado en ontologías
+  internal_id: 4595781781026975231
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/sanchez_l_se/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/sanchez_l_se/portada.pdf
+
+  ZIP: ITEM@17779389688225114.zip
+  Título: Evaluación dinámica de consultas en ambientes móviles
+  internal_id: 17779389688225114
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/zalapa_v_s/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mcc/zalapa_v_s/portada.pdf
+
+  ZIP: ITEM@17779389688227271.zip
+  Título: Actividad peroxidasa, antimicrobiana y hemolítica de complejos metal-ácido meclofenámico
+  internal_id: 17779389688227271
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mbt/palacios_h_td/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mbt/palacios_h_td/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mbt/palacios_h_td/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mbt/palacios_h_td/indice.pdf
+
+  ZIP: ITEM@2348641781026996674.zip
+  Título: Señalización de Ca2+intracelular en endotelio in situ de aorta de rata con diabetes mellitus tipo II
+  internal_id: 2348641781026996674
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mbt/paredes_j_ga/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mbt/paredes_j_ga/portada.pdf
+
+  ZIP: ITEM@2399761781027012280.zip
+  Título: Mejores prácticas de liderazgo competitivo con valor
+  internal_id: 2399761781027012280
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/macm/aguila_c_cm/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/macm/aguila_c_cm/portada.pdf
+
+  ZIP: ITEM@17779389688222066.zip
+  Título: Desarrollo de un instrumento de medición que evalué la calidad en el servicio, que presta el Sistema para el Desarrollo Integral de la Familia del Estado de Puebla
+  internal_id: 17779389688222066
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/macm/mateos_z_mm/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/macm/mateos_z_mm/portada.pdf
+
+  ZIP: ITEM@17779389688225903.zip
+  Título: Figurines from Hacienda Metepec, Teotihuacan, Mexico: a Stylistic Analysis
+  internal_id: 17779389688225903
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/man/scott_s/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/man/scott_s/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/man/scott_s/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/man/scott_s/indice.pdf
+
+  ZIP: ITEM@17779389688225215.zip
+  Título: Plan de Negocios para la creación de una institución que otorgue micro-créditos en la Sierra Norte del Estado de Puebla
+  internal_id: 17779389688225215
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/macf/ramos_p_v/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/macf/ramos_p_v/portada.pdf
+
+  ZIP: ITEM@5856351781026961126.zip
+  Título: El papel del Emprendedurismo en la formación de Clusters Industriales
+  internal_id: 5856351781026961126
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mcap/soriano_m_ma/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mcap/soriano_m_ma/portada.pdf
+
+  ZIP: ITEM@17779389688223177.zip
+  Título: Elaboración y validación de una serie de instrumentos para medir la habilidad de pensamiento crítico científico en alumnos de educación primaria
+  internal_id: 17779389688223177
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/morales_c_af/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/morales_c_af/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/morales_c_af/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/morales_c_af/indice.pdf
+
+  ZIP: ITEM@17779389688224276.zip
+  Título: El concepto ‘Espacio Territorial’: Fuente de comprensión del sentido que tiene para los indígenas el alfabetizarse
+  internal_id: 17779389688224276
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/chazaro_a_eh/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/chazaro_a_eh/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/chazaro_a_eh/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/chazaro_a_eh/indice.pdf
+
+  ZIP: ITEM@5084921781026945540.zip
+  Título: Variables actitudinales y motivacionales relacionadas con el logro matemático en la Universidad de las Américas- Puebla
+  internal_id: 5084921781026945540
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/fuentes_g_mm/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/fuentes_g_mm/portada.pdf
+
+  ZIP: ITEM@4161841781026921430.zip
+  Título: La participación local: Espacio de formación humana y desarrollo local. La dinámica comunitaria y el programa “Agua para Siempre”
+  internal_id: 4161841781026921430
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/bonilla_h_s/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/bonilla_h_s/portada.pdf
+
+  ZIP: ITEM@17779389688228184.zip
+  Título: TIC y transformación docente: cambios en el conocimiento, las creencias pedagógicas y la auto-percepción. Estudio de Casos en telesecundarias rurales
+  internal_id: 17779389688228184
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/sanchez_s_m/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/sanchez_s_m/portada.pdf
+
+  ZIP: ITEM@17779389688223521.zip
+  Título: Cambios en la representación social del conocimiento
+  internal_id: 17779389688223521
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/davila_f_ha/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/davila_f_ha/portada.pdf
+
+  ZIP: ITEM@17779389688223314.zip
+  Título: Evaluación del Programa Escuelas de Calidad en el nivel de Educación Primaria en el estado de Puebla. El caso de Asesores Técnico-Pedagógicos, Supervisores y Jefes de Sector: Un Estudio Cualitativo
+  internal_id: 17779389688223314
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/baruch_v_z/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/baruch_v_z/portada.pdf
+
+  ZIP: ITEM@1385241781026969649.zip
+  Título: Aproximación a las concepciones de las madres sobre género, familia y educación de los hijos. Estudio de caso en una comunidad Náhuatl del Municipio de Puebla
+  internal_id: 1385241781026969649
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/lopez_g_rr/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mce/lopez_g_rr/portada.pdf
+
+  ZIP: ITEM@17779389688224238.zip
+  Título: Estar loca en la Puebla del siglo XIX: El hospital de San Roque
+  internal_id: 17779389688224238
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mea/bojalil_d_a/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mea/bojalil_d_a/portada.pdf
+
+  ZIP: ITEM@5812021781027001098.zip
+  Título: La incomprensión del bienestar
+  internal_id: 5812021781027001098
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/estrada_p_g/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/estrada_p_g/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/estrada_p_g/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/estrada_p_g/portada.pdf
+
+  ZIP: ITEM@17779389688228654.zip
+  Título: Explicando las exportaciones mexicanas de la industria automotriz. Un análisis de series de tiempo
+  internal_id: 17779389688228654
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/fernandez_d_ao/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/fernandez_d_ao/portada.pdf
+
+  ZIP: ITEM@8881231781027004344.zip
+  Título: Los determinantes microeconómicos de la desigualdad en México: 1984-2002
+  internal_id: 8881231781027004344
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/flores_c_jr/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/flores_c_jr/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/flores_c_jr/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/flores_c_jr/indice.pdf
+
+  ZIP: ITEM@17779389688223755.zip
+  Título: Prueba de racionalidad para el mercado de capitales mexicano
+  internal_id: 17779389688223755
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/rodriguez_m_jd/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/rodriguez_m_jd/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/rodriguez_m_jd/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/rodriguez_m_jd/indice.pdf
+
+  ZIP: ITEM@1864851781026911742.zip
+  Título: Análisis del Proceso Electoral Presidencial Mexicano del 2 de julio 2006
+  internal_id: 1864851781026911742
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/enciso_b_op/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mec/enciso_b_op/portada.pdf
+
+  ZIP: ITEM@8884271781026903892.zip
+  Título: Caracterización del modulador electro-óptico APEtm microwave analog intensity con aplicación de transmisión de video compuesto
+  internal_id: 8884271781026903892
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/jimenez_p_jl/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/jimenez_p_jl/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/jimenez_p_jl/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/jimenez_p_jl/indice.pdf
+
+  ZIP: ITEM@2414021781026965651.zip
+  Título: Diseño de filtros elípticos en Mfilters
+  internal_id: 2414021781026965651
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/perez_s_jl/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/perez_s_jl/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/perez_s_jl/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/perez_s_jl/portada.pdf
+
+  ZIP: ITEM@17779389688227972.zip
+  Título: Modelado teórico y experimental de la transmisión de una señal FSK utilizando la técnica de modulación de coherencia luminosa
+  internal_id: 17779389688227972
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/morales_h_oe/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/morales_h_oe/portada.pdf
+
+  ZIP: ITEM@6470181781026964360.zip
+  Título: Transcriptor de Lenguaje de Señas a Texto
+  internal_id: 6470181781026964360
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/escalante_c_pa/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/escalante_c_pa/portada.pdf
+
+  ZIP: ITEM@4980421781026954770.zip
+  Título: Análisis y simulación de un convertidor eficiente con un sistema fotovoltaico para una carga no lineal
+  internal_id: 4980421781026954770
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/tzab_o_ee/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/tzab_o_ee/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/tzab_o_ee/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/tzab_o_ee/portada.pdf
+
+  ZIP: ITEM@17779389688225721.zip
+  Título: Convertidor CA-CD trifasico con alto factor de potencia y reducida emisión electromagnética
+  internal_id: 17779389688225721
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/zurita_o_la/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meie/zurita_o_la/portada.pdf
+
+  ZIP: ITEM@1938391781026992844.zip
+  Título: Protección de datos personales en México
+  internal_id: 1938391781026992844
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mco/velez_c_n/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mco/velez_c_n/indice.pdf
+
+  ZIP: ITEM@8943071781026949439.zip
+  Título: Diseño Económico Estadístico de Diagramas de Control X-S
+  internal_id: 8943071781026949439
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meii/caballero_m_so/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meii/caballero_m_so/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meii/caballero_m_so/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meii/caballero_m_so/portada.pdf
+
+  ZIP: ITEM@17779389688222212.zip
+  Título: Propuesta Algorítmica para el problema de máxima cobertura capacitado
+  internal_id: 17779389688222212
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meii/lopez_r_c/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meii/lopez_r_c/indice.pdf
+
+  ZIP: ITEM@5887211781026952464.zip
+  Título: Potencia de los arreglos ortogonales Taguchi, cuando se usan los índices señal-ruido
+  internal_id: 5887211781026952464
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meii/garcia_t_a/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meii/garcia_t_a/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meii/garcia_t_a/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meii/garcia_t_a/portada.pdf
+
+  ZIP: ITEM@5790121781026910520.zip
+  Título: Plan de exportación del tomate orgánico producido bajo invernadero a Alemania
+  internal_id: 5790121781026910520
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meni/rodriguez_m_am/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meni/rodriguez_m_am/portada.pdf
+
+  ZIP: ITEM@17779389688221752.zip
+  Título: Calidad de vida laboral en función de percepción de equidad en mandos intermedios de empresas de bienes y servicios
+  internal_id: 17779389688221752
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/meni/jure_s_jr/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/meni/jure_s_jr/indice.pdf
+
+  ZIP: ITEM@17779389688224521.zip
+  Título: Una reconstrucción crítica de la enseñanza de la globalización y del globalismo de los Estados Unidos de Norteamérica en la educación superior
+  internal_id: 17779389688224521
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mes/barragan_r_j/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mes/barragan_r_j/portada.pdf
+
+  ZIP: ITEM@7580471781026955262.zip
+  Título: Security after 9-11: United States and Canada´s security agendas in a changing world
+  internal_id: 7580471781026955262
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mes/alvarez_p_m/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mes/alvarez_p_m/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mes/alvarez_p_m/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mes/alvarez_p_m/portada.pdf
+
+  ZIP: ITEM@1878781781026985886.zip
+  Título: The symbolism of Martin Luther King, Jr. within American Society
+  internal_id: 1878781781026985886
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mes/ramirez_s_m/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mes/ramirez_s_m/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mes/ramirez_s_m/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mes/ramirez_s_m/indice.pdf
+
+  ZIP: ITEM@17779389688225793.zip
+  Título: Los libros de texto y la competencia pragmática
+  internal_id: 17779389688225793
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_varela_o_al/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_varela_o_al/portada.pdf
+
+  ZIP: ITEM@7373761781026915754.zip
+  Título: Estudio sobre Adquisición y usos específicos del Subjuntivo en Niños Mexicanos Nativos de tres, cuatro y cinco años
+  internal_id: 7373761781026915754
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_morales_a_ge/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_morales_a_ge/portada.pdf
+
+  ZIP: ITEM@1010481781027002672.zip
+  Título: Forms of Address and Speech Communities in the Foreign Language Classroom in Mexico
+  internal_id: 1010481781027002672
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_heydweiller_mr/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_heydweiller_mr/portada.pdf
+
+  ZIP: ITEM@17779389688222523.zip
+  Título: Pronunciation Instruction: Improving the Intelligibility and Comprehensibility of EFL learners in Mexico and the Relationship between Comprehensibility and Foreign Accent
+  internal_id: 17779389688222523
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_amieva_p_v/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_amieva_p_v/portada.pdf
+
+  ZIP: ITEM@7929301781027006478.zip
+  Título: La relación entre la participación y la identidad de estudiantes mexicanos manisfestada dentro de la comunidad de practica: Un estudio de caso
+  internal_id: 7929301781027006478
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_rodriguez_c_i/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_rodriguez_c_i/portada.pdf
+
+  ZIP: ITEM@17779389688226788.zip
+  Título: Preferencias de lectura en adolescentes: Estudio comparativo en dos secundarias en Puebla
+  internal_id: 17779389688226788
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_vicente_g_ia/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_vicente_g_ia/portada.pdf
+
+  ZIP: ITEM@4264991781026984525.zip
+  Título: Vocabulary Coverage in Textbooks for Learners of Spanish
+  internal_id: 4264991781026984525
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_hardy_ja/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_hardy_ja/portada.pdf
+
+  ZIP: ITEM@17779389688228544.zip
+  Título: La redacción en el contexto escolar. Enfoque e interacción entre maestra, libro de texto de español y alumnos de un salón de 6° de primaria en una escuela privada mexicana
+  internal_id: 17779389688228544
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_dominguez_g_m/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_dominguez_g_m/portada.pdf
+
+  ZIP: ITEM@17779389688224900.zip
+  Título: Changing perspectives: including spanish in the EFL classroom
+  internal_id: 17779389688224900
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_proskawer_e_m/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_proskawer_e_m/portada.pdf
+
+  ZIP: ITEM@17779389688226384.zip
+  Título: Identity Construction: The Complexity of EFL Academic Writing in Conclusions as Genre
+  internal_id: 17779389688226384
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_olmos_l_bp/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_olmos_l_bp/portada.pdf
+
+  ZIP: ITEM@4027571781027004887.zip
+  Título: Constructing gender ideology and identity via sexist discourse in two texts from the mexican editions of cosmopolitan and men´s health
+  internal_id: 4027571781027004887
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_johnson_k/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mla/_johnson_k/portada.pdf
+
+  ZIP: ITEM@1110481781027005855.zip
+  Título: Comparación de la capacidad predictiva del modelo de los cinco factores y el modelo de las evaluaciones centrales en la satisfacción laboral
+  internal_id: 1110481781027005855
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/moor/valckx_g_a/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/moor/valckx_g_a/portada.pdf
+
+  ZIP: ITEM@17779389688226193.zip
+  Título: Estrés laboral y comunicación organizacional en hombres y mujeres
+  internal_id: 17779389688226193
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/moor/millan_h_ma/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/moor/millan_h_ma/portada.pdf
+
+  ZIP: ITEM@17779389688224553.zip
+  Título: Indagación apreciativa: Impacto en el clima organizacional y actitud de compromiso
+  internal_id: 17779389688224553
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/moor/macias_s_jr/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/moor/macias_s_jr/portada.pdf
+
+  ZIP: ITEM@17779389688229190.zip
+  Título: Propuesta de un algoritmo exacto para resolver el problema de localización de máxima cobertura capacitado
+  internal_id: 17779389688229190
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mosl/gomez_g_jm/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mosl/gomez_g_jm/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mosl/gomez_g_jm/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mosl/gomez_g_jm/indice.pdf
+
+  ZIP: ITEM@8291951781026964044.zip
+  Título: Semántica operacional para lógicas no-monótonas
+  internal_id: 8291951781026964044
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/colmenares_g_le/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/colmenares_g_le/indice.pdf
+
+  ZIP: ITEM@17779389688225034.zip
+  Título: Modelo basado en la colaboración de facilitadores para apoyo al aprendizaje en sistemas tutores
+  internal_id: 17779389688225034
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/torres_c_fr/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/torres_c_fr/portada.pdf
+
+  ZIP: ITEM@5084141781026990649.zip
+  Título: Técnicas para mejorar el reconocimiento de voz en presencia de habla fuera del vocabulario
+  internal_id: 5084141781026990649
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/cuayahuitl_p_h/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/cuayahuitl_p_h/indice.pdf
+
+  ZIP: ITEM@1898121781026936940.zip
+  Título: GISELA X3 : Modelado estándar de datos geográficos tridimensionales con XML y su aplicación en un Sistema de Información Geográfica para Protección Civil
+  internal_id: 1898121781026936940
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/razo_r_af/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/razo_r_af/indice.pdf
+
+  ZIP: ITEM@17779389688222359.zip
+  Título: Estudio y análisis de la teoría de la multirresolución en el modelado de sólidos
+  internal_id: 17779389688222359
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/chacon_m_d/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/chacon_m_d/indice.pdf
+
+  ZIP: ITEM@5416991781026978723.zip
+  Título: Análisis y Desarrollo de Técnicas para la Exploración de un Ambiente Desconocido por un Robot Móvil
+  internal_id: 5416991781026978723
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/chavez_a_ja/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/chavez_a_ja/indice.pdf
+
+  ZIP: ITEM@2050121781027003796.zip
+  Título: Desarrollo de un exportador de datos geográficos en una arquitectura de componentes GIS
+  internal_id: 2050121781027003796
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/escobar_a_g/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/escobar_a_g/indice.pdf
+
+  ZIP: ITEM@17779389688225571.zip
+  Título: Monte Carlo aplicado a la auto-localización de robots
+  internal_id: 17779389688225571
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/garcia_b_ci/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/garcia_b_ci/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/garcia_b_ci/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/garcia_b_ci/portada.pdf
+
+  ZIP: ITEM@6737871781026959281.zip
+  Título: Lenguaje de Consultas para una Multibase de Datos
+  internal_id: 6737871781026959281
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/romero_m_m/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/romero_m_m/indice.pdf
+
+  ZIP: ITEM@6233731781026947513.zip
+  Título: Tecnologías de Información para un Ambiente Life-Long Learning Basado en Agentes
+  internal_id: 6233731781026947513
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/ocadiz_m_a/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/ocadiz_m_a/indice.pdf
+
+  ZIP: ITEM@17779389688221972.zip
+  Título: Modelado de agentes para una biblioteca digital en informática
+  internal_id: 17779389688221972
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/cocon_j_jf/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/cocon_j_jf/indice.pdf
+
+  ZIP: ITEM@3654091781026933598.zip
+  Título: Sistema de recuperación de información visual utilizando formas y colores para reconocimiento de lepidópteros mexicanos
+  internal_id: 3654091781026933598
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/cruz_o_ck/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/cruz_o_ck/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/cruz_o_ck/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/cruz_o_ck/portada.pdf
+
+  ZIP: ITEM@1951651781026936208.zip
+  Título: Estudio e Implementación de un Algoritmo de Detección de Colisiones Basado en Esferas
+  internal_id: 1951651781026936208
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/ramirez_o_md/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/ramirez_o_md/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/ramirez_o_md/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/ramirez_o_md/portada.pdf
+
+  ZIP: ITEM@17779389688227540.zip
+  Título: Constructor de modelos para mejorar el desempeño del razonamiento automático en OTTER
+  internal_id: 17779389688227540
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/carmona_f_me/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/carmona_f_me/indice.pdf
+
+  ZIP: ITEM@6852111781026931668.zip
+  Título: Reconocimiento de rostros utilizando redes neuronales
+  internal_id: 6852111781026931668
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/gutierrez_g_l/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/gutierrez_g_l/indice.pdf
+
+  ZIP: ITEM@7104741781026953262.zip
+  Título: Aproximación y manipulación de objetos definidos en CSG mediante octrees (árboles octales)
+  internal_id: 7104741781026953262
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/mora_l_ma/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/mora_l_ma/indice.pdf
+
+  ZIP: ITEM@6164721781026913102.zip
+  Título: Espacios Grupales de Aprendizaje: Explorando el Potencial de las Bibliotecas Digitales en la Educación
+  internal_id: 6164721781026913102
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/perez_c_d/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/perez_c_d/indice.pdf
+
+  ZIP: ITEM@2950551781026913342.zip
+  Título: Servicio de búsquedas en una arquitectura de componentes GIS
+  internal_id: 2950551781026913342
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/picen_x_pg/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/picen_x_pg/indice.pdf
+
+  ZIP: ITEM@9403151781026979270.zip
+  Título: Uso de cilindros generalizados para la detección de colisiones en robótica
+  internal_id: 9403151781026979270
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/gomez_b_ml/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/gomez_b_ml/indice.pdf
+
+  ZIP: ITEM@17779389688222315.zip
+  Título: Federación de Bibliotecas Digitales utilizando Agentes Móviles
+  internal_id: 17779389688222315
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/nava_m_se/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/nava_m_se/indice.pdf
+
+  ZIP: ITEM@8251841781026909466.zip
+  Título: Consultas espaciales en una arquitectura de componentes GIS
+  internal_id: 8251841781026909466
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/loranca_m_o/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/loranca_m_o/indice.pdf
+
+  ZIP: ITEM@17779389688227139.zip
+  Título: Agentes Móviles en Bibliotecas Digitales
+  internal_id: 17779389688227139
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/perez_l_cv/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/perez_l_cv/indice.pdf
+
+  ZIP: ITEM@6675471781026918416.zip
+  Título: Integración de esquemas en bases de datos heterogéneas fuertemente acopladas
+  internal_id: 6675471781026918416
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/alvarez_c_g/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/alvarez_c_g/indice.pdf
+
+  ZIP: ITEM@17779389688229393.zip
+  Título: Fault Tolerance Framework for Embedded Real-Time Systems Construction
+  internal_id: 17779389688229393
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/garcia_r_ra/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/garcia_r_ra/indice.pdf
+
+  ZIP: ITEM@8049171781027006168.zip
+  Título: ASIS: Diseño y Aplicación de un Sistema Integral de Seguridad Informática para la UDLA
+  internal_id: 8049171781027006168
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/murillo_c_sr/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/murillo_c_sr/indice.pdf
+
+  ZIP: ITEM@1892331781026902814.zip
+  Título: Tecnologías de voz para el apoyo a la adquisición del lenguaje
+  internal_id: 1892331781026902814
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/toledo_c_mt/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/msp/toledo_c_mt/indice.pdf
+
+  ZIP: ITEM@3710271781026902482.zip
+  Título: Rentabilidad de las inversiones futuras en Pemex
+  internal_id: 3710271781026902482
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/de_l_ma/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/de_l_ma/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/de_l_ma/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/de_l_ma/portada.pdf
+
+  ZIP: ITEM@3720491781026955184.zip
+  Título: Proyecto de Inversión en una Planta Recicladora de PET en el Estado de Puebla
+  internal_id: 3720491781026955184
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/argueta_a_a/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/argueta_a_a/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/argueta_a_a/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/argueta_a_a/indice.pdf
+
+  ZIP: ITEM@6444701781026995974.zip
+  Título: Modelo de pronósticos para el área comercial de una empresa distribuidora de cerveza
+  internal_id: 6444701781026995974
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/nava_n_g/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/nava_n_g/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/nava_n_g/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/nava_n_g/portada.pdf
+
+  ZIP: ITEM@17779389688227672.zip
+  Título: Propuesta de manual de los métodos más importantes de la administración de operaciones en los servicios turísticos
+  internal_id: 17779389688227672
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/de_l_ap/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/de_l_ap/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/de_l_ap/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/de_l_ap/indice.pdf
+
+  ZIP: ITEM@8515511781027010463.zip
+  Título: Evaluación financiera para la apertura de un punto de venta en el estado de Oaxaca, de la empresa denominada industrias Joselyh S.A. de C.V.
+  internal_id: 8515511781027010463
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/mateos_l_ja/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/mateos_l_ja/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/mateos_l_ja/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/mateos_l_ja/indice.pdf
+
+  ZIP: ITEM@17779389688226739.zip
+  Título: Proyecto de inversión en un laboratorio de emisiones caso: Compra de equipos de emisiones de gases en modalidad reemplazo
+  internal_id: 17779389688226739
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/miranda_c_gh/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/miranda_c_gh/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/miranda_c_gh/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mepi/miranda_c_gh/indice.pdf
+
+  ZIP: ITEM@6040221781026912302.zip
+  Título: Análisis del impacto económico y financiero de un programa de ahorro de agua en los dispositivos de descarga en sanitarios de una institución de educación básica
+  internal_id: 6040221781026912302
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/carrillo_c_mm/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/carrillo_c_mm/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/carrillo_c_mm/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/carrillo_c_mm/portada.pdf
+
+  ZIP: ITEM@8845021781026947769.zip
+  Título: Evaluación económica de la implementación del reciclado de envases de plaguicidas y tratamiento del agua utilizada con el proceso de fotocatálisis solar
+  internal_id: 8845021781026947769
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/hammeken_a_am/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/hammeken_a_am/portada.pdf
+
+  ZIP: ITEM@5843141781026996440.zip
+  Título: Modulación arquitectónica para futuros centros de distribución del grupo LALA
+  internal_id: 5843141781026996440
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/lopez_l_ea/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/lopez_l_ea/portada.pdf
+
+  ZIP: ITEM@17779389688221466.zip
+  Título: Análisis y evaluación para elaborar una Propuesta Estratégica de Calidad en un Proyecto Global de Inversión denominado CENTIA, en la Universidad de las Américas, Puebla
+  internal_id: 17779389688221466
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/barragan_v_ja/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/barragan_v_ja/portada.pdf
+
+  ZIP: ITEM@17779389688229889.zip
+  Título: Análisis beneficio/costo de obras de protección contra inundación, tramo del río Alseseca en la colonia Hacienda
+  internal_id: 17779389688229889
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/solis_m_j/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/solis_m_j/portada.pdf
+
+  ZIP: ITEM@17779389688228047.zip
+  Título: Estudio de factibilidad y simulación Monte Carlo del proyecto de crecimiento de una preparatoria particular en la ciudad de Tlaxcala, Tlaxcala
+  internal_id: 17779389688228047
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/suarez_z_vm/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mgc/suarez_z_vm/portada.pdf
+
+  ZIP: ITEM@17779389688226526.zip
+  Título: La enseñanza programada en un programa remedial de ortografía
+  internal_id: 17779389688226526
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_blanco_f_aa/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_blanco_f_aa/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_blanco_f_aa/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_blanco_f_aa/portada.pdf
+
+  ZIP: ITEM@8192661781027002363.zip
+  Título: Constantes temáticas en torno al deseo en la cuentística de Juan García Ponce
+  internal_id: 8192661781027002363
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_reyes_v_jc/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_reyes_v_jc/portada.pdf
+
+  ZIP: ITEM@17779389688228420.zip
+  Título: El Hipogeo Secreto de Salvador Elizondo, una novela paradigmática del posmodernismo en México
+  internal_id: 17779389688228420
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_sabugal_t_e/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_sabugal_t_e/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_sabugal_t_e/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_sabugal_t_e/portada.pdf
+
+  ZIP: ITEM@17779389688224827.zip
+  Título: El teatro como recurso didáctico para la enseñanza de la literatura
+  internal_id: 17779389688224827
+  Archivos faltantes (1):
+    • apendiceA.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_otaolaurruchi_m_r/apendiceA.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mlh/_otaolaurruchi_m_r/apendiceA.pdf
+
+  ZIP: ITEM@1372921781026950469.zip
+  Título: Estilos de afrontamiento ante una separación amorosa en personas con pérdida parental en la infancia
+  internal_id: 1372921781026950469
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/zaragoza_t_rt/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/zaragoza_t_rt/portada.pdf
+
+  ZIP: ITEM@2119951781026994172.zip
+  Título: Bulimia nerviosa, estilos de afrontamiento y situaciones estresantes
+  internal_id: 2119951781026994172
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/echeverria_s_e/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/echeverria_s_e/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/echeverria_s_e/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/echeverria_s_e/indice.pdf
+
+  ZIP: ITEM@2848561781026985965.zip
+  Título: Trastorno de anorexia nerviosa, estilos de afrontamiento y situaciones estresantes
+  internal_id: 2848561781026985965
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/ayala_s_ch/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/ayala_s_ch/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/ayala_s_ch/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/ayala_s_ch/portada.pdf
+
+  ZIP: ITEM@17779389688229880.zip
+  Título: Trastorno por atracón, estilos de afrontamento al estrés y situaciones estresantes
+  internal_id: 17779389688229880
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/lopez_s_m/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/lopez_s_m/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/lopez_s_m/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/lopez_s_m/portada.pdf
+
+  ZIP: ITEM@17779389688224524.zip
+  Título: Influencia de la comunicación marital, la satisfacción familiar y laboral en la experiencia de la menopausia
+  internal_id: 17779389688224524
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/angeles_g_m/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/angeles_g_m/portada.pdf
+
+  ZIP: ITEM@9497031781026944878.zip
+  Título: Transtorno de identidad, factor común en los alumnos “problema” de bachillerato
+  internal_id: 9497031781026944878
+  Archivos faltantes (1):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/rodriguez_s_jl/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/rodriguez_s_jl/indice.pdf
+
+  ZIP: ITEM@2629511781026906067.zip
+  Título: Familia de Origen y Violencia Conyugal en Mujeres
+  internal_id: 2629511781026906067
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/collazo_m_gj/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mocl/collazo_m_gj/portada.pdf
+
+  ZIP: ITEM@7562711781026901560.zip
+  Título: La relation bilatérale Canada-Mexique: quel avenir ?
+  internal_id: 7562711781026901560
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mno/frappier_g/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mno/frappier_g/portada.pdf
+
+  ZIP: ITEM@17779389688223758.zip
+  Título: La gran estrategia de los Estados Unidos en la posguerra fría: Semejanzas y divergencias en las administraciones presidenciales
+  internal_id: 17779389688223758
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mno/perez_c_a/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mno/perez_c_a/portada.pdf
+
+  ZIP: ITEM@6072071781026989136.zip
+  Título: Análisis de los Sectores Agrícolas de México y Estados Unidos desde la Perspectiva de la Sincronización Económica: Una Evaluación General de los Efectos para México
+  internal_id: 6072071781026989136
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mno/minutti_l_m/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mno/minutti_l_m/portada.pdf
+
+  ZIP: ITEM@17779389688225124.zip
+  Título: Fuente asimétrica de CD operando en modo continuo para aplicaciones automotrices
+  internal_id: 17779389688225124
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mel/hernandez_f_s/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mel/hernandez_f_s/portada.pdf
+
+  ZIP: ITEM@1118071781026960094.zip
+  Título: Análisis de servucción para el pago a proveedores desde el centro de servicios administrativos compartidos Ajegroup
+  internal_id: 1118071781026960094
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mems/torres_s_m/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mems/torres_s_m/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mems/torres_s_m/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mems/torres_s_m/indice.pdf
+
+  ZIP: ITEM@3829281781026906952.zip
+  Título: Estudio de los fenómenos de transporte en el endulzamiento de gas natural
+  internal_id: 3829281781026906952
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/rocha_a_g/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/rocha_a_g/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/rocha_a_g/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/rocha_a_g/indice.pdf
+
+  ZIP: ITEM@17779389688222364.zip
+  Título: Segunda etapa de hidrotratamiento catalítico de gasóleos del petróleo maya empleando catalizadores CoMo y NiMo soportados
+  internal_id: 17779389688222364
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/gomez_s_mi/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/gomez_s_mi/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/gomez_s_mi/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/gomez_s_mi/indice.pdf
+
+  ZIP: ITEM@9901091781027008207.zip
+  Título: Desarrollo de una propuesta para la construcción de una planta piloto para el reciclaje de los componentes de las baterías níquel-cadmio
+  internal_id: 9901091781027008207
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/morales_g_lt/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/morales_g_lt/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/morales_g_lt/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/morales_g_lt/portada.pdf
+
+  ZIP: ITEM@17779389688221756.zip
+  Título: Obtención de capsicinoides a partir de la merma en el enlatado de chiles de conserva
+  internal_id: 17779389688221756
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/mendez_m_ad/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/mendez_m_ad/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/mendez_m_ad/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mqi/mendez_m_ad/portada.pdf
+
+  ZIP: ITEM@17779389688221463.zip
+  Título: Discourse Across Borders: A Quantitative Analysis of Mexican and American Media Discourses
+  internal_id: 17779389688221463
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mlam/_owens_js/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mlam/_owens_js/portada.pdf
+
+  ZIP: ITEM@17779389688224609.zip
+  Título: Las visiones tarianas (“Fuera de programa” y “El hombre del perro amarillo” de Francisco Tario, bajo una perspectiva neofantástica)
+  internal_id: 17779389688224609
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/mtl/perez_m_rf/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/mtl/perez_m_rf/portada.pdf
+
+======================================================================
+  FIN DEL INFORME
+======================================================================

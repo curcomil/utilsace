@@ -1,0 +1,67 @@
+======================================================================
+  INFORME DE GENERACIÓN METS AIP
+======================================================================
+  Colección   : Tesis Doctorado
+  Set         : tesis_doctorado
+  Inicio      : 2026-07-23 16:05:37
+  Fin         : 2026-07-23 16:08:21
+  Duración    : 0:02:44
+  Items total : 102
+  Procesados  : 102
+  Errores item: 0
+  Imgs faltantes: 7
+
+──────────────────────────────────────────────────────────────────────
+  ARCHIVOS NO DESCARGADOS (7)
+  (el ZIP existe pero sin estas imágenes)
+──────────────────────────────────────────────────────────────────────
+
+  ZIP: ITEM@17779389688229304.zip
+  Título: Adaptación, ansiedad y autoestima en niños: comparación entre escuelas tradicional y Montessori
+  internal_id: 17779389688229304
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/dps/carrillo_a_md/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/dps/carrillo_a_md/portada.pdf
+
+  ZIP: ITEM@17779389688228839.zip
+  Título: OntOAIr: Construction of Lightweight Ontologies to Support Information Retrieval from Multiple Collections of Documents
+  internal_id: 17779389688228839
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/medina_n_ma/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/medina_n_ma/portada.pdf
+
+  ZIP: ITEM@17779389688223906.zip
+  Título: Spatial Data Modeling and Mining using a Graph-based Representation
+  internal_id: 17779389688223906
+  Archivos faltantes (2):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/pech_p_ma/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/pech_p_ma/portada.pdf
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/pech_p_ma/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/pech_p_ma/indice.pdf
+
+  ZIP: ITEM@17779389688224884.zip
+  Título: Orthogonal polytopes: study and application
+  internal_id: 17779389688224884
+  Archivos faltantes (2):
+    • indice.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/perez_a_r/indice.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/perez_a_r/indice.pdf
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/perez_a_r/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/perez_a_r/portada.pdf
+
+  ZIP: ITEM@2828551781026970431.zip
+  Título: Evacuation Planning using Answer Set Programming
+  internal_id: 2828551781026970431
+  Archivos faltantes (1):
+    • portada.pdf
+      URL   : https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/zepeda_c_c/portada.pdf
+      Causa : HTTPError: 404 Client Error:  for url: https://catarina.udlap.mx/u_dl_a/tales/documentos/dsc/zepeda_c_c/portada.pdf
+
+======================================================================
+  FIN DEL INFORME
+======================================================================

@@ -1,0 +1,136 @@
+================================================================================
+  RETRY METS — Instrucciones de uso
+================================================================================
+
+DESCRIPCIÓN
+-----------
+retry_mets.py es un script independiente que reintenta la descarga de archivos
+que fallaron durante una generación de METS AIP (ejecutada vía /mets/run en
+la API). Reutiliza todos los archivos que ya fueron descargados exitosamente y
+solo vuelve a intentar los que fallaron, evitando repetir la descarga completa.
+
+
+REQUISITOS PREVIOS
+------------------
+1. Haber ejecutado al menos una vez GET /mets/run?set=<setspec>&repo=<repo>
+   en la API, lo cual genera en el directorio de salida:
+     - {setspec}.tar.gz        → el paquete METS AIP
+     - {setspec}_informe.txt   → informe legible de la corrida
+     - {setspec}_issues.json   → registro estructurado de errores (requerido por este script)
+
+   NOTA: el archivo _issues.json solo se genera con versiones de la API que
+   incluyan write_issues_json() en el controller. Versiones anteriores no lo
+   producen.
+
+2. Python 3.10+ con las mismas dependencias que la API instaladas
+   (pymongo, requests, python-dotenv, lxml, etc.).
+
+3. Acceso a MongoDB: las variables de entorno del .env de la API deben estar
+   disponibles. El script las carga automáticamente si encuentra el .env.
+
+4. El directorio de salida (METS_OUTPUT_DIR del .env) debe ser accesible
+   desde la máquina donde se ejecuta el script.
+
+
+USO
+---
+Ejecutar desde cualquier terminal con Python:
+
+    python retry_mets.py --set <setspec> [--repo acervo|tesis] [--api-dir <ruta>]
+
+Argumentos:
+
+    --set      (obligatorio) El setspec de la colección, igual que se usó
+               en /mets/run. Ejemplos:
+                   --set archivo_historico_de_la_provincia_del_santo_evangelio
+                   --set tesis_ciencias:ingenieria_de_sistemas
+
+    --repo     (opcional, default: acervo) Repositorio MongoDB a usar.
+               Valores posibles: acervo, tesis
+               Debe coincidir con el repo usado en la corrida original.
+
+    --api-dir  (opcional) Ruta absoluta al directorio raíz de la API.
+               Si se omite, el script busca automáticamente subiendo niveles
+               de directorio desde su propia ubicación.
+
+Ejemplos completos:
+
+    python retry_mets.py --set archivo_miguel_covarrubias --repo acervo
+
+    python retry_mets.py --set tesis_ciencias --repo tesis ^
+        --api-dir "C:/Users/26193/Desktop/Work/Proyectos/servidor_OAI/API"
+
+
+FLUJO DE TRABAJO TÍPICO
+-----------------------
+1. Ejecutar /mets/run desde la API para generar el paquete inicial.
+
+2. Revisar el informe {setspec}_informe.txt en la carpeta de salida.
+   Si hay archivos en la sección "ARCHIVOS NO DESCARGADOS", hay candidatos
+   para retry.
+
+3. Correr retry_mets.py con el mismo --set y --repo de la corrida original.
+
+4. El script imprime en consola el progreso por item y archivo.
+
+5. Al finalizar, el tar.gz original se renombra a .tar.gz.bak y se genera
+   uno nuevo con los archivos recuperados integrados.
+
+6. El _issues.json se actualiza: solo quedan los archivos que siguen
+   fallando. Si todos se resolvieron queda vacío.
+
+7. Si aún quedan pendientes, se puede volver a ejecutar el script
+   (opera sobre el tar.gz actualizado, no el .bak).
+
+
+QUÉ HACE INTERNAMENTE
+----------------------
+Para cada item ZIP con archivos faltantes:
+
+  a) Abre el ZIP dentro del tar.gz y extrae los archivos ya descargados
+     como bytes en memoria (sin escribir en disco).
+
+  b) Re-consulta el record en MongoDB por internal_id para poder
+     regenerar el mets.xml correctamente.
+
+  c) Reintenta descargar cada archivo faltante:
+       - Si la URL empieza con "http" → descarga HTTP (igual que la API)
+       - Si es una ruta local          → lee desde disco
+
+  d) Fusiona archivos existentes + nuevas descargas y reconstruye el
+     item ZIP completo con mets.xml actualizado.
+
+  e) Reemplaza el ZIP en el tar.gz en memoria.
+
+Al terminar todos los items:
+  - Renombra el tar.gz original a .tar.gz.bak (respaldo)
+  - Escribe el nuevo tar.gz con los ZIPs actualizados
+  - Actualiza _issues.json conservando solo los errores no resueltos
+
+
+LIMITACIONES
+------------
+- Solo reintenta errores de tipo FILE (archivos faltantes dentro de items
+  que sí fueron incluidos en el tar.gz).
+
+- Los errores de tipo ITEM (items omitidos completamente por error crítico)
+  requieren volver a ejecutar /mets/run, ya que esos items no están en el
+  tar.gz y su ausencia también afecta los ZIPs de COLLECTION y COMMUNITY.
+
+- El tar.gz se carga completo en memoria. Para paquetes muy grandes
+  (>2 GB) esto puede ser un problema según la RAM disponible.
+
+- El script no regenera los ZIPs de COLLECTION ni COMMUNITY. Si un item
+  fue omitido en la corrida original, no aparecerá en esos índices aunque
+  se agregue manualmente.
+
+
+ARCHIVOS GENERADOS / MODIFICADOS
+----------------------------------
+  {setspec}.tar.gz         → reemplazado con la versión corregida
+  {setspec}.tar.gz.bak     → respaldo del tar.gz anterior
+  {setspec}_issues.json    → actualizado (solo quedan errores pendientes)
+  {setspec}_informe.txt    → NO se modifica (es el informe de la corrida original)
+
+
+================================================================================

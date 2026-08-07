@@ -1,0 +1,42 @@
+[
+  {
+    "name": "admin",
+    "email": "tesis_digitales@udlap.mx",
+    "username": "",
+    "password": "",
+    "role": "admin",
+    "assignedCollections": [],
+    "accessibleRoles": ["digitizer", "coordinator", "chief", "admin"],
+    "isActive": true
+  },
+  {
+    "name": "Sadiel Salgado García",
+    "email": "sadiel.salgado@udlap.mx",
+    "username": "",
+    "password": "",
+    "role": "digitizer",
+    "assignedCollections": [],
+    "accessibleRoles": ["digitizer"],
+    "isActive": true
+  },
+  {
+    "name": "María José Hernández Alonso",
+    "email": "maria.hernandez@udlap.mx",
+    "username": "",
+    "password": "",
+    "role": "coordinator",
+    "assignedCollections": [],
+    "accessibleRoles": ["coordinator"],
+    "isActive": true
+  },
+  {
+    "name": "María del Refugio Paisano Rodriguez",
+    "email": "maria.paisano@udlap.mx",
+    "username": "",
+    "password": "",
+    "role": "chief",
+    "assignedCollections": [],
+    "accessibleRoles": ["chief"],
+    "isActive": true
+  }
+]

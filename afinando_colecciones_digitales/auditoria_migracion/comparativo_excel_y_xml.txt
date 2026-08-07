@@ -1,0 +1,6 @@
+Coleccion (XML): Archivo Miguel Covarrubias
+======================================================================
+
+======================================================================
+Subcolecciones correctas: 96 / 96
+Subcolecciones con diferencias: 0

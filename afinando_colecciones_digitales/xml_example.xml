@@ -1,0 +1,28 @@
+<record>
+    <metadata>
+        <oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
+            xmlns:dc="http://purl.org/dc/elements/1.1/"
+            xmlns:dcterms="http://purl.org/dc/terms/" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">
+            <dc:title>Advertencias para los confessores de los naturales. Segunda parte</dc:title>
+            <dc:creator>Juan Bautista, OFM, 1555-¿1613?</dc:creator>
+            <dc:publisher>En Mexico : en el convento de Sanctiago Tlatilulco por M. Ocharte, 1600</dc:publisher>
+            <dc:date>1600</dc:date>
+            <dc:language>lat</dc:language>
+            <dc:language>spa</dc:language>
+            <dc:description>[16], 113-443, 104 hojas ; 8° (16 cm)</dc:description>
+            <dcterms:provenance>Convento de San Juan Bautista, Coyoacán.</dcterms:provenance>
+            <dcterms:identifier>COCY 0029</dcterms:identifier>
+            <dcterms:spatial>México, Ciudad de México</dcterms:spatial>
+            <dc:contributor>Melchor Ocharte</dc:contributor>
+            <dc:relation xsi:type="dcterms:isPartOf">Biblioteca Franciscana</dc:relation>
+            <dc:relation xsi:type="dcterms:URI">Marca de fuego del Convento de San Francisco de México (marca de fuego modelo: BJML-12083)</dc:relation>
+            <dc:relation xsi:type="dcterms:URI">Marca de fuego del Convento de San Francisco de México (marca de fuego variable: BF-12053.01)</dc:relation>
+            <dc:source>https://catarina.udlap.mx/xmLibris/projects/biblioteca_franciscana/book?key=book_jbc003.xml</dc:source>
+            <dc:source xsi:type="dcterms:URI">https://catarina.udlap.mx/ximg/db/xmlibris/biblioteca_franciscana/libros/san_juan_bautista_coyoacan/book_jbc003/2_contenido/_udlap_bf_acox_02_002.jpg</dc:source>
+            <dcterms:hasPart>Ex libris en estampa: "Ex Bibliotheca Magni Mexicani Conbentus S.P.N. S. Francisci"&lt;br&gt;Sello de la Biblioteca Studium&lt;br&gt;Escudo xilográfico en portada: "pax et bonum"</dcterms:hasPart>
+            <dcterms:extent>Luis Ocharte Figueroa</dcterms:extent>
+            <dc:identifier>oai:coleccionesdigitales.udlap.mx:17690194454155285</dc:identifier>
+            <dc:type>libros</dc:type>
+        </oai_dc:dc>
+    </metadata>
+</record>

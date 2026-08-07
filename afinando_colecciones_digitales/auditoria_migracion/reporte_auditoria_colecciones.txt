@@ -1,0 +1,6 @@
+REPORTE DE AUDITORÍA DE COLECCIONES
+============================================================
+Total ítems en METS:                5131
+  ✔  Correctos (colección coincide): 5131
+  ✘  Colección incorrecta (mismatch):0
+  ?  No encontrados en Excel:        0

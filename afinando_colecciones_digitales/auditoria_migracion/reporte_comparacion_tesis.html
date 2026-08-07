@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auditoría Tesis · XML vs ZIPs</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1117;--surface:#1a1d27;--surface2:#22263a;--border:#2e3350;
+  --text:#e2e8f0;--muted:#7c85a2;--accent:#3a86ff;--green:#2ec4b6;
+  --warn:#ff6b6b;--yellow:#ffd166;--purple:#b48af7;
+  --font:'Inter','Segoe UI',system-ui,sans-serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:1.2rem 2rem}
+header h1{font-size:1.25rem;font-weight:700}
+header p{font-size:.78rem;color:var(--muted);margin-top:.25rem}
+
+nav{background:var(--surface);border-bottom:1px solid var(--border);display:flex;padding:0 2rem}
+nav button{background:none;border:none;color:var(--muted);padding:.75rem 1.2rem;font-size:.85rem;
+  cursor:pointer;border-bottom:2px solid transparent;transition:.15s}
+nav button:hover{color:var(--text)}
+nav button.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+.panel{display:none;padding:1.5rem 2rem;max-width:1400px;margin:0 auto}
+.panel.active{display:block}
+
+/* STAT CARDS */
+.stats{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.4rem;min-width:140px;flex:1}
+.stat .n{font-size:2rem;font-weight:800;line-height:1}
+.stat .l{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:.3rem}
+
+.n-blue{color:var(--accent)}
+.n-green{color:var(--green)}
+.n-red{color:var(--warn)}
+.n-yellow{color:var(--yellow)}
+.n-purple{color:var(--purple)}
+.muted{color:var(--muted)}
+
+/* RESUMEN TABLE */
+.resumen-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;margin-bottom:1.5rem}
+.resumen-wrap h3{padding:.8rem 1.2rem;font-size:.82rem;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--muted);border-bottom:1px solid var(--border)}
+.resumen-wrap table{width:100%;border-collapse:collapse;font-size:.84rem}
+.resumen-wrap thead{background:var(--surface2)}
+.resumen-wrap th{padding:.6rem 1rem;text-align:left;font-size:.72rem;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--muted);font-weight:600}
+.resumen-wrap td{padding:.55rem 1rem;border-top:1px solid var(--border)}
+.resumen-wrap tr:hover td{background:rgba(255,255,255,.02)}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+
+/* CHARTS */
+.charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:1.2rem;margin-bottom:1.5rem}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem}
+.chart-card h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:1rem}
+.chart-card canvas{max-height:260px}
+
+/* TYPE CARDS */
+.type-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  margin-bottom:1.5rem;overflow:hidden}
+.type-header{display:flex;align-items:baseline;gap:1rem;padding:1.2rem 1.5rem;
+  border-bottom:1px solid var(--border);background:var(--surface2)}
+.type-header h2{font-size:1.05rem;font-weight:700}
+.type-source{font-size:.75rem;color:var(--muted)}
+
+.progress-wrap{position:relative;height:6px;background:var(--surface2);margin:0}
+.progress-bar{height:100%;transition:width .4s ease}
+.bar-green{background:var(--green)}
+.bar-yellow{background:var(--yellow)}
+.bar-red{background:var(--warn)}
+.progress-label{position:absolute;right:.8rem;top:-1.4rem;font-size:.72rem;color:var(--muted)}
+
+.type-stats{display:flex;flex-wrap:wrap;gap:.8rem;padding:1rem 1.5rem;border-bottom:1px solid var(--border)}
+.tstat{background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  padding:.7rem 1rem;min-width:130px;flex:1}
+.tn{font-size:1.6rem;font-weight:800;line-height:1}
+.tl{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:.25rem}
+
+/* DETAILS */
+details{border-top:1px solid var(--border)}
+.det-summary{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.5rem;
+  cursor:pointer;user-select:none;list-style:none;font-size:.88rem;font-weight:600}
+.det-summary:hover{background:rgba(255,255,255,.03)}
+.det-summary.warn{color:#ffb0b0}
+.det-summary.info{color:#a0c4ff}
+.badge-count{font-size:.8rem;font-weight:700;padding:.2rem .6rem;border-radius:20px;
+  background:var(--surface2);border:1px solid var(--border)}
+.det-body{padding:1rem 1.5rem 1.5rem}
+
+/* TABLES */
+.tbl-search-wrap{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
+.tbl-search{background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  padding:.45rem .8rem;border-radius:6px;font-size:.82rem;outline:none;flex:1;max-width:380px}
+.tbl-search:focus{border-color:var(--accent)}
+.tbl-count{font-size:.78rem;color:var(--muted)}
+.tbl-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+thead{background:var(--surface2)}
+th{padding:.6rem .9rem;text-align:left;font-weight:600;font-size:.72rem;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--muted)}
+tbody tr{border-top:1px solid var(--border)}
+tbody tr:hover{background:var(--surface2)}
+td{padding:.5rem .9rem;vertical-align:middle}
+.td-title{max-width:520px}
+.mms{font-size:.72rem;color:var(--muted);font-family:monospace}
+
+.ok-msg{color:var(--green);font-size:.88rem;padding:.6rem 0}
+.link-anchor{color:var(--accent)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Auditoría Tesis — Comparación XML vs ZIPs</h1>
+  <p>Fuentes XML: items_en_collection.xml &nbsp;·&nbsp; Generado: 2026-06-01 12:57</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPanel('dashboard',this)">Dashboard</button>
+  <button onclick="showPanel('detalle',this)">Detalle por Tipo</button>
+  <button onclick="showPanel('excel',this)">Reporte Excel</button>
+</nav>
+
+<!-- ── DASHBOARD ── -->
+<div class="panel active" id="panel-dashboard">
+
+  <div class="stats">
+    <div class="stat"><div class="n n-blue">251</div><div class="l">Total en XML</div></div>
+    <div class="stat"><div class="n n-purple">536</div><div class="l">Total en ZIPs</div></div>
+    <div class="stat"><div class="n n-green">233</div><div class="l">Coinciden</div></div>
+    <div class="stat"><div class="n n-red">1</div><div class="l">Solo en XML (no en ZIP)</div></div>
+    <div class="stat"><div class="n n-yellow">261</div><div class="l">Solo en ZIP (no en XML)</div></div>
+  </div>
+
+  <div class="resumen-wrap">
+    <h3>Resumen por tipo de tesis</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th class="num">En XML</th>
+          <th class="num">En ZIP</th>
+          <th class="num">Coinciden</th>
+          <th class="num">Faltan en ZIP</th>
+          <th class="num">Extra en ZIP</th>
+          <th class="num">% Migrado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="#sec-tesis_maestria" class="link-anchor">Tesis Maestría</a></td>
+          <td class="num">251</td>
+          <td class="num">536</td>
+          <td class="num n-green">233</td>
+          <td class="num n-red">1</td>
+          <td class="num n-yellow">261</td>
+          <td class="num">92.8%</td>
+        </tr>
+        <tr style="border-top:2px solid var(--border);font-weight:700">
+          <td>TOTAL</td>
+          <td class="num">251</td>
+          <td class="num">536</td>
+          <td class="num n-green">233</td>
+          <td class="num n-red">1</td>
+          <td class="num n-yellow">261</td>
+          <td class="num">92.8%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Comparación por tipo (agrupada)</h3>
+      <canvas id="chartComparacion"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Estado de migración</h3>
+      <canvas id="chartDonut"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── DETALLE ── -->
+<div class="panel" id="panel-detalle">
+  
+<div class="type-card" id="sec-tesis_maestria">
+  <div class="type-header">
+    <h2>Tesis Maestría</h2>
+    <span class="type-source">XML: items_en_collection.xml</span>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar bar-yellow" style="width:93%"></div>
+    <span class="progress-label">93% migrado</span>
+  </div>
+
+  <div class="type-stats">
+    <div class="tstat"><div class="tn n-blue">251</div><div class="tl">Registros en XML</div></div>
+    <div class="tstat"><div class="tn n-purple">536</div><div class="tl">Ítems en carpeta ZIP</div></div>
+    <div class="tstat"><div class="tn n-green">233</div><div class="tl">Coincidencias</div></div>
+    <div class="tstat"><div class="tn n-red">1</div><div class="tl">Solo en XML (faltan en ZIP)</div></div>
+    <div class="tstat"><div class="tn n-yellow">261</div><div class="tl">Solo en ZIP (no en XML)</div></div>
+  </div>
+
+  <details open>
+    <summary class="det-summary warn">
+      <span>Registros en XML que NO están en carpeta ZIP</span>
+      <span class="badge-count n-red">1</span>
+    </summary>
+    <div class="det-body">
+      <div class="tbl-wrap">
+          <div class="tbl-search-wrap">
+            <input class="tbl-search" data-table="t-ead-tesis_maestria" type="search" placeholder="Buscar…">
+            <span class="tbl-count">1 registros</span>
+          </div>
+          <table id="t-ead-tesis_maestria">
+            <thead><tr><th>#</th><th>Título (XML)</th><th>MMS ID</th></tr></thead>
+            <tbody><tr>
+              <td class="num muted">1</td>
+              <td class="td-title" title="Telegrama">Telegrama</td>
+              <td><code class="mms">MMS_ID_99260578809628</code></td>
+            </tr></tbody>
+          </table>
+        </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary class="det-summary info">
+      <span>Registros en carpeta ZIP que NO están en XML</span>
+      <span class="badge-count n-yellow">261</span>
+    </summary>
+    <div class="det-body">
+      <div class="tbl-wrap">
+          <div class="tbl-search-wrap">
+            <input class="tbl-search" data-table="t-zip-tesis_maestria" type="search" placeholder="Buscar…">
+            <span class="tbl-count">261 registros</span>
+          </div>
+          <table id="t-zip-tesis_maestria">
+            <thead><tr><th>#</th><th>Título (ZIP)</th><th>Archivo ZIP</th></tr></thead>
+            <tbody><tr>
+              <td class="num muted">1</td>
+              <td class="td-title" title="A Design Anthropology Approach to Understanding Trust in a Clean Cookstove Intervention in Retalhuleu and Totonicapán, Guatemala">A Design Anthropology Approach to Understanding Trust in a Clean Cookstove Intervention in Retalhule…</td>
+              <td><code class="mms">ITEM@9999-17779389688228641.zip</code></td>
+            </tr><tr>
+              <td class="num muted">2</td>
+              <td class="td-title" title="©A: Un modelo para facilitar el manejo de derechos de autor en objetos de aprendizaje">©A: Un modelo para facilitar el manejo de derechos de autor en objetos de aprendizaje</td>
+              <td><code class="mms">ITEM@9999-17779389688229130.zip</code></td>
+            </tr><tr>
+              <td class="num muted">3</td>
+              <td class="td-title" title="Actitudes ante errores a partir de las composiciones de alumnos de nivel intermedio-avanzado de Inglés como Lengua Extranjera (ILE): una comparación entre maestros nativos y no nativos">Actitudes ante errores a partir de las composiciones de alumnos de nivel intermedio-avanzado de Ingl…</td>
+              <td><code class="mms">ITEM@9999-17779389688225891.zip</code></td>
+            </tr><tr>
+              <td class="num muted">4</td>
+              <td class="td-title" title="Actitudes y significado psicológico hacia religión, religiosidad, espiritualidad, vida y sentido de vida">Actitudes y significado psicológico hacia religión, religiosidad, espiritualidad, vida y sentido de …</td>
+              <td><code class="mms">ITEM@9999-17779389688226366.zip</code></td>
+            </tr><tr>
+              <td class="num muted">5</td>
+              <td class="td-title" title="Agentes bactericidas/bacteriostaticos a partir de sorbato de potasio, carvacrol y timol">Agentes bactericidas/bacteriostaticos a partir de sorbato de potasio, carvacrol y timol</td>
+              <td><code class="mms">ITEM@9999-17779389688229367.zip</code></td>
+            </tr><tr>
+              <td class="num muted">6</td>
+              <td class="td-title" title="Algoritmo basado en Wavelets aplicado a la detección de incendios forestales">Algoritmo basado en Wavelets aplicado a la detección de incendios forestales</td>
+              <td><code class="mms">ITEM@9999-17779389688225263.zip</code></td>
+            </tr><tr>
+              <td class="num muted">7</td>
+              <td class="td-title" title="Algoritmo Genético para el problema de formación de Células de Manufactura con secuencia">Algoritmo Genético para el problema de formación de Células de Manufactura con secuencia</td>
+              <td><code class="mms">ITEM@9999-17779389688226400.zip</code></td>
+            </tr><tr>
+              <td class="num muted">8</td>
+              <td class="td-title" title="Algoritmo para detección de vibraciones anormales en maquinarias utilizando la transformada wavelet">Algoritmo para detección de vibraciones anormales en maquinarias utilizando la transformada wavelet</td>
+              <td><code class="mms">ITEM@9999-17779389688226700.zip</code></td>
+            </tr><tr>
+              <td class="num muted">9</td>
+              <td class="td-title" title="Algoritmo para secuenciación y ruteo en un sistema productivo FlowShop">Algoritmo para secuenciación y ruteo en un sistema productivo FlowShop</td>
+              <td><code class="mms">ITEM@9999-17779389688225213.zip</code></td>
+            </tr><tr>
+              <td class="num muted">10</td>
+              <td class="td-title" title="Alineamiento y Flexibilidad elementos fundamentales en la organización">Alineamiento y Flexibilidad elementos fundamentales en la organización</td>
+              <td><code class="mms">ITEM@9999-17779389688228936.zip</code></td>
+            </tr><tr>
+              <td class="num muted">11</td>
+              <td class="td-title" title="Análisis de algoritmos para reconocimiento de caracteres manuscritos de un solo escritor: caso de Porfirio Díaz">Análisis de algoritmos para reconocimiento de caracteres manuscritos de un solo escritor: caso de Po…</td>
+              <td><code class="mms">ITEM@9999-17779389688228165.zip</code></td>
+            </tr><tr>
+              <td class="num muted">12</td>
+              <td class="td-title" title="Análisis de estabilidad de una línea de transmisión con carga no lineal">Análisis de estabilidad de una línea de transmisión con carga no lineal</td>
+              <td><code class="mms">ITEM@9999-17779389688227469.zip</code></td>
+            </tr><tr>
+              <td class="num muted">13</td>
+              <td class="td-title" title="Análisis de la planeación y construcción de las Casas del Sorteo UDLA">Análisis de la planeación y construcción de las Casas del Sorteo UDLA</td>
+              <td><code class="mms">ITEM@9999-17779389688221959.zip</code></td>
+            </tr><tr>
+              <td class="num muted">14</td>
+              <td class="td-title" title="Análisis de los Sectores Agrícolas de México y Estados Unidos desde la Perspectiva de la Sincronización Económica: Una Evaluación General de los Efectos para México">Análisis de los Sectores Agrícolas de México y Estados Unidos desde la Perspectiva de la Sincronizac…</td>
+              <td><code class="mms">ITEM@9999-17779389688229030.zip</code></td>
+            </tr><tr>
+              <td class="num muted">15</td>
+              <td class="td-title" title="Análisis de propuestas de política exterior para los Estados Unidos planteada después de la guerra fría">Análisis de propuestas de política exterior para los Estados Unidos planteada después de la guerra f…</td>
+              <td><code class="mms">ITEM@9999-17779389688226892.zip</code></td>
+            </tr><tr>
+              <td class="num muted">16</td>
+              <td class="td-title" title="Análisis de servucción para el pago a proveedores desde el centro de servicios administrativos compartidos Ajegroup">Análisis de servucción para el pago a proveedores desde el centro de servicios administrativos compa…</td>
+              <td><code class="mms">ITEM@9999-17779389688224487.zip</code></td>
+            </tr><tr>
+              <td class="num muted">17</td>
+              <td class="td-title" title="Análisis del impacto económico y financiero de un programa de ahorro de agua en los dispositivos de descarga en sanitarios de una institución de educación básica">Análisis del impacto económico y financiero de un programa de ahorro de agua en los dispositivos de …</td>
+              <td><code class="mms">ITEM@9999-17779389688228514.zip</code></td>
+            </tr><tr>
+              <td class="num muted">18</td>
+              <td class="td-title" title="Análisis del Proceso Electoral Presidencial Mexicano del 2 de julio 2006">Análisis del Proceso Electoral Presidencial Mexicano del 2 de julio 2006</td>
+              <td><code class="mms">ITEM@9999-17779389688228070.zip</code></td>
+            </tr><tr>
+              <td class="num muted">19</td>
+              <td class="td-title" title="Análisis y Desarrollo de Técnicas para la Exploración de un Ambiente Desconocido por un Robot Móvil">Análisis y Desarrollo de Técnicas para la Exploración de un Ambiente Desconocido por un Robot Móvil</td>
+              <td><code class="mms">ITEM@9999-17779389688229854.zip</code></td>
+            </tr><tr>
+              <td class="num muted">20</td>
+              <td class="td-title" title="Análisis y Diseño de Técnicas de inteligencia Artificial para Juegos y Ambientes de Suerte y Estrategia">Análisis y Diseño de Técnicas de inteligencia Artificial para Juegos y Ambientes de Suerte y Estrate…</td>
+              <td><code class="mms">ITEM@9999-17779389688226831.zip</code></td>
+            </tr><tr>
+              <td class="num muted">21</td>
+              <td class="td-title" title="Análisis y exploración de las tecnologías de Agentes Móviles y Jini en su contexto Cliente/Servidor para recuperación de información visual">Análisis y exploración de las tecnologías de Agentes Móviles y Jini en su contexto Cliente/Servidor …</td>
+              <td><code class="mms">ITEM@9999-17779389688226011.zip</code></td>
+            </tr><tr>
+              <td class="num muted">22</td>
+              <td class="td-title" title="Aplicación de películas comestibles a base de quitosano y mucílago de nopal en fresa (Fragaria ananassa) almacenada en refrigeración">Aplicación de películas comestibles a base de quitosano y mucílago de nopal en fresa (Fragaria anana…</td>
+              <td><code class="mms">ITEM@9999-17779389688226269.zip</code></td>
+            </tr><tr>
+              <td class="num muted">23</td>
+              <td class="td-title" title="Aplicaciones de la Videoconferencia en Bibliotecas Digitales">Aplicaciones de la Videoconferencia en Bibliotecas Digitales</td>
+              <td><code class="mms">ITEM@9999-17779389688229014.zip</code></td>
+            </tr><tr>
+              <td class="num muted">24</td>
+              <td class="td-title" title="Aproximación a las concepciones de las madres sobre género, familia y educación de los hijos. Estudio de caso en una comunidad Náhuatl del Municipio de Puebla">Aproximación a las concepciones de las madres sobre género, familia y educación de los hijos. Estudi…</td>
+              <td><code class="mms">ITEM@9999-17779389688229114.zip</code></td>
+            </tr><tr>
+              <td class="num muted">25</td>
+              <td class="td-title" title="Aproximación y manipulación de objetos definidos en CSG mediante octrees (árboles octales)">Aproximación y manipulación de objetos definidos en CSG mediante octrees (árboles octales)</td>
+              <td><code class="mms">ITEM@9999-17779389688227192.zip</code></td>
+            </tr><tr>
+              <td class="num muted">26</td>
+              <td class="td-title" title="ASIS: Diseño y Aplicación de un Sistema Integral de Seguridad Informática para la UDLA">ASIS: Diseño y Aplicación de un Sistema Integral de Seguridad Informática para la UDLA</td>
+              <td><code class="mms">ITEM@9999-17779389688226270.zip</code></td>
+            </tr><tr>
+              <td class="num muted">27</td>
+              <td class="td-title" title="Autoconcepto y Autodestructividad en Mujeres Dependientes de las Cirugías Estéticas y el Ejercicio físico">Autoconcepto y Autodestructividad en Mujeres Dependientes de las Cirugías Estéticas y el Ejercicio f…</td>
+              <td><code class="mms">ITEM@9999-17779389688226412.zip</code></td>
+            </tr><tr>
+              <td class="num muted">28</td>
+              <td class="td-title" title="Beca un Niño Indígena: análisis de política pública 2011 - 2017">Beca un Niño Indígena: análisis de política pública 2011 - 2017</td>
+              <td><code class="mms">ITEM@9999-17779389688229878.zip</code></td>
+            </tr><tr>
+              <td class="num muted">29</td>
+              <td class="td-title" title="Bulimia nerviosa, estilos de afrontamiento y situaciones estresantes">Bulimia nerviosa, estilos de afrontamiento y situaciones estresantes</td>
+              <td><code class="mms">ITEM@9999-17779389688223404.zip</code></td>
+            </tr><tr>
+              <td class="num muted">30</td>
+              <td class="td-title" title="Búsqueda Tabú para el Árbol de Expansión Capacitado">Búsqueda Tabú para el Árbol de Expansión Capacitado</td>
+              <td><code class="mms">ITEM@9999-17779389688226202.zip</code></td>
+            </tr><tr>
+              <td class="num muted">31</td>
+              <td class="td-title" title="Caracterización de compuestos con actividad antibacteriana a partir de extractos de linaloe (Bursera linanoe)">Caracterización de compuestos con actividad antibacteriana a partir de extractos de linaloe (Bursera…</td>
+              <td><code class="mms">ITEM@9999-17779389688227166.zip</code></td>
+            </tr><tr>
+              <td class="num muted">32</td>
+              <td class="td-title" title="Caracterización del modulador electro-óptico APEtm microwave analog intensity con aplicación de transmisión de video compuesto">Caracterización del modulador electro-óptico APEtm microwave analog intensity con aplicación de tran…</td>
+              <td><code class="mms">ITEM@9999-17779389688222260.zip</code></td>
+            </tr><tr>
+              <td class="num muted">33</td>
+              <td class="td-title" title="Comparación de dos mezclas de aceites, a partir de su termoxidación en ausencia de alimento, de su degradación durante el freído de papas a la francesa y de las propiedades del producto frito obtenido">Comparación de dos mezclas de aceites, a partir de su termoxidación en ausencia de alimento, de su d…</td>
+              <td><code class="mms">ITEM@9999-17779389688228566.zip</code></td>
+            </tr><tr>
+              <td class="num muted">34</td>
+              <td class="td-title" title="Comparación de la capacidad predictiva del modelo de los cinco factores y el modelo de las evaluaciones centrales en la satisfacción laboral">Comparación de la capacidad predictiva del modelo de los cinco factores y el modelo de las evaluacio…</td>
+              <td><code class="mms">ITEM@9999-17779389688226884.zip</code></td>
+            </tr><tr>
+              <td class="num muted">35</td>
+              <td class="td-title" title="Compresión de imágenes fijas en MATLAB a través de DCT y WAVELET">Compresión de imágenes fijas en MATLAB a través de DCT y WAVELET</td>
+              <td><code class="mms">ITEM@9999-17779389688224549.zip</code></td>
+            </tr><tr>
+              <td class="num muted">36</td>
+              <td class="td-title" title="Comunicación organizacional y satisfacción laboral en docentes de instituciones de educación de nivel superior">Comunicación organizacional y satisfacción laboral en docentes de instituciones de educación de nive…</td>
+              <td><code class="mms">ITEM@9999-17779389688225058.zip</code></td>
+            </tr><tr>
+              <td class="num muted">37</td>
+              <td class="td-title" title="Comunicación organizacional y Satisfacción laboral y comparación de ésta entre géneros y la edad">Comunicación organizacional y Satisfacción laboral y comparación de ésta entre géneros y la edad</td>
+              <td><code class="mms">ITEM@9999-17779389688222136.zip</code></td>
+            </tr><tr>
+              <td class="num muted">38</td>
+              <td class="td-title" title="Concreteness and Translation Ambiguity Effects: Exploring the Lexical Organization in the Bilingual Mental Lexicon">Concreteness and Translation Ambiguity Effects: Exploring the Lexical Organization in the Bilingual …</td>
+              <td><code class="mms">ITEM@9999-17779389688221522.zip</code></td>
+            </tr><tr>
+              <td class="num muted">39</td>
+              <td class="td-title" title="Constantes temáticas en torno al deseo en la cuentística de Juan García Ponce">Constantes temáticas en torno al deseo en la cuentística de Juan García Ponce</td>
+              <td><code class="mms">ITEM@9999-17779389688222431.zip</code></td>
+            </tr><tr>
+              <td class="num muted">40</td>
+              <td class="td-title" title="Construcción de recursos de aprendizaje a partir de patrones de interacción">Construcción de recursos de aprendizaje a partir de patrones de interacción</td>
+              <td><code class="mms">ITEM@9999-17779389688224808.zip</code></td>
+            </tr><tr>
+              <td class="num muted">41</td>
+              <td class="td-title" title="Construcción de tanques cilíndricos verticales fondo plano techo flotante">Construcción de tanques cilíndricos verticales fondo plano techo flotante</td>
+              <td><code class="mms">ITEM@9999-17779389688226163.zip</code></td>
+            </tr><tr>
+              <td class="num muted">42</td>
+              <td class="td-title" title="Constructing gender ideology and identity via sexist discourse in two texts from the mexican editions of cosmopolitan and men’s health">Constructing gender ideology and identity via sexist discourse in two texts from the mexican edition…</td>
+              <td><code class="mms">ITEM@9999-17779389688224484.zip</code></td>
+            </tr><tr>
+              <td class="num muted">43</td>
+              <td class="td-title" title="Consultas espaciales en una arquitectura de componentes GIS">Consultas espaciales en una arquitectura de componentes GIS</td>
+              <td><code class="mms">ITEM@9999-17779389688227205.zip</code></td>
+            </tr><tr>
+              <td class="num muted">44</td>
+              <td class="td-title" title="Control del costo por unidad mediante el método de estandarización de operaciones">Control del costo por unidad mediante el método de estandarización de operaciones</td>
+              <td><code class="mms">ITEM@9999-17779389688221483.zip</code></td>
+            </tr><tr>
+              <td class="num muted">45</td>
+              <td class="td-title" title="Control digital para convertidor multinivel alimentado con energía solar">Control digital para convertidor multinivel alimentado con energía solar</td>
+              <td><code class="mms">ITEM@9999-17779389688228773.zip</code></td>
+            </tr><tr>
+              <td class="num muted">46</td>
+              <td class="td-title" title="Corrección del factor de potencia en una carga no lineal utilizando filtro activo y control SVPWM">Corrección del factor de potencia en una carga no lineal utilizando filtro activo y control SVPWM</td>
+              <td><code class="mms">ITEM@9999-17779389688228283.zip</code></td>
+            </tr><tr>
+              <td class="num muted">47</td>
+              <td class="td-title" title="Correlación entre personalidad, género y desempeño deportivo en estudiantes de la UDLAP">Correlación entre personalidad, género y desempeño deportivo en estudiantes de la UDLAP</td>
+              <td><code class="mms">ITEM@9999-17779389688223691.zip</code></td>
+            </tr><tr>
+              <td class="num muted">48</td>
+              <td class="td-title" title="Creación de una experiencia interactiva, un acercamiento de la divulgación científica a los niños">Creación de una experiencia interactiva, un acercamiento de la divulgación científica a los niños</td>
+              <td><code class="mms">ITEM@9999-17779389688228166.zip</code></td>
+            </tr><tr>
+              <td class="num muted">49</td>
+              <td class="td-title" title="Dependencia en la Temperatura de Cambios en Atributos Sensoriales, Inactivación Enzimática y Degradación de Ácido Ascórbico Durante Tratamiento de Pasteurización en Puré y Néctar de Guanábana">Dependencia en la Temperatura de Cambios en Atributos Sensoriales, Inactivación Enzimática y Degrada…</td>
+              <td><code class="mms">ITEM@9999-17779389688229453.zip</code></td>
+            </tr><tr>
+              <td class="num muted">50</td>
+              <td class="td-title" title="Dependencia en la temperatura de cambios en atributos sensoriales, inactivación enzimática y microbiana, y degradación de ácido ascórbico durante tratamientos de pasterización en purés y néctares de mango-piña">Dependencia en la temperatura de cambios en atributos sensoriales, inactivación enzimática y microbi…</td>
+              <td><code class="mms">ITEM@9999-17779389688225272.zip</code></td>
+            </tr><tr>
+              <td class="num muted">51</td>
+              <td class="td-title" title="Dependencia en la temperatura de los cambios en atributos sensoriales, degradación de ácido ascórbico e inactivación enzimática durante el tratamiento de pasteurización en puré y néctar de tamarindo">Dependencia en la temperatura de los cambios en atributos sensoriales, degradación de ácido ascórbic…</td>
+              <td><code class="mms">ITEM@9999-17779389688222031.zip</code></td>
+            </tr><tr>
+              <td class="num muted">52</td>
+              <td class="td-title" title="Desarrollo de la batería de separación modular del campo Puerto Ceiba">Desarrollo de la batería de separación modular del campo Puerto Ceiba</td>
+              <td><code class="mms">ITEM@9999-17779389688229429.zip</code></td>
+            </tr><tr>
+              <td class="num muted">53</td>
+              <td class="td-title" title="Desarrollo de un exportador de datos geográficos en una arquitectura de componentes GIS">Desarrollo de un exportador de datos geográficos en una arquitectura de componentes GIS</td>
+              <td><code class="mms">ITEM@9999-17779389688225834.zip</code></td>
+            </tr><tr>
+              <td class="num muted">54</td>
+              <td class="td-title" title="Desarrollo de un instrumento de calidad de vida para jóvenes universitarios">Desarrollo de un instrumento de calidad de vida para jóvenes universitarios</td>
+              <td><code class="mms">ITEM@9999-17779389688222848.zip</code></td>
+            </tr><tr>
+              <td class="num muted">55</td>
+              <td class="td-title" title="Desarrollo de un Reconocedor Robusto de Voz de Niños">Desarrollo de un Reconocedor Robusto de Voz de Niños</td>
+              <td><code class="mms">ITEM@9999-17779389688221923.zip</code></td>
+            </tr><tr>
+              <td class="num muted">56</td>
+              <td class="td-title" title="Desarrollo de una Bebida Funcional de Maracuyá (Passiflora edulis f. flavicarpa)">Desarrollo de una Bebida Funcional de Maracuyá (Passiflora edulis f. flavicarpa)</td>
+              <td><code class="mms">ITEM@9999-17779389688226463.zip</code></td>
+            </tr><tr>
+              <td class="num muted">57</td>
+              <td class="td-title" title="Desarrollo de una propuesta para la construcción de una planta piloto para el reciclaje de los componentes de las baterías níquel-cadmio">Desarrollo de una propuesta para la construcción de una planta piloto para el reciclaje de los compo…</td>
+              <td><code class="mms">ITEM@9999-17779389688226897.zip</code></td>
+            </tr><tr>
+              <td class="num muted">58</td>
+              <td class="td-title" title="Desarrollo y evaluación de tratamientos con microondas de fresas">Desarrollo y evaluación de tratamientos con microondas de fresas</td>
+              <td><code class="mms">ITEM@9999-17779389688223970.zip</code></td>
+            </tr><tr>
+              <td class="num muted">59</td>
+              <td class="td-title" title="Descripción textual de imágenes basada en anotación en cascada de regiones de color">Descripción textual de imágenes basada en anotación en cascada de regiones de color</td>
+              <td><code class="mms">ITEM@9999-17779389688221831.zip</code></td>
+            </tr><tr>
+              <td class="num muted">60</td>
+              <td class="td-title" title="Detección de ataques epilépticos con anticipación mediante clasificación de señales fNIRS usando redes convolucionales">Detección de ataques epilépticos con anticipación mediante clasificación de señales fNIRS usando red…</td>
+              <td><code class="mms">ITEM@9999-17779389688228101.zip</code></td>
+            </tr><tr>
+              <td class="num muted">61</td>
+              <td class="td-title" title="Determinación de los parámetros óptimos del proceso de recubierto del chicle tipo A mediante técnicas de regresión lineal">Determinación de los parámetros óptimos del proceso de recubierto del chicle tipo A mediante técnica…</td>
+              <td><code class="mms">ITEM@9999-17779389688225649.zip</code></td>
+            </tr><tr>
+              <td class="num muted">62</td>
+              <td class="td-title" title="Diagnóstico estratégico de un franquiciatario de una empresa internacional de bienes raíces: Caso REALTY WORLD Marfil">Diagnóstico estratégico de un franquiciatario de una empresa internacional de bienes raíces: Caso RE…</td>
+              <td><code class="mms">ITEM@9999-17779389688227087.zip</code></td>
+            </tr><tr>
+              <td class="num muted">63</td>
+              <td class="td-title" title="Diagnóstico para el diseño de un prototipo de sistema integral de información y señalización para la Universidad Veracruzana: una perspectiva multidisciplinaria">Diagnóstico para el diseño de un prototipo de sistema integral de información y señalización para la…</td>
+              <td><code class="mms">ITEM@9999-17779389688229872.zip</code></td>
+            </tr><tr>
+              <td class="num muted">64</td>
+              <td class="td-title" title="Diferencias entre los estilos de apego y sintomatologia de transtorno alimentario">Diferencias entre los estilos de apego y sintomatologia de transtorno alimentario</td>
+              <td><code class="mms">ITEM@9999-17779389688225572.zip</code></td>
+            </tr><tr>
+              <td class="num muted">65</td>
+              <td class="td-title" title="Diseño conceptual de la Infraestructura de Explotación del Campo Costero">Diseño conceptual de la Infraestructura de Explotación del Campo Costero</td>
+              <td><code class="mms">ITEM@9999-17779389688227908.zip</code></td>
+            </tr><tr>
+              <td class="num muted">66</td>
+              <td class="td-title" title="Diseño de Células de Manufactura en el área seamless">Diseño de Células de Manufactura en el área seamless</td>
+              <td><code class="mms">ITEM@9999-17779389688225159.zip</code></td>
+            </tr><tr>
+              <td class="num muted">67</td>
+              <td class="td-title" title="Diseño de filtros elípticos en Mfilters">Diseño de filtros elípticos en Mfilters</td>
+              <td><code class="mms">ITEM@9999-17779389688222605.zip</code></td>
+            </tr><tr>
+              <td class="num muted">68</td>
+              <td class="td-title" title="Diseño de filtros HTS para aplicaciones inalámbricas basados en características MTM">Diseño de filtros HTS para aplicaciones inalámbricas basados en características MTM</td>
+              <td><code class="mms">ITEM@9999-17779389688224734.zip</code></td>
+            </tr><tr>
+              <td class="num muted">69</td>
+              <td class="td-title" title="Diseño de Información e Interacción de un material didáctico de apoyo para el curso de RCP de la UDLAP">Diseño de Información e Interacción de un material didáctico de apoyo para el curso de RCP de la UDL…</td>
+              <td><code class="mms">ITEM@9999-17779389688223297.zip</code></td>
+            </tr><tr>
+              <td class="num muted">70</td>
+              <td class="td-title" title="Diseño de la Interfaz Gráfica de Usuario de un Cliente de Mensajes por Internet para Dispositivos de Comunicación Móviles">Diseño de la Interfaz Gráfica de Usuario de un Cliente de Mensajes por Internet para Dispositivos de…</td>
+              <td><code class="mms">ITEM@9999-17779389688226800.zip</code></td>
+            </tr><tr>
+              <td class="num muted">71</td>
+              <td class="td-title" title="Diseño de un control difuso en VHDL para un péndulo invertido">Diseño de un control difuso en VHDL para un péndulo invertido</td>
+              <td><code class="mms">ITEM@9999-17779389688221711.zip</code></td>
+            </tr><tr>
+              <td class="num muted">72</td>
+              <td class="td-title" title="Diseño de una aplicación para la simulación del Acoplamiento Molecular &quot;Proteína-Ligando&quot; Mediante Herramientas Basadas en Java">Diseño de una aplicación para la simulación del Acoplamiento Molecular &quot;Proteína-Ligando&quot; Mediante H…</td>
+              <td><code class="mms">ITEM@9999-17779389688227237.zip</code></td>
+            </tr><tr>
+              <td class="num muted">73</td>
+              <td class="td-title" title="Diseño de una aplicación web para la administración de expedientes clínicos en consultorios médicos privados - Doctor DX">Diseño de una aplicación web para la administración de expedientes clínicos en consultorios médicos …</td>
+              <td><code class="mms">ITEM@9999-17779389688225308.zip</code></td>
+            </tr><tr>
+              <td class="num muted">74</td>
+              <td class="td-title" title="Diseño Económico de Gráficas de Control de Calidad">Diseño Económico de Gráficas de Control de Calidad</td>
+              <td><code class="mms">ITEM@9999-17779389688224400.zip</code></td>
+            </tr><tr>
+              <td class="num muted">75</td>
+              <td class="td-title" title="Diseño Económico Estadístico de Diagramas de Control X-S">Diseño Económico Estadístico de Diagramas de Control X-S</td>
+              <td><code class="mms">ITEM@9999-17779389688227171.zip</code></td>
+            </tr><tr>
+              <td class="num muted">76</td>
+              <td class="td-title" title="Diseño y manejo de la política exterior de los Estados Unidos: la competencia inherente en la relación Departamento de Defensa - Departamento de Estado y el Consejo de Seguridad Nacional como mediador fallido">Diseño y manejo de la política exterior de los Estados Unidos: la competencia inherente en la relaci…</td>
+              <td><code class="mms">ITEM@9999-17779389688221631.zip</code></td>
+            </tr><tr>
+              <td class="num muted">77</td>
+              <td class="td-title" title="E-Mutec Desarrollo y conceptualización de un museo electrónico educativo en línea aplicado al Museo Tecnológico de la Comisión Federal de Electricidad en México">E-Mutec Desarrollo y conceptualización de un museo electrónico educativo en línea aplicado al Museo …</td>
+              <td><code class="mms">ITEM@9999-17779389688225081.zip</code></td>
+            </tr><tr>
+              <td class="num muted">78</td>
+              <td class="td-title" title="Efecto de la adición de hidrocoloides sobre la calidad y el envejecimiento de pan recalentado en horno de microondas y sobre las propiedades de los componentes del pan">Efecto de la adición de hidrocoloides sobre la calidad y el envejecimiento de pan recalentado en hor…</td>
+              <td><code class="mms">ITEM@9999-17779389688225991.zip</code></td>
+            </tr><tr>
+              <td class="num muted">79</td>
+              <td class="td-title" title="Effects of Silymarin on Hepatitis C Virus and Heme Oxygenase-1 Gene Expression in Human Liver Cells">Effects of Silymarin on Hepatitis C Virus and Heme Oxygenase-1 Gene Expression in Human Liver Cells</td>
+              <td><code class="mms">ITEM@9999-17779389688221914.zip</code></td>
+            </tr><tr>
+              <td class="num muted">80</td>
+              <td class="td-title" title="Eficacia de estrategias mindfulness para incrementar la resiliencia y disminuir la ansiedad en pacientes que vivieron un evento potencialmente traumático">Eficacia de estrategias mindfulness para incrementar la resiliencia y disminuir la ansiedad en pacie…</td>
+              <td><code class="mms">ITEM@9999-17779389688227699.zip</code></td>
+            </tr><tr>
+              <td class="num muted">81</td>
+              <td class="td-title" title="EGRAI: Espacio Grupal con Referencistas y Agentes como apoyo a la Investigación">EGRAI: Espacio Grupal con Referencistas y Agentes como apoyo a la Investigación</td>
+              <td><code class="mms">ITEM@9999-17779389688229250.zip</code></td>
+            </tr><tr>
+              <td class="num muted">82</td>
+              <td class="td-title" title="El crecimiento en la participación presupuestal del Ramo 33 y el Índice de Desarrollo Humano para los municipios del estado de San Luis Potosí">El crecimiento en la participación presupuestal del Ramo 33 y el Índice de Desarrollo Humano para lo…</td>
+              <td><code class="mms">ITEM@9999-17779389688221512.zip</code></td>
+            </tr><tr>
+              <td class="num muted">83</td>
+              <td class="td-title" title="El diseño de la información en las experiencias interculturales: estudiantes de la UDLAP que viajan de intercambio a España">El diseño de la información en las experiencias interculturales: estudiantes de la UDLAP que viajan …</td>
+              <td><code class="mms">ITEM@9999-17779389688225613.zip</code></td>
+            </tr><tr>
+              <td class="num muted">84</td>
+              <td class="td-title" title="El efecto de la inflación sobre el vínculo tipo de cambio-tasa de interés. Análisis para un panel de países desarrollados">El efecto de la inflación sobre el vínculo tipo de cambio-tasa de interés. Análisis para un panel de…</td>
+              <td><code class="mms">ITEM@9999-17779389688227110.zip</code></td>
+            </tr><tr>
+              <td class="num muted">85</td>
+              <td class="td-title" title="El enemigo olvidado: la ricina y su amenaza como arma biológica a los Estados Unidos">El enemigo olvidado: la ricina y su amenaza como arma biológica a los Estados Unidos</td>
+              <td><code class="mms">ITEM@9999-17779389688221994.zip</code></td>
+            </tr><tr>
+              <td class="num muted">86</td>
+              <td class="td-title" title="El impacto de eliminar los subsidios a la electricidad en México: implicaciones económicas y ambientales mediante un modelo de equilibrio general computable">El impacto de eliminar los subsidios a la electricidad en México: implicaciones económicas y ambient…</td>
+              <td><code class="mms">ITEM@9999-17779389688222718.zip</code></td>
+            </tr><tr>
+              <td class="num muted">87</td>
+              <td class="td-title" title="El impacto de la revolución cubana sobre los productores de las letras hispanoamericanas: algunos casos representativos">El impacto de la revolución cubana sobre los productores de las letras hispanoamericanas: algunos ca…</td>
+              <td><code class="mms">ITEM@9999-17779389688226940.zip</code></td>
+            </tr><tr>
+              <td class="num muted">88</td>
+              <td class="td-title" title="El Ingreso y el Bienestar Subjetivo: un Problema de Endogeneidad">El Ingreso y el Bienestar Subjetivo: un Problema de Endogeneidad</td>
+              <td><code class="mms">ITEM@9999-17779389688228366.zip</code></td>
+            </tr><tr>
+              <td class="num muted">89</td>
+              <td class="td-title" title="El modelo de educación para la vida del INEA: comparación entre el documento rector y su aplicación en los estados de Hidalgo y Tlaxcala">El modelo de educación para la vida del INEA: comparación entre el documento rector y su aplicación …</td>
+              <td><code class="mms">ITEM@9999-17779389688226506.zip</code></td>
+            </tr><tr>
+              <td class="num muted">90</td>
+              <td class="td-title" title="El ocio y su relación con el compromiso en el trabajo, el empuje y el apego">El ocio y su relación con el compromiso en el trabajo, el empuje y el apego</td>
+              <td><code class="mms">ITEM@9999-17779389688222224.zip</code></td>
+            </tr><tr>
+              <td class="num muted">91</td>
+              <td class="td-title" title="El papel del Emprendedurismo en la formación de Clusters Industriales">El papel del Emprendedurismo en la formación de Clusters Industriales</td>
+              <td><code class="mms">ITEM@9999-17779389688228717.zip</code></td>
+            </tr><tr>
+              <td class="num muted">92</td>
+              <td class="td-title" title="El Problema de la Acentuación y Solución para el Correcto Desempeño Académico y Profesional">El Problema de la Acentuación y Solución para el Correcto Desempeño Académico y Profesional</td>
+              <td><code class="mms">ITEM@9999-17779389688222966.zip</code></td>
+            </tr><tr>
+              <td class="num muted">93</td>
+              <td class="td-title" title="El sentido de la vida en el comportamiento cotidiano">El sentido de la vida en el comportamiento cotidiano</td>
+              <td><code class="mms">ITEM@9999-17779389688222598.zip</code></td>
+            </tr><tr>
+              <td class="num muted">94</td>
+              <td class="td-title" title="Espacios Grupales de Aprendizaje: Explorando el Potencial de las Bibliotecas Digitales en la Educación">Espacios Grupales de Aprendizaje: Explorando el Potencial de las Bibliotecas Digitales en la Educaci…</td>
+              <td><code class="mms">ITEM@9999-17779389688226617.zip</code></td>
+            </tr><tr>
+              <td class="num muted">95</td>
+              <td class="td-title" title="Espacios personales genéricos en bibliotecas digitales">Espacios personales genéricos en bibliotecas digitales</td>
+              <td><code class="mms">ITEM@9999-17779389688221678.zip</code></td>
+            </tr><tr>
+              <td class="num muted">96</td>
+              <td class="td-title" title="Establecimiento de las condiciones ideales de operación del evaporador T.A.S.T.E. (Thermally Accelerated Short Time Evaporator) para diseñar un programa de capacitación para operadores">Establecimiento de las condiciones ideales de operación del evaporador T.A.S.T.E. (Thermally Acceler…</td>
+              <td><code class="mms">ITEM@9999-17779389688221913.zip</code></td>
+            </tr><tr>
+              <td class="num muted">97</td>
+              <td class="td-title" title="Estilos de afrontamiento ante una separación amorosa en personas con pérdida parental en la infancia">Estilos de afrontamiento ante una separación amorosa en personas con pérdida parental en la infancia</td>
+              <td><code class="mms">ITEM@9999-17779389688227045.zip</code></td>
+            </tr><tr>
+              <td class="num muted">98</td>
+              <td class="td-title" title="Estilos de crianza y de apego y su relación con el autoconcepto">Estilos de crianza y de apego y su relación con el autoconcepto</td>
+              <td><code class="mms">ITEM@9999-17779389688221005.zip</code></td>
+            </tr><tr>
+              <td class="num muted">99</td>
+              <td class="td-title" title="Estimación e inferencia de los parámetros de la distribución Hockey Stick">Estimación e inferencia de los parámetros de la distribución Hockey Stick</td>
+              <td><code class="mms">ITEM@9999-17779389688229548.zip</code></td>
+            </tr><tr>
+              <td class="num muted">100</td>
+              <td class="td-title" title="Estrategias Organizacionales que favorecen el compromiso. Caso Gabinetes Estudiantiles">Estrategias Organizacionales que favorecen el compromiso. Caso Gabinetes Estudiantiles</td>
+              <td><code class="mms">ITEM@9999-17779389688227902.zip</code></td>
+            </tr><tr>
+              <td class="num muted">101</td>
+              <td class="td-title" title="Estudio de Convertidores Apilables (SMC) para aplicaciones de alto voltaje con mínimo estrés en los elementos de conmutación">Estudio de Convertidores Apilables (SMC) para aplicaciones de alto voltaje con mínimo estrés en los …</td>
+              <td><code class="mms">ITEM@9999-17779389688226802.zip</code></td>
+            </tr><tr>
+              <td class="num muted">102</td>
+              <td class="td-title" title="Estudio de Factibilidad para un Proyecto de Inversión Inmobiliaria de Vivienda Media Residencial en el Municipio de San Pedro Cholula, Puebla">Estudio de Factibilidad para un Proyecto de Inversión Inmobiliaria de Vivienda Media Residencial en …</td>
+              <td><code class="mms">ITEM@9999-17779389688228830.zip</code></td>
+            </tr><tr>
+              <td class="num muted">103</td>
+              <td class="td-title" title="Estudio de la factibilidad técnica y económica de la instalación de un taller para elaborar cerámica usando como materia prima residuos industriales">Estudio de la factibilidad técnica y económica de la instalación de un taller para elaborar cerámica…</td>
+              <td><code class="mms">ITEM@9999-17779389688222258.zip</code></td>
+            </tr><tr>
+              <td class="num muted">104</td>
+              <td class="td-title" title="Estudio de los fenómenos de transporte en el endulzamiento de gas natural">Estudio de los fenómenos de transporte en el endulzamiento de gas natural</td>
+              <td><code class="mms">ITEM@9999-17779389688227213.zip</code></td>
+            </tr><tr>
+              <td class="num muted">105</td>
+              <td class="td-title" title="Estudio de Opciones Eficientes de Tratamientos de Agua para Remoción de Algunos Contaminantes a Bajos Costos Considerando los Impactos Ambientales Resultantes de los Mismos">Estudio de Opciones Eficientes de Tratamientos de Agua para Remoción de Algunos Contaminantes a Bajo…</td>
+              <td><code class="mms">ITEM@9999-17779389688225347.zip</code></td>
+            </tr><tr>
+              <td class="num muted">106</td>
+              <td class="td-title" title="Estudio de rentabilidad y prefactibilidad económica para la venta de lotes de nivel socieconómico medio alto en el municipio de San Andrés, Cholula, Puebla">Estudio de rentabilidad y prefactibilidad económica para la venta de lotes de nivel socieconómico me…</td>
+              <td><code class="mms">ITEM@9999-17779389688227802.zip</code></td>
+            </tr><tr>
+              <td class="num muted">107</td>
+              <td class="td-title" title="Estudio del comportamiento fisicoquímico y reológico de un queso untable">Estudio del comportamiento fisicoquímico y reológico de un queso untable</td>
+              <td><code class="mms">ITEM@9999-17779389688223915.zip</code></td>
+            </tr><tr>
+              <td class="num muted">108</td>
+              <td class="td-title" title="Estudio e Implementación de un Algoritmo de Detección de Colisiones Basado en Esferas">Estudio e Implementación de un Algoritmo de Detección de Colisiones Basado en Esferas</td>
+              <td><code class="mms">ITEM@9999-17779389688222767.zip</code></td>
+            </tr><tr>
+              <td class="num muted">109</td>
+              <td class="td-title" title="Estudio e implementación de un convertidor multicelda apilable controlado por DSP">Estudio e implementación de un convertidor multicelda apilable controlado por DSP</td>
+              <td><code class="mms">ITEM@9999-17779389688228998.zip</code></td>
+            </tr><tr>
+              <td class="num muted">110</td>
+              <td class="td-title" title="Estudio sobre adquisición y usos específicos del subjuntivo en niños mexicanos nativos de tres, cuatro y cinco años">Estudio sobre adquisición y usos específicos del subjuntivo en niños mexicanos nativos de tres, cuat…</td>
+              <td><code class="mms">ITEM@9999-17779389688226695.zip</code></td>
+            </tr><tr>
+              <td class="num muted">111</td>
+              <td class="td-title" title="Evaluación de factibilidad técnica y económica de un proyecto de conjunto de vivienda nivel medio bajo, desde el punto de vista del promotor">Evaluación de factibilidad técnica y económica de un proyecto de conjunto de vivienda nivel medio ba…</td>
+              <td><code class="mms">ITEM@9999-17779389688223525.zip</code></td>
+            </tr><tr>
+              <td class="num muted">112</td>
+              <td class="td-title" title="Evaluación de la Calidad y Funcionalidad de la Goma de Mascar">Evaluación de la Calidad y Funcionalidad de la Goma de Mascar</td>
+              <td><code class="mms">ITEM@9999-17779389688226820.zip</code></td>
+            </tr><tr>
+              <td class="num muted">113</td>
+              <td class="td-title" title="Evaluación de la viabilidad de Lactobacillus casei encapsulado">Evaluación de la viabilidad de Lactobacillus casei encapsulado</td>
+              <td><code class="mms">ITEM@9999-17779389688228132.zip</code></td>
+            </tr><tr>
+              <td class="num muted">114</td>
+              <td class="td-title" title="Evaluación de las características químicas y nutricionales de maíces de color cultivados en el estado de Puebla">Evaluación de las características químicas y nutricionales de maíces de color cultivados en el estad…</td>
+              <td><code class="mms">ITEM@9999-17779389688228486.zip</code></td>
+            </tr><tr>
+              <td class="num muted">115</td>
+              <td class="td-title" title="Evaluación de las propiedades fisicoquímicas y reologicas de yogurt bajo en grasa enriquecido con fibra y calcio de yogurt">Evaluación de las propiedades fisicoquímicas y reologicas de yogurt bajo en grasa enriquecido con fi…</td>
+              <td><code class="mms">ITEM@9999-17779389688223635.zip</code></td>
+            </tr><tr>
+              <td class="num muted">116</td>
+              <td class="td-title" title="Evaluación de páginas de Internet para el desarrollo de un plan de exportación. Caso práctico: Arce Tools de Puebla">Evaluación de páginas de Internet para el desarrollo de un plan de exportación. Caso práctico: Arce …</td>
+              <td><code class="mms">ITEM@9999-17779389688225276.zip</code></td>
+            </tr><tr>
+              <td class="num muted">117</td>
+              <td class="td-title" title="Evaluación del Proyecto de Inversión en el Negocio de la Industria de la Tortilla">Evaluación del Proyecto de Inversión en el Negocio de la Industria de la Tortilla</td>
+              <td><code class="mms">ITEM@9999-17779389688229509.zip</code></td>
+            </tr><tr>
+              <td class="num muted">118</td>
+              <td class="td-title" title="Evaluación dinámica de consultas en ambientes móviles">Evaluación dinámica de consultas en ambientes móviles</td>
+              <td><code class="mms">ITEM@9999-17779389688225114.zip</code></td>
+            </tr><tr>
+              <td class="num muted">119</td>
+              <td class="td-title" title="Evaluación económica de la implementación del reciclado de envases de plaguicidas y tratamiento del agua utilizada con el proceso de fotocatálisis solar">Evaluación económica de la implementación del reciclado de envases de plaguicidas y tratamiento del …</td>
+              <td><code class="mms">ITEM@9999-17779389688226520.zip</code></td>
+            </tr><tr>
+              <td class="num muted">120</td>
+              <td class="td-title" title="Evaluación financiera para la apertura de un punto de venta en el estado de Oaxaca, de la empresa denominada industrias Joselyh S.A. de C.V.">Evaluación financiera para la apertura de un punto de venta en el estado de Oaxaca, de la empresa de…</td>
+              <td><code class="mms">ITEM@9999-17779389688223524.zip</code></td>
+            </tr><tr>
+              <td class="num muted">121</td>
+              <td class="td-title" title="Evolución del capital intelectual en la Escuela de Negocios y Economía de la Universidad de las Américas, Puebla">Evolución del capital intelectual en la Escuela de Negocios y Economía de la Universidad de las Amér…</td>
+              <td><code class="mms">ITEM@9999-17779389688226092.zip</code></td>
+            </tr><tr>
+              <td class="num muted">122</td>
+              <td class="td-title" title="Éxito y fracaso de la reelección legislativa: un estudio comparado entre Canadá y Estados Unidos para el debate mexicano">Éxito y fracaso de la reelección legislativa: un estudio comparado entre Canadá y Estados Unidos par…</td>
+              <td><code class="mms">ITEM@9999-17779389688228677.zip</code></td>
+            </tr><tr>
+              <td class="num muted">123</td>
+              <td class="td-title" title="Explicando las exportaciones mexicanas de la industria automotriz. Un análisis de series de tiempo">Explicando las exportaciones mexicanas de la industria automotriz. Un análisis de series de tiempo</td>
+              <td><code class="mms">ITEM@9999-17779389688228654.zip</code></td>
+            </tr><tr>
+              <td class="num muted">124</td>
+              <td class="td-title" title="Familia de Origen y Violencia Conyugal en Mujeres">Familia de Origen y Violencia Conyugal en Mujeres</td>
+              <td><code class="mms">ITEM@9999-17779389688226533.zip</code></td>
+            </tr><tr>
+              <td class="num muted">125</td>
+              <td class="td-title" title="Festivales y Mercantilización Cultural: Cumbre Tajín un estudio de caso">Festivales y Mercantilización Cultural: Cumbre Tajín un estudio de caso</td>
+              <td><code class="mms">ITEM@9999-17779389688228551.zip</code></td>
+            </tr><tr>
+              <td class="num muted">126</td>
+              <td class="td-title" title="Figurines from Hacienda Metepec, Teotihuacan, Mexico: a Stylistic Analysis">Figurines from Hacienda Metepec, Teotihuacan, Mexico: a Stylistic Analysis</td>
+              <td><code class="mms">ITEM@9999-17779389688225903.zip</code></td>
+            </tr><tr>
+              <td class="num muted">127</td>
+              <td class="td-title" title="Fitorremediación de suelos contaminados con metales pesados">Fitorremediación de suelos contaminados con metales pesados</td>
+              <td><code class="mms">ITEM@9999-17779389688224329.zip</code></td>
+            </tr><tr>
+              <td class="num muted">128</td>
+              <td class="td-title" title="Forms of Address and Speech Communities in the Foreign Language Classroom in Mexico">Forms of Address and Speech Communities in the Foreign Language Classroom in Mexico</td>
+              <td><code class="mms">ITEM@9999-17779389688223215.zip</code></td>
+            </tr><tr>
+              <td class="num muted">129</td>
+              <td class="td-title" title="Formulación y pasterización de una bebida con mezclas de jugos no clarificados de piña-guayaba-mango">Formulación y pasterización de una bebida con mezclas de jugos no clarificados de piña-guayaba-mango</td>
+              <td><code class="mms">ITEM@9999-17779389688223830.zip</code></td>
+            </tr><tr>
+              <td class="num muted">130</td>
+              <td class="td-title" title="Fuente asimétrica de CD operando en modo continuo para aplicaciones automotrices">Fuente asimétrica de CD operando en modo continuo para aplicaciones automotrices</td>
+              <td><code class="mms">ITEM@9999-17779389688225124.zip</code></td>
+            </tr><tr>
+              <td class="num muted">131</td>
+              <td class="td-title" title="Gamma Active Constraints in Convex Semi-Infinite Programming">Gamma Active Constraints in Convex Semi-Infinite Programming</td>
+              <td><code class="mms">ITEM@9999-17779389688225640.zip</code></td>
+            </tr><tr>
+              <td class="num muted">132</td>
+              <td class="td-title" title="GEMYNIS: Sistema de coordinación de servicios Web basada en QoS">GEMYNIS: Sistema de coordinación de servicios Web basada en QoS</td>
+              <td><code class="mms">ITEM@9999-17779389688225548.zip</code></td>
+            </tr><tr>
+              <td class="num muted">133</td>
+              <td class="td-title" title="Género, salud y educación en 5 comunidades de la región Cholula">Género, salud y educación en 5 comunidades de la región Cholula</td>
+              <td><code class="mms">ITEM@9999-17779389688224805.zip</code></td>
+            </tr><tr>
+              <td class="num muted">134</td>
+              <td class="td-title" title="GEOSIG: Generación de consultas en un Sistema de Información Geográfica">GEOSIG: Generación de consultas en un Sistema de Información Geográfica</td>
+              <td><code class="mms">ITEM@9999-17779389688223047.zip</code></td>
+            </tr><tr>
+              <td class="num muted">135</td>
+              <td class="td-title" title="GISELA X3 : Modelado estándar de datos geográficos tridimensionales con XML y su aplicación en un Sistema de Información Geográfica para Protección Civil">GISELA X3 : Modelado estándar de datos geográficos tridimensionales con XML y su aplicación en un Si…</td>
+              <td><code class="mms">ITEM@9999-17779389688227503.zip</code></td>
+            </tr><tr>
+              <td class="num muted">136</td>
+              <td class="td-title" title="Heurística para la generación de configuraciones en pasajes estrechos aplicada al problema de los clavos">Heurística para la generación de configuraciones en pasajes estrechos aplicada al problema de los cl…</td>
+              <td><code class="mms">ITEM@9999-17779389688222233.zip</code></td>
+            </tr><tr>
+              <td class="num muted">137</td>
+              <td class="td-title" title="HIV/AIDS and Biological Citizenship: The Role of Activism in the Formulation of Public Policy in Mexico">HIV/AIDS and Biological Citizenship: The Role of Activism in the Formulation of Public Policy in Mex…</td>
+              <td><code class="mms">ITEM@9999-17779389688227118.zip</code></td>
+            </tr><tr>
+              <td class="num muted">138</td>
+              <td class="td-title" title="Identificación y solución de problemas de manufactura global">Identificación y solución de problemas de manufactura global</td>
+              <td><code class="mms">ITEM@9999-17779389688227775.zip</code></td>
+            </tr><tr>
+              <td class="num muted">139</td>
+              <td class="td-title" title="Imagen Corporativa de una asociación civil enfocada al fomento de la lectura">Imagen Corporativa de una asociación civil enfocada al fomento de la lectura</td>
+              <td><code class="mms">ITEM@9999-17779389688228269.zip</code></td>
+            </tr><tr>
+              <td class="num muted">140</td>
+              <td class="td-title" title="Impacto del Capital Humano en la Distribución del Ingreso">Impacto del Capital Humano en la Distribución del Ingreso</td>
+              <td><code class="mms">ITEM@9999-17779389688228383.zip</code></td>
+            </tr><tr>
+              <td class="num muted">141</td>
+              <td class="td-title" title="Implantación de Cross Dock para Danone de México en el deposito Querétaro">Implantación de Cross Dock para Danone de México en el deposito Querétaro</td>
+              <td><code class="mms">ITEM@9999-17779389688222496.zip</code></td>
+            </tr><tr>
+              <td class="num muted">142</td>
+              <td class="td-title" title="Incremento de motivación de logro por medio de modelamiento en video en niños que practican futbol">Incremento de motivación de logro por medio de modelamiento en video en niños que practican futbol</td>
+              <td><code class="mms">ITEM@9999-17779389688222501.zip</code></td>
+            </tr><tr>
+              <td class="num muted">143</td>
+              <td class="td-title" title="Incremento del porcentaje de breakers que pasan la calibración magnética en la linea FA Maggard para Schneider Electric">Incremento del porcentaje de breakers que pasan la calibración magnética en la linea FA Maggard para…</td>
+              <td><code class="mms">ITEM@9999-17779389688223949.zip</code></td>
+            </tr><tr>
+              <td class="num muted">144</td>
+              <td class="td-title" title="Indexation Service for Dataspaces">Indexation Service for Dataspaces</td>
+              <td><code class="mms">ITEM@9999-17779389688228361.zip</code></td>
+            </tr><tr>
+              <td class="num muted">145</td>
+              <td class="td-title" title="Influencia de los gastos de campaña en la generación de votos de las elecciones federales en México para diputados y senadores en el 2006">Influencia de los gastos de campaña en la generación de votos de las elecciones federales en México …</td>
+              <td><code class="mms">ITEM@9999-17779389688226574.zip</code></td>
+            </tr><tr>
+              <td class="num muted">146</td>
+              <td class="td-title" title="Information for intercultural context and the importance of good design">Information for intercultural context and the importance of good design</td>
+              <td><code class="mms">ITEM@9999-17779389688222134.zip</code></td>
+            </tr><tr>
+              <td class="num muted">147</td>
+              <td class="td-title" title="Informe Preventivo de Impacto Ambiental del CENTIA">Informe Preventivo de Impacto Ambiental del CENTIA</td>
+              <td><code class="mms">ITEM@9999-17779389688227919.zip</code></td>
+            </tr><tr>
+              <td class="num muted">148</td>
+              <td class="td-title" title="Integración de esquemas en bases de datos heterogéneas fuertemente acopladas">Integración de esquemas en bases de datos heterogéneas fuertemente acopladas</td>
+              <td><code class="mms">ITEM@9999-17779389688223820.zip</code></td>
+            </tr><tr>
+              <td class="num muted">149</td>
+              <td class="td-title" title="Interfaces naturales para navegación basadas en reconocimiento de movimientos de la cabeza">Interfaces naturales para navegación basadas en reconocimiento de movimientos de la cabeza</td>
+              <td><code class="mms">ITEM@9999-17779389688222952.zip</code></td>
+            </tr><tr>
+              <td class="num muted">150</td>
+              <td class="td-title" title="InterOA3D: Un modelo basado en patrones de interacción para representar objetos de aprendizaje con contenido 3D">InterOA3D: Un modelo basado en patrones de interacción para representar objetos de aprendizaje con c…</td>
+              <td><code class="mms">ITEM@9999-17779389688227480.zip</code></td>
+            </tr><tr>
+              <td class="num muted">151</td>
+              <td class="td-title" title="Katherine Anne Porter y México: una Reconsideración Histórico-Literaria">Katherine Anne Porter y México: una Reconsideración Histórico-Literaria</td>
+              <td><code class="mms">ITEM@9999-17779389688223187.zip</code></td>
+            </tr><tr>
+              <td class="num muted">152</td>
+              <td class="td-title" title="La coma: un signo en conflicto. Las fallas e inconsistencias más frecuentes en los usos de la coma en la estructuración de textos de opinión de estudiantes universitarios de primer semestre">La coma: un signo en conflicto. Las fallas e inconsistencias más frecuentes en los usos de la coma e…</td>
+              <td><code class="mms">ITEM@9999-17779389688221288.zip</code></td>
+            </tr><tr>
+              <td class="num muted">153</td>
+              <td class="td-title" title="La des-democratización de los plurinominales">La des-democratización de los plurinominales</td>
+              <td><code class="mms">ITEM@9999-17779389688224436.zip</code></td>
+            </tr><tr>
+              <td class="num muted">154</td>
+              <td class="td-title" title="La Educación Popular y sus posibilidades en la Educación Formal">La Educación Popular y sus posibilidades en la Educación Formal</td>
+              <td><code class="mms">ITEM@9999-17779389688222771.zip</code></td>
+            </tr><tr>
+              <td class="num muted">155</td>
+              <td class="td-title" title="La evaluación de permisos comerciables a través de un modelo de equilibrio general computable, para México">La evaluación de permisos comerciables a través de un modelo de equilibrio general computable, para …</td>
+              <td><code class="mms">ITEM@9999-17779389688229140.zip</code></td>
+            </tr><tr>
+              <td class="num muted">156</td>
+              <td class="td-title" title="La incomprensión del bienestar">La incomprensión del bienestar</td>
+              <td><code class="mms">ITEM@9999-17779389688229401.zip</code></td>
+            </tr><tr>
+              <td class="num muted">157</td>
+              <td class="td-title" title="La influencia de la prensa de izquierda y de derecha de Estados Unidos y México respecto a la renegociación del Tratado de Libre Comercio de América del Norte">La influencia de la prensa de izquierda y de derecha de Estados Unidos y México respecto a la renego…</td>
+              <td><code class="mms">ITEM@9999-17779389688226732.zip</code></td>
+            </tr><tr>
+              <td class="num muted">158</td>
+              <td class="td-title" title="La mediación en el contexto escolar: una alternativa innovadora para la resolución de conflictos">La mediación en el contexto escolar: una alternativa innovadora para la resolución de conflictos</td>
+              <td><code class="mms">ITEM@9999-17779389688226428.zip</code></td>
+            </tr><tr>
+              <td class="num muted">159</td>
+              <td class="td-title" title="La migración transnacional de Oaxaca y Tlaxcala: un estudio comparativo de las organizaciones de migrantes en Estados Unidos">La migración transnacional de Oaxaca y Tlaxcala: un estudio comparativo de las organizaciones de mig…</td>
+              <td><code class="mms">ITEM@9999-17779389688222590.zip</code></td>
+            </tr><tr>
+              <td class="num muted">160</td>
+              <td class="td-title" title="La participación local: Espacio de formación humana y desarrollo local. La dinámica comunitaria y el programa “Agua para Siempre”">La participación local: Espacio de formación humana y desarrollo local. La dinámica comunitaria y el…</td>
+              <td><code class="mms">ITEM@9999-17779389688225956.zip</code></td>
+            </tr><tr>
+              <td class="num muted">161</td>
+              <td class="td-title" title="La Política del TLCAN: Análisis comparativo de la influencia presidencial en la negociación del TLCAN en México y Estados Unidos de América">La Política del TLCAN: Análisis comparativo de la influencia presidencial en la negociación del TLCA…</td>
+              <td><code class="mms">ITEM@9999-17779389688223189.zip</code></td>
+            </tr><tr>
+              <td class="num muted">162</td>
+              <td class="td-title" title="La privatización de establecimientos penitenciarios en los Estados Unidos de América: algunas implicaciones socioeconómicas">La privatización de establecimientos penitenciarios en los Estados Unidos de América: algunas implic…</td>
+              <td><code class="mms">ITEM@9999-17779389688224695.zip</code></td>
+            </tr><tr>
+              <td class="num muted">163</td>
+              <td class="td-title" title="La relación entre la participación y la identidad de estudiantes mexicanos manisfestada dentro de la comunidad de practica: Un estudio de caso">La relación entre la participación y la identidad de estudiantes mexicanos manisfestada dentro de la…</td>
+              <td><code class="mms">ITEM@9999-17779389688222781.zip</code></td>
+            </tr><tr>
+              <td class="num muted">164</td>
+              <td class="td-title" title="La relation bilatérale Canada-Mexique: quel avenir ?">La relation bilatérale Canada-Mexique: quel avenir ?</td>
+              <td><code class="mms">ITEM@9999-17779389688221542.zip</code></td>
+            </tr><tr>
+              <td class="num muted">165</td>
+              <td class="td-title" title="La Representación Social de la Tecnología en Mujeres Rurales : Los Procesos Sociocognitivos como Fundamento de la Relevancia Social">La Representación Social de la Tecnología en Mujeres Rurales : Los Procesos Sociocognitivos como Fun…</td>
+              <td><code class="mms">ITEM@9999-17779389688229450.zip</code></td>
+            </tr><tr>
+              <td class="num muted">166</td>
+              <td class="td-title" title="Las Reformas a la Ley Federal de Radio y Televisión y a la Ley Federal de Telecomunicación y su contribución a la democratización de los medios electrónicos en México">Las Reformas a la Ley Federal de Radio y Televisión y a la Ley Federal de Telecomunicación y su cont…</td>
+              <td><code class="mms">ITEM@9999-17779389688225626.zip</code></td>
+            </tr><tr>
+              <td class="num muted">167</td>
+              <td class="td-title" title="Las TIC como herramienta docente para fortalecer la identidad cultural: estudio de casos en telesecundarias rurales de Puebla">Las TIC como herramienta docente para fortalecer la identidad cultural: estudio de casos en telesecu…</td>
+              <td><code class="mms">ITEM@9999-17779389688221462.zip</code></td>
+            </tr><tr>
+              <td class="num muted">168</td>
+              <td class="td-title" title="Latinos and Bilingual Education. The controversy over Latino Education and Acculturation">Latinos and Bilingual Education. The controversy over Latino Education and Acculturation</td>
+              <td><code class="mms">ITEM@9999-17779389688225570.zip</code></td>
+            </tr><tr>
+              <td class="num muted">169</td>
+              <td class="td-title" title="Lavanderías comerciales: una alternativa de negocio de baja inversión">Lavanderías comerciales: una alternativa de negocio de baja inversión</td>
+              <td><code class="mms">ITEM@9999-17779389688221881.zip</code></td>
+            </tr><tr>
+              <td class="num muted">170</td>
+              <td class="td-title" title="Lenguaje de Consultas para una Multibase de Datos">Lenguaje de Consultas para una Multibase de Datos</td>
+              <td><code class="mms">ITEM@9999-17779389688223772.zip</code></td>
+            </tr><tr>
+              <td class="num muted">171</td>
+              <td class="td-title" title="Liofilización de guacamole">Liofilización de guacamole</td>
+              <td><code class="mms">ITEM@9999-17779389688222152.zip</code></td>
+            </tr><tr>
+              <td class="num muted">172</td>
+              <td class="td-title" title="Los determinantes microeconómicos de la desigualdad en México: 1984-2002">Los determinantes microeconómicos de la desigualdad en México: 1984-2002</td>
+              <td><code class="mms">ITEM@9999-17779389688226325.zip</code></td>
+            </tr><tr>
+              <td class="num muted">173</td>
+              <td class="td-title" title="Marco de referencia para desarrollar un modelo para definir estrategias de formación de funcionarios municipales">Marco de referencia para desarrollar un modelo para definir estrategias de formación de funcionarios…</td>
+              <td><code class="mms">ITEM@9999-17779389688222558.zip</code></td>
+            </tr><tr>
+              <td class="num muted">174</td>
+              <td class="td-title" title="Mejoras y Reducción al Tiempo de Corte del Plasma ALLTRA de CIPSA">Mejoras y Reducción al Tiempo de Corte del Plasma ALLTRA de CIPSA</td>
+              <td><code class="mms">ITEM@9999-17779389688223419.zip</code></td>
+            </tr><tr>
+              <td class="num muted">175</td>
+              <td class="td-title" title="Mejores Prácticas y Prácticas Actuales en el Análisis de Requerimientos de Software: Hacia una Propuesta Metodológica para Techniks">Mejores Prácticas y Prácticas Actuales en el Análisis de Requerimientos de Software: Hacia una Propu…</td>
+              <td><code class="mms">ITEM@9999-17779389688229044.zip</code></td>
+            </tr><tr>
+              <td class="num muted">176</td>
+              <td class="td-title" title="Metodología de Aprendizaje para la Homologación de Conocimientos en Ingeniería de Software">Metodología de Aprendizaje para la Homologación de Conocimientos en Ingeniería de Software</td>
+              <td><code class="mms">ITEM@9999-17779389688222704.zip</code></td>
+            </tr><tr>
+              <td class="num muted">177</td>
+              <td class="td-title" title="Mexican Americans and the Members of Congress who Represent Them: A Contemporary Study of Los Angeles County">Mexican Americans and the Members of Congress who Represent Them: A Contemporary Study of Los Angele…</td>
+              <td><code class="mms">ITEM@9999-17779389688227754.zip</code></td>
+            </tr><tr>
+              <td class="num muted">178</td>
+              <td class="td-title" title="Mexplorer, diseño de un mapa turístico colaborativo para promover el turismo cultural en México">Mexplorer, diseño de un mapa turístico colaborativo para promover el turismo cultural en México</td>
+              <td><code class="mms">ITEM@9999-17779389688223167.zip</code></td>
+            </tr><tr>
+              <td class="num muted">179</td>
+              <td class="td-title" title="Migración ilegal México-Estados Unidos: Un enfoque de series de tiempo">Migración ilegal México-Estados Unidos: Un enfoque de series de tiempo</td>
+              <td><code class="mms">ITEM@9999-17779389688221852.zip</code></td>
+            </tr><tr>
+              <td class="num muted">180</td>
+              <td class="td-title" title="Modelación del Desarrollo Sustentable en la Ciudad de Puebla con un Enfoque de Sistemas">Modelación del Desarrollo Sustentable en la Ciudad de Puebla con un Enfoque de Sistemas</td>
+              <td><code class="mms">ITEM@9999-17779389688225341.zip</code></td>
+            </tr><tr>
+              <td class="num muted">181</td>
+              <td class="td-title" title="Modelado de agentes en lógica: un enfoque de revisión de creencias">Modelado de agentes en lógica: un enfoque de revisión de creencias</td>
+              <td><code class="mms">ITEM@9999-17779389688229018.zip</code></td>
+            </tr><tr>
+              <td class="num muted">182</td>
+              <td class="td-title" title="Modelado de Sistemas de control de un robot manipulador basado en procesamiento digital de Imágenes">Modelado de Sistemas de control de un robot manipulador basado en procesamiento digital de Imágenes</td>
+              <td><code class="mms">ITEM@9999-17779389688224151.zip</code></td>
+            </tr><tr>
+              <td class="num muted">183</td>
+              <td class="td-title" title="Modelado de un sistema de detección de intrusos">Modelado de un sistema de detección de intrusos</td>
+              <td><code class="mms">ITEM@9999-17779389688224872.zip</code></td>
+            </tr><tr>
+              <td class="num muted">184</td>
+              <td class="td-title" title="Modelado del Estudiante para un Ambiente de Aprendizaje de Lecto/Escritura">Modelado del Estudiante para un Ambiente de Aprendizaje de Lecto/Escritura</td>
+              <td><code class="mms">ITEM@9999-17779389688221695.zip</code></td>
+            </tr><tr>
+              <td class="num muted">185</td>
+              <td class="td-title" title="Modelado y Desarrollo de Objetos de Aprendizaje Móvil para Teléfono Celular de Pantalla Táctil">Modelado y Desarrollo de Objetos de Aprendizaje Móvil para Teléfono Celular de Pantalla Táctil</td>
+              <td><code class="mms">ITEM@9999-17779389688222295.zip</code></td>
+            </tr><tr>
+              <td class="num muted">186</td>
+              <td class="td-title" title="Modelado y planeación con ASP (Answer Set Programming)">Modelado y planeación con ASP (Answer Set Programming)</td>
+              <td><code class="mms">ITEM@9999-17779389688227557.zip</code></td>
+            </tr><tr>
+              <td class="num muted">187</td>
+              <td class="td-title" title="Modelo de indexación de formas en sistemas VIR basado en ontologías">Modelo de indexación de formas en sistemas VIR basado en ontologías</td>
+              <td><code class="mms">ITEM@9999-17779389688226646.zip</code></td>
+            </tr><tr>
+              <td class="num muted">188</td>
+              <td class="td-title" title="Modelo de pronósticos para el área comercial de una empresa distribuidora de cerveza">Modelo de pronósticos para el área comercial de una empresa distribuidora de cerveza</td>
+              <td><code class="mms">ITEM@9999-17779389688224495.zip</code></td>
+            </tr><tr>
+              <td class="num muted">189</td>
+              <td class="td-title" title="Modelo de reconocimiento de expresiones faciales basado en unidades de acción de Ekman">Modelo de reconocimiento de expresiones faciales basado en unidades de acción de Ekman</td>
+              <td><code class="mms">ITEM@9999-17779389688224955.zip</code></td>
+            </tr><tr>
+              <td class="num muted">190</td>
+              <td class="td-title" title="Modelos alternativos para almacenamiento y recuperación de información en bibliotecas digitales">Modelos alternativos para almacenamiento y recuperación de información en bibliotecas digitales</td>
+              <td><code class="mms">ITEM@9999-17779389688229874.zip</code></td>
+            </tr><tr>
+              <td class="num muted">191</td>
+              <td class="td-title" title="Modelos de Redes Neuronales basadas en Wavelets aplicados en la Predicción y Aproximación de Series de Tiempo Caóticas">Modelos de Redes Neuronales basadas en Wavelets aplicados en la Predicción y Aproximación de Series …</td>
+              <td><code class="mms">ITEM@9999-17779389688223714.zip</code></td>
+            </tr><tr>
+              <td class="num muted">192</td>
+              <td class="td-title" title="Modelos predictivos basados en representación esparsiva de valores de retorno de acciones en la bolsa de valores de Estados Unidos">Modelos predictivos basados en representación esparsiva de valores de retorno de acciones en la bols…</td>
+              <td><code class="mms">ITEM@9999-17779389688221434.zip</code></td>
+            </tr><tr>
+              <td class="num muted">193</td>
+              <td class="td-title" title="Modelos y Algoritmos para redes neuronales recurrentes basadas en wavelets aplicados a la detección de intrusos">Modelos y Algoritmos para redes neuronales recurrentes basadas en wavelets aplicados a la detección …</td>
+              <td><code class="mms">ITEM@9999-17779389688223996.zip</code></td>
+            </tr><tr>
+              <td class="num muted">194</td>
+              <td class="td-title" title="Modulación arquitectónica para futuros centros de distribución del grupo LALA">Modulación arquitectónica para futuros centros de distribución del grupo LALA</td>
+              <td><code class="mms">ITEM@9999-17779389688225729.zip</code></td>
+            </tr><tr>
+              <td class="num muted">195</td>
+              <td class="td-title" title="Monitoreo de la protección catódica a línea submarina No. 161 de 36&quot;ø Rebombeo/Dos Bocas de la Región Marina Suroeste en la sonda de Campeche">Monitoreo de la protección catódica a línea submarina No. 161 de 36&quot;ø Rebombeo/Dos Bocas de la Regió…</td>
+              <td><code class="mms">ITEM@9999-17779389688223901.zip</code></td>
+            </tr><tr>
+              <td class="num muted">196</td>
+              <td class="td-title" title="Negocios Familiares y el Desempeño de la Firma: Una Evidencia para el Sistema Corporativo Mexicano">Negocios Familiares y el Desempeño de la Firma: Una Evidencia para el Sistema Corporativo Mexicano</td>
+              <td><code class="mms">ITEM@9999-17779389688229232.zip</code></td>
+            </tr><tr>
+              <td class="num muted">197</td>
+              <td class="td-title" title="Obtención de capsicinoides a partir de la merma en el enlatado de chiles de conserva">Obtención de capsicinoides a partir de la merma en el enlatado de chiles de conserva</td>
+              <td><code class="mms">ITEM@9999-17779389688221756.zip</code></td>
+            </tr><tr>
+              <td class="num muted">198</td>
+              <td class="td-title" title="Onto-Starfish Campos de estrellas ontológicos con múltiples ojos de pescado y su aplicación en la visualización de redes de colaboración">Onto-Starfish Campos de estrellas ontológicos con múltiples ojos de pescado y su aplicación en la vi…</td>
+              <td><code class="mms">ITEM@9999-17779389688229120.zip</code></td>
+            </tr><tr>
+              <td class="num muted">199</td>
+              <td class="td-title" title="Optimización de Almacenamiento de Video Utilizando Reconocimiento Facial">Optimización de Almacenamiento de Video Utilizando Reconocimiento Facial</td>
+              <td><code class="mms">ITEM@9999-17779389688227381.zip</code></td>
+            </tr><tr>
+              <td class="num muted">200</td>
+              <td class="td-title" title="Organización de datos en la ciencia para su divulgación y educación aplicados a un objeto de interpretación dentro del Jardín Botánico Ignacio Rodríguez de Alconedo de la Benemérita Universidad Autónoma de Puebla">Organización de datos en la ciencia para su divulgación y educación aplicados a un objeto de interpr…</td>
+              <td><code class="mms">ITEM@9999-17779389688229818.zip</code></td>
+            </tr><tr>
+              <td class="num muted">201</td>
+              <td class="td-title" title="Paridad de Poder de Compra y Ley del Unico Precio en 34 ciudades de México (1988-2004)">Paridad de Poder de Compra y Ley del Unico Precio en 34 ciudades de México (1988-2004)</td>
+              <td><code class="mms">ITEM@9999-17779389688227153.zip</code></td>
+            </tr><tr>
+              <td class="num muted">202</td>
+              <td class="td-title" title="Pasteurización con microondas de néctar de guayaba: estabilidad fisicoquímica, microbiológica y sensorial">Pasteurización con microondas de néctar de guayaba: estabilidad fisicoquímica, microbiológica y sens…</td>
+              <td><code class="mms">ITEM@9999-17779389688221012.zip</code></td>
+            </tr><tr>
+              <td class="num muted">203</td>
+              <td class="td-title" title="Plan de exportación del tomate orgánico producido bajo invernadero a Alemania">Plan de exportación del tomate orgánico producido bajo invernadero a Alemania</td>
+              <td><code class="mms">ITEM@9999-17779389688221444.zip</code></td>
+            </tr><tr>
+              <td class="num muted">204</td>
+              <td class="td-title" title="Planeacion de los inventarios en la empresa Kayser Automotive">Planeacion de los inventarios en la empresa Kayser Automotive</td>
+              <td><code class="mms">ITEM@9999-17779389688221167.zip</code></td>
+            </tr><tr>
+              <td class="num muted">205</td>
+              <td class="td-title" title="Poka Yoke FAURECIA">Poka Yoke FAURECIA</td>
+              <td><code class="mms">ITEM@9999-17779389688224692.zip</code></td>
+            </tr><tr>
+              <td class="num muted">206</td>
+              <td class="td-title" title="Potencia de los arreglos ortogonales Taguchi, cuando se usan los índices señal-ruido">Potencia de los arreglos ortogonales Taguchi, cuando se usan los índices señal-ruido</td>
+              <td><code class="mms">ITEM@9999-17779389688221037.zip</code></td>
+            </tr><tr>
+              <td class="num muted">207</td>
+              <td class="td-title" title="Práctica reflexiva y actitudes de profesores de inglés como lengua extranjera en formación inicial hacia la superación profesional en México">Práctica reflexiva y actitudes de profesores de inglés como lengua extranjera en formación inicial h…</td>
+              <td><code class="mms">ITEM@9999-17779389688227854.zip</code></td>
+            </tr><tr>
+              <td class="num muted">208</td>
+              <td class="td-title" title="Prácticas de control para un Sed vía Internet (proporcional, proporcional integral y proporcional derivativo)">Prácticas de control para un Sed vía Internet (proporcional, proporcional integral y proporcional de…</td>
+              <td><code class="mms">ITEM@9999-17779389688222241.zip</code></td>
+            </tr><tr>
+              <td class="num muted">209</td>
+              <td class="td-title" title="Preparación para la menstruación que reciben las niñas premenarcas en el hogar">Preparación para la menstruación que reciben las niñas premenarcas en el hogar</td>
+              <td><code class="mms">ITEM@9999-17779389688223580.zip</code></td>
+            </tr><tr>
+              <td class="num muted">210</td>
+              <td class="td-title" title="Programa de certificación para los enfermeros Mexicanos en Estados Unidos. Caso de estudio: programa de preparación de profesionistas en enfermería Mexicanos, UNAM-Chicago">Programa de certificación para los enfermeros Mexicanos en Estados Unidos. Caso de estudio: programa…</td>
+              <td><code class="mms">ITEM@9999-17779389688225249.zip</code></td>
+            </tr><tr>
+              <td class="num muted">211</td>
+              <td class="td-title" title="Programación binivel aplicada a un problema de asignación de tarifas de fletes">Programación binivel aplicada a un problema de asignación de tarifas de fletes</td>
+              <td><code class="mms">ITEM@9999-17779389688229337.zip</code></td>
+            </tr><tr>
+              <td class="num muted">212</td>
+              <td class="td-title" title="Propuesta de juego para acercar a niños de primer año de primaria a la lectura">Propuesta de juego para acercar a niños de primer año de primaria a la lectura</td>
+              <td><code class="mms">ITEM@9999-17779389688226500.zip</code></td>
+            </tr><tr>
+              <td class="num muted">213</td>
+              <td class="td-title" title="Propuesta metodológica para el diseño de guías, utilizando un sistema de monitoreo de usabilidad enfocado en el usuario de bibliotecas digitales de la UDLA, Puebla">Propuesta metodológica para el diseño de guías, utilizando un sistema de monitoreo de usabilidad enf…</td>
+              <td><code class="mms">ITEM@9999-17779389688228316.zip</code></td>
+            </tr><tr>
+              <td class="num muted">214</td>
+              <td class="td-title" title="Protección de datos personales en México">Protección de datos personales en México</td>
+              <td><code class="mms">ITEM@9999-17779389688221213.zip</code></td>
+            </tr><tr>
+              <td class="num muted">215</td>
+              <td class="td-title" title="Proyecto de Inversión en una Planta Recicladora de PET en el Estado de Puebla">Proyecto de Inversión en una Planta Recicladora de PET en el Estado de Puebla</td>
+              <td><code class="mms">ITEM@9999-17779389688227990.zip</code></td>
+            </tr><tr>
+              <td class="num muted">216</td>
+              <td class="td-title" title="Proyecto de investigación y campaña de comunicación digital para la organización Salud en Red">Proyecto de investigación y campaña de comunicación digital para la organización Salud en Red</td>
+              <td><code class="mms">ITEM@9999-17779389688222065.zip</code></td>
+            </tr><tr>
+              <td class="num muted">217</td>
+              <td class="td-title" title="Prueba de racionalidad para el mercado de capitales mexicano">Prueba de racionalidad para el mercado de capitales mexicano</td>
+              <td><code class="mms">ITEM@9999-17779389688223755.zip</code></td>
+            </tr><tr>
+              <td class="num muted">218</td>
+              <td class="td-title" title="Query Optimization Using Case-Based Reasoning">Query Optimization Using Case-Based Reasoning</td>
+              <td><code class="mms">ITEM@9999-17779389688226111.zip</code></td>
+            </tr><tr>
+              <td class="num muted">219</td>
+              <td class="td-title" title="Realidad virtual como instrumento de inmersión en videojuegos de acción">Realidad virtual como instrumento de inmersión en videojuegos de acción</td>
+              <td><code class="mms">ITEM@9999-17779389688224993.zip</code></td>
+            </tr><tr>
+              <td class="num muted">220</td>
+              <td class="td-title" title="Reconocimiento de gestos en tiempo real basado en heurísticas y reconocimiento de patrones">Reconocimiento de gestos en tiempo real basado en heurísticas y reconocimiento de patrones</td>
+              <td><code class="mms">ITEM@9999-17779389688227114.zip</code></td>
+            </tr><tr>
+              <td class="num muted">221</td>
+              <td class="td-title" title="Reconocimiento de rostros utilizando redes neuronales">Reconocimiento de rostros utilizando redes neuronales</td>
+              <td><code class="mms">ITEM@9999-17779389688226322.zip</code></td>
+            </tr><tr>
+              <td class="num muted">222</td>
+              <td class="td-title" title="Rediseño del sitio web del Colegio de Postgraduados, México (Mejores prácticas en usabilidad de la información)">Rediseño del sitio web del Colegio de Postgraduados, México (Mejores prácticas en usabilidad de la i…</td>
+              <td><code class="mms">ITEM@9999-17779389688221138.zip</code></td>
+            </tr><tr>
+              <td class="num muted">223</td>
+              <td class="td-title" title="Relación entre experiencias tempranas parentales, satisfacción marital e inteligencia emocional">Relación entre experiencias tempranas parentales, satisfacción marital e inteligencia emocional</td>
+              <td><code class="mms">ITEM@9999-17779389688226591.zip</code></td>
+            </tr><tr>
+              <td class="num muted">224</td>
+              <td class="td-title" title="Remesas y empoderamiento de las mujeres migrantes y sus familias: Las experiencias de un equipo de fútbol femenil en Puebla">Remesas y empoderamiento de las mujeres migrantes y sus familias: Las experiencias de un equipo de f…</td>
+              <td><code class="mms">ITEM@9999-17779389688222566.zip</code></td>
+            </tr><tr>
+              <td class="num muted">225</td>
+              <td class="td-title" title="Rentabilidad de las inversiones futuras en Pemex">Rentabilidad de las inversiones futuras en Pemex</td>
+              <td><code class="mms">ITEM@9999-17779389688221551.zip</code></td>
+            </tr><tr>
+              <td class="num muted">226</td>
+              <td class="td-title" title="Representing commonsense knowledge using Answer Set Programming">Representing commonsense knowledge using Answer Set Programming</td>
+              <td><code class="mms">ITEM@9999-17779389688221031.zip</code></td>
+            </tr><tr>
+              <td class="num muted">227</td>
+              <td class="td-title" title="Risk sharing in rural Mexico">Risk sharing in rural Mexico</td>
+              <td><code class="mms">ITEM@9999-17779389688226207.zip</code></td>
+            </tr><tr>
+              <td class="num muted">228</td>
+              <td class="td-title" title="Rotaciones multidimensionales generales">Rotaciones multidimensionales generales</td>
+              <td><code class="mms">ITEM@9999-17779389688223929.zip</code></td>
+            </tr><tr>
+              <td class="num muted">229</td>
+              <td class="td-title" title="RoX: Sistema de recomendación basado en preferencias">RoX: Sistema de recomendación basado en preferencias</td>
+              <td><code class="mms">ITEM@9999-17779389688224570.zip</code></td>
+            </tr><tr>
+              <td class="num muted">230</td>
+              <td class="td-title" title="Second and Third Language Anxiety in Adolescent Korean Students Studying at a Bilingual High School in Puebla, Mexico">Second and Third Language Anxiety in Adolescent Korean Students Studying at a Bilingual High School …</td>
+              <td><code class="mms">ITEM@9999-17779389688229473.zip</code></td>
+            </tr><tr>
+              <td class="num muted">231</td>
+              <td class="td-title" title="Security after 9-11: United States and Canada´s security agendas in a changing world">Security after 9-11: United States and Canada´s security agendas in a changing world</td>
+              <td><code class="mms">ITEM@9999-17779389688226067.zip</code></td>
+            </tr><tr>
+              <td class="num muted">232</td>
+              <td class="td-title" title="Segunda etapa de hidrotratamiento catalítico de gasóleos del petróleo maya empleando catalizadores CoMo y NiMo soportados">Segunda etapa de hidrotratamiento catalítico de gasóleos del petróleo maya empleando catalizadores C…</td>
+              <td><code class="mms">ITEM@9999-17779389688222364.zip</code></td>
+            </tr><tr>
+              <td class="num muted">233</td>
+              <td class="td-title" title="Semántica operacional para lógicas no-monótonas">Semántica operacional para lógicas no-monótonas</td>
+              <td><code class="mms">ITEM@9999-17779389688228954.zip</code></td>
+            </tr><tr>
+              <td class="num muted">234</td>
+              <td class="td-title" title="Señalización de Ca2+intracelular en endotelio in situ de aorta de rata con diabetes mellitus tipo II">Señalización de Ca2+intracelular en endotelio in situ de aorta de rata con diabetes mellitus tipo II</td>
+              <td><code class="mms">ITEM@9999-17779389688223267.zip</code></td>
+            </tr><tr>
+              <td class="num muted">235</td>
+              <td class="td-title" title="Servicio de búsquedas en una arquitectura de componentes GIS">Servicio de búsquedas en una arquitectura de componentes GIS</td>
+              <td><code class="mms">ITEM@9999-17779389688225500.zip</code></td>
+            </tr><tr>
+              <td class="num muted">236</td>
+              <td class="td-title" title="Simulacion de un Convertidor Multinivel Apilable Controlado con Logica Difusa">Simulacion de un Convertidor Multinivel Apilable Controlado con Logica Difusa</td>
+              <td><code class="mms">ITEM@9999-17779389688223184.zip</code></td>
+            </tr><tr>
+              <td class="num muted">237</td>
+              <td class="td-title" title="Simulación del tren de tratamiento de agua residual, anaerobio-aerobio de la empresa Empacadora San Marcos S.A. de C.V., mediante la utilización de modelos matemáticos resueltos en software">Simulación del tren de tratamiento de agua residual, anaerobio-aerobio de la empresa Empacadora San …</td>
+              <td><code class="mms">ITEM@9999-17779389688223363.zip</code></td>
+            </tr><tr>
+              <td class="num muted">238</td>
+              <td class="td-title" title="Sistema de procesamiento de información multimedial aplicado a Domótica">Sistema de procesamiento de información multimedial aplicado a Domótica</td>
+              <td><code class="mms">ITEM@9999-17779389688222327.zip</code></td>
+            </tr><tr>
+              <td class="num muted">239</td>
+              <td class="td-title" title="Sistema de recuperación de información visual utilizando formas y colores para reconocimiento de lepidópteros mexicanos">Sistema de recuperación de información visual utilizando formas y colores para reconocimiento de lep…</td>
+              <td><code class="mms">ITEM@9999-17779389688225659.zip</code></td>
+            </tr><tr>
+              <td class="num muted">240</td>
+              <td class="td-title" title="Sistema reconocedor de partituras musicales">Sistema reconocedor de partituras musicales</td>
+              <td><code class="mms">ITEM@9999-17779389688223095.zip</code></td>
+            </tr><tr>
+              <td class="num muted">241</td>
+              <td class="td-title" title="Sistematización de la estrategia de formación de jóvenes voluntarios desarrollada por un educador social. El caso de una Organización Civil, el Centro de Comunicación Popular">Sistematización de la estrategia de formación de jóvenes voluntarios desarrollada por un educador so…</td>
+              <td><code class="mms">ITEM@9999-17779389688225582.zip</code></td>
+            </tr><tr>
+              <td class="num muted">242</td>
+              <td class="td-title" title="SunGroups: Visualización jerárquica de grandes colecciones con profundidad controlada y filtrado">SunGroups: Visualización jerárquica de grandes colecciones con profundidad controlada y filtrado</td>
+              <td><code class="mms">ITEM@9999-17779389688221693.zip</code></td>
+            </tr><tr>
+              <td class="num muted">243</td>
+              <td class="td-title" title="Técnicas para mejorar el reconocimiento de voz en presencia de habla fuera del vocabulario">Técnicas para mejorar el reconocimiento de voz en presencia de habla fuera del vocabulario</td>
+              <td><code class="mms">ITEM@9999-17779389688226304.zip</code></td>
+            </tr><tr>
+              <td class="num muted">244</td>
+              <td class="td-title" title="Tecnologías de Información para un Ambiente Life-Long Learning Basado en Agentes">Tecnologías de Información para un Ambiente Life-Long Learning Basado en Agentes</td>
+              <td><code class="mms">ITEM@9999-17779389688223756.zip</code></td>
+            </tr><tr>
+              <td class="num muted">245</td>
+              <td class="td-title" title="Tecnologías de voz para el apoyo a la adquisición del lenguaje">Tecnologías de voz para el apoyo a la adquisición del lenguaje</td>
+              <td><code class="mms">ITEM@9999-17779389688221513.zip</code></td>
+            </tr><tr>
+              <td class="num muted">246</td>
+              <td class="td-title" title="The Assimilation Process of Mexican Immigrants in New York City: From Assimilation to Integration">The Assimilation Process of Mexican Immigrants in New York City: From Assimilation to Integration</td>
+              <td><code class="mms">ITEM@9999-17779389688223596.zip</code></td>
+            </tr><tr>
+              <td class="num muted">247</td>
+              <td class="td-title" title="The symbolism of Martin Luther King, Jr. within American Society">The symbolism of Martin Luther King, Jr. within American Society</td>
+              <td><code class="mms">ITEM@9999-17779389688228688.zip</code></td>
+            </tr><tr>
+              <td class="num muted">248</td>
+              <td class="td-title" title="Transcriptor de Lenguaje de Señas a Texto">Transcriptor de Lenguaje de Señas a Texto</td>
+              <td><code class="mms">ITEM@9999-17779389688226150.zip</code></td>
+            </tr><tr>
+              <td class="num muted">249</td>
+              <td class="td-title" title="Trastorno de anorexia nerviosa, estilos de afrontamiento y situaciones estresantes">Trastorno de anorexia nerviosa, estilos de afrontamiento y situaciones estresantes</td>
+              <td><code class="mms">ITEM@9999-17779389688221345.zip</code></td>
+            </tr><tr>
+              <td class="num muted">250</td>
+              <td class="td-title" title="Typology Effects in Third Language Vocabulary Development">Typology Effects in Third Language Vocabulary Development</td>
+              <td><code class="mms">ITEM@9999-17779389688224241.zip</code></td>
+            </tr><tr>
+              <td class="num muted">251</td>
+              <td class="td-title" title="Un análisis crítico del discurso en sesiones de consejería académica">Un análisis crítico del discurso en sesiones de consejería académica</td>
+              <td><code class="mms">ITEM@9999-17779389688222555.zip</code></td>
+            </tr><tr>
+              <td class="num muted">252</td>
+              <td class="td-title" title="Usabilidad de interfaces para facilitar la lectura de colecciones digitales">Usabilidad de interfaces para facilitar la lectura de colecciones digitales</td>
+              <td><code class="mms">ITEM@9999-17779389688228126.zip</code></td>
+            </tr><tr>
+              <td class="num muted">253</td>
+              <td class="td-title" title="Uso de cilindros generalizados para la detección de colisiones en robótica">Uso de cilindros generalizados para la detección de colisiones en robótica</td>
+              <td><code class="mms">ITEM@9999-17779389688221389.zip</code></td>
+            </tr><tr>
+              <td class="num muted">254</td>
+              <td class="td-title" title="Uso de herramientas del diseño de información en el desarrollo de material didáctico para el aprendizaje de la anatomía humana en la carrera de Educación Física">Uso de herramientas del diseño de información en el desarrollo de material didáctico para el aprendi…</td>
+              <td><code class="mms">ITEM@9999-17779389688227815.zip</code></td>
+            </tr><tr>
+              <td class="num muted">255</td>
+              <td class="td-title" title="Uso de películas de Quitosano para la conservación de zarzamora (Rubus Fructicosus)">Uso de películas de Quitosano para la conservación de zarzamora (Rubus Fructicosus)</td>
+              <td><code class="mms">ITEM@9999-17779389688226902.zip</code></td>
+            </tr><tr>
+              <td class="num muted">256</td>
+              <td class="td-title" title="Uso de películas poliméricas para el almacenamiento en atmósfera modificada de mora azul">Uso de películas poliméricas para el almacenamiento en atmósfera modificada de mora azul</td>
+              <td><code class="mms">ITEM@9999-17779389688222806.zip</code></td>
+            </tr><tr>
+              <td class="num muted">257</td>
+              <td class="td-title" title="Validación respecto a la estandarización de procesos operativos de la empresa Polynesian Entertainment LLC, Las Vegas, N.V., US. para su expansión y establecimiento en México">Validación respecto a la estandarización de procesos operativos de la empresa Polynesian Entertainme…</td>
+              <td><code class="mms">ITEM@9999-17779389688225695.zip</code></td>
+            </tr><tr>
+              <td class="num muted">258</td>
+              <td class="td-title" title="Valoración económica de los efectos de la contaminación por PM10 en la salud humana - Estudio para la ZMVM">Valoración económica de los efectos de la contaminación por PM10 en la salud humana - Estudio para l…</td>
+              <td><code class="mms">ITEM@9999-17779389688226221.zip</code></td>
+            </tr><tr>
+              <td class="num muted">259</td>
+              <td class="td-title" title="Variables actitudinales y motivacionales relacionadas con el logro matemático en la Universidad de las Américas- Puebla">Variables actitudinales y motivacionales relacionadas con el logro matemático en la Universidad de l…</td>
+              <td><code class="mms">ITEM@9999-17779389688224690.zip</code></td>
+            </tr><tr>
+              <td class="num muted">260</td>
+              <td class="td-title" title="Viabilidad y propiedades fisicoquímicas de leche fermentada probiótica">Viabilidad y propiedades fisicoquímicas de leche fermentada probiótica</td>
+              <td><code class="mms">ITEM@9999-17779389688222109.zip</code></td>
+            </tr><tr>
+              <td class="num muted">261</td>
+              <td class="td-title" title="Visualización de información para entendimiento de colecciones usando VOROSOM">Visualización de información para entendimiento de colecciones usando VOROSOM</td>
+              <td><code class="mms">ITEM@9999-17779389688226493.zip</code></td>
+            </tr></tbody>
+          </table>
+        </div>
+    </div>
+  </details>
+</div>
+</div>
+
+<!-- ── EXCEL ── -->
+<div class="panel" id="panel-excel">
+
+  <div class="stats">
+    <div class="stat"><div class="n n-blue">4054</div><div class="l">Total en Excel</div></div>
+    <div class="stat"><div class="n n-green">4054</div><div class="l">Encontrados en ZIPs</div></div>
+    <div class="stat"><div class="n n-red">0</div><div class="l">Sin ZIP (solo en Excel)</div></div>
+    <div class="stat"><div class="n n-yellow">0</div><div class="l">ZIPs sin entrada en Excel</div></div>
+  </div>
+
+  <div class="resumen-wrap">
+    <h3>Comparación por tipo de tesis</h3>
+    <table>
+      <thead><tr>
+        <th>Tipo</th>
+        <th class="num">En Excel</th>
+        <th class="num">ZIPs en carpeta</th>
+        <th class="num">Diferencia</th>
+        <th class="num">Solo en ZIP</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="#xsec-tesis_doctorado" class="link-anchor">Tesis Doctorado</a></td>
+          <td class="num n-blue">47</td>
+          <td class="num n-purple">83</td>
+          <td class="num n-red">-36</td>
+          <td class="num n-green">0</td>
+        </tr><tr>
+          <td><a href="#xsec-tesis_maestria" class="link-anchor">Tesis Maestría</a></td>
+          <td class="num n-blue">307</td>
+          <td class="num n-purple">536</td>
+          <td class="num n-red">-229</td>
+          <td class="num n-green">0</td>
+        </tr><tr>
+          <td><a href="#xsec-tesis_licenciatura" class="link-anchor">Tesis Licenciatura</a></td>
+          <td class="num n-blue">3700</td>
+          <td class="num n-purple">3700</td>
+          <td class="num n-green">0</td>
+          <td class="num n-green">0</td>
+        </tr>
+        <tr style="border-top:2px solid var(--border);font-weight:700">
+          <td>TOTAL</td>
+          <td class="num n-blue">4054</td>
+          <td class="num n-purple">4319</td>
+          <td class="num">-265</td>
+          <td class="num n-yellow">0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+<div class="type-card" id="xsec-tesis_doctorado">
+  <div class="type-header">
+    <h2>Tesis Doctorado</h2>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar bar-red" style="width:57%"></div>
+    <span class="progress-label">57% cobertura Excel</span>
+  </div>
+  <div class="type-stats">
+    <div class="tstat"><div class="tn n-blue">47</div><div class="tl">En Excel</div></div>
+    <div class="tstat"><div class="tn n-purple">83</div><div class="tl">ZIPs en carpeta</div></div>
+    <div class="tstat"><div class="tn n-red">-36</div><div class="tl">Diferencia</div></div>
+    <div class="tstat"><div class="tn n-green">0</div><div class="tl">Solo en ZIP</div></div>
+  </div>
+  <details>
+    <summary class="det-summary" style="color:var(--muted)">
+      <span>Desglose por subcolección (10 subcolecciones)</span>
+      <span class="badge-count">47</span>
+    </summary>
+    <div class="det-body"><div class="tbl-wrap" style="margin-bottom:1rem">
+          <table><thead><tr><th>Subcolección (en Excel)</th><th class="num">Registros</th></tr></thead>
+          <tbody><tr><td>Ciencia de Alimentos</td><td class='num'>13</td></tr><tr><td>Sistemas Inteligentes</td><td class='num'>7</td></tr><tr><td>Educación de las Ciencias, Ingenierías y Tecnologías</td><td class='num'>7</td></tr><tr><td>Ciencias de la Computación</td><td class='num'>7</td></tr><tr><td>Psicología Clínica</td><td class='num'>3</td></tr><tr><td>Ciencias del Agua</td><td class='num'>3</td></tr><tr><td>Economía</td><td class='num'>2</td></tr><tr><td>Creation and Culture Theories</td><td class='num'>2</td></tr><tr><td>Creación y Teorías de la Cultura</td><td class='num'>2</td></tr><tr><td>Relaciones Internacionales</td><td class='num'>1</td></tr></tbody></table></div></div>
+  </details>
+  <p class="ok-msg" style="padding:1rem 1.5rem">✓ No hay ZIPs sin registro en el Excel.</p>
+</div>
+<div class="type-card" id="xsec-tesis_maestria">
+  <div class="type-header">
+    <h2>Tesis Maestría</h2>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar bar-red" style="width:57%"></div>
+    <span class="progress-label">57% cobertura Excel</span>
+  </div>
+  <div class="type-stats">
+    <div class="tstat"><div class="tn n-blue">307</div><div class="tl">En Excel</div></div>
+    <div class="tstat"><div class="tn n-purple">536</div><div class="tl">ZIPs en carpeta</div></div>
+    <div class="tstat"><div class="tn n-red">-229</div><div class="tl">Diferencia</div></div>
+    <div class="tstat"><div class="tn n-green">0</div><div class="tl">Solo en ZIP</div></div>
+  </div>
+  <details>
+    <summary class="det-summary" style="color:var(--muted)">
+      <span>Desglose por subcolección (44 subcolecciones)</span>
+      <span class="badge-count">307</span>
+    </summary>
+    <div class="det-body"><div class="tbl-wrap" style="margin-bottom:1rem">
+          <table><thead><tr><th>Subcolección (en Excel)</th><th class="num">Registros</th></tr></thead>
+          <tbody><tr><td>Lingüística Aplicada</td><td class='num'>45</td></tr><tr><td>Ciencias con Especialidad en Ingeniería en Sistemas Computacionales</td><td class='num'>35</td></tr><tr><td>Estudios sobre Estados Unidos de Norteamérica</td><td class='num'>15</td></tr><tr><td>Ciencias con Especialidad en Ingeniería Electrónica</td><td class='num'>15</td></tr><tr><td>Gerencia de Proyectos de Construcción</td><td class='num'>14</td></tr><tr><td>Administración de la Manufactura</td><td class='num'>13</td></tr><tr><td>Calidad de la Educación</td><td class='num'>12</td></tr><tr><td>Ciencia de Alimentos</td><td class='num'>12</td></tr><tr><td>Ciencias de la Computación</td><td class='num'>12</td></tr><tr><td>Diseño de Información Visual</td><td class='num'>11</td></tr><tr><td>Lengua y Literatura Hispanoamericana</td><td class='num'>11</td></tr><tr><td>Ciencias con Especialidad en Ingeniería Industrial</td><td class='num'>8</td></tr><tr><td>Economía</td><td class='num'>8</td></tr><tr><td>Psicología con orientación Organizacional</td><td class='num'>8</td></tr><tr><td>Psicología con orientación Clínica</td><td class='num'>8</td></tr><tr><td>Administración de Empresas con especialidad en Proyectos de Inversión</td><td class='num'>7</td></tr><tr><td>Administración de Empresas con especialidad en Negocios Internacionales</td><td class='num'>6</td></tr><tr><td>Biomedicina Clínica</td><td class='num'>6</td></tr><tr><td>Gerencia de Proyectos de Ductos</td><td class='num'>6</td></tr><tr><td>Ciencias en Ingeniería Industrial con área de concentración en Optimización y Sistemas Logísticos</td><td class='num'>6</td></tr><tr><td>Psicología Clínica</td><td class='num'>5</td></tr><tr><td>Administración de Empresas con especialidad en Mercadotecnia de Servicios</td><td class='num'>5</td></tr><tr><td>Biotecnología</td><td class='num'>4</td></tr><tr><td>Estudios de Norteamérica</td><td class='num'>3</td></tr><tr><td>Ingeniería Electrónica y Sistemas Inteligentes</td><td class='num'>3</td></tr><tr><td>Estudios Antropológicos de México</td><td class='num'>3</td></tr><tr><td>Ciencias con Especialidad en Ingeniería Química</td><td class='num'>3</td></tr><tr><td>Ingeniería Química con área en Ingeniería Ambiental</td><td class='num'>3</td></tr><tr><td>Administración de Empresas con área de concentración en Marketing</td><td class='num'>2</td></tr><tr><td>Applied Linguistics</td><td class='num'>2</td></tr><tr><td>Administración y Dirección de Empresas</td><td class='num'>2</td></tr><tr><td>Ingeniería de Procesos</td><td class='num'>2</td></tr><tr><td>Derecho Empresarial</td><td class='num'>1</td></tr><tr><td>Creation and Culture Theories</td><td class='num'>1</td></tr><tr><td>Negocios Intenacionales (Master in International Management)</td><td class='num'>1</td></tr><tr><td>Creación y Teorías de la Cultura</td><td class='num'>1</td></tr><tr><td>Antropología</td><td class='num'>1</td></tr><tr><td>Ciencias en Ingeniería Industrial con área de concentración en Estadística Aplicada</td><td class='num'>1</td></tr><tr><td>Educación de las Ciencias, Ingenierías y Tecnologías</td><td class='num'>1</td></tr><tr><td>Gobernanza y Globalización</td><td class='num'>1</td></tr><tr><td>Teoría y Crítica Literaria Latinoamericana</td><td class='num'>1</td></tr><tr><td>Administración con área de concentración en finanzas</td><td class='num'>1</td></tr><tr><td>Comunicación Pública</td><td class='num'>1</td></tr><tr><td>Comunicación y Medios Digitales</td><td class='num'>1</td></tr></tbody></table></div></div>
+  </details>
+  <p class="ok-msg" style="padding:1rem 1.5rem">✓ No hay ZIPs sin registro en el Excel.</p>
+</div>
+<div class="type-card" id="xsec-tesis_licenciatura">
+  <div class="type-header">
+    <h2>Tesis Licenciatura</h2>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar bar-green" style="width:100%"></div>
+    <span class="progress-label">100% cobertura Excel</span>
+  </div>
+  <div class="type-stats">
+    <div class="tstat"><div class="tn n-blue">3700</div><div class="tl">En Excel</div></div>
+    <div class="tstat"><div class="tn n-purple">3700</div><div class="tl">ZIPs en carpeta</div></div>
+    <div class="tstat"><div class="tn n-green">+0</div><div class="tl">Diferencia</div></div>
+    <div class="tstat"><div class="tn n-green">0</div><div class="tl">Solo en ZIP</div></div>
+  </div>
+  <details>
+    <summary class="det-summary" style="color:var(--muted)">
+      <span>Desglose por subcolección (105 subcolecciones)</span>
+      <span class="badge-count">3700</span>
+    </summary>
+    <div class="det-body"><div class="tbl-wrap" style="margin-bottom:1rem">
+          <table><thead><tr><th>Subcolección (en Excel)</th><th class="num">Registros</th></tr></thead>
+          <tbody><tr><td>Relaciones Internacionales</td><td class='num'>379</td></tr><tr><td>Ingeniería en Sistemas Computacionales</td><td class='num'>230</td></tr><tr><td>Administración de Negocios Internacionales</td><td class='num'>224</td></tr><tr><td>Administración de Hoteles y Restaurantes</td><td class='num'>224</td></tr><tr><td>Ingeniería Industrial con área de manufactura</td><td class='num'>221</td></tr><tr><td>Administración de Empresas módulo en Organizaciones y Recursos Humanos</td><td class='num'>196</td></tr><tr><td>Ciencias de la Comunicación con especialidad en Producción Audiovisual y Periodismo</td><td class='num'>157</td></tr><tr><td>Psicología Clínica</td><td class='num'>145</td></tr><tr><td>Arquitectura de Interiores</td><td class='num'>113</td></tr><tr><td>Enfermería</td><td class='num'>97</td></tr><tr><td>Ingeniería en Electrónica y Comunicaciones</td><td class='num'>94</td></tr><tr><td>Ingeniería Civil</td><td class='num'>82</td></tr><tr><td>Ingeniería Mecánica Módulo Automotriz</td><td class='num'>80</td></tr><tr><td>Economía</td><td class='num'>80</td></tr><tr><td>Actuaría</td><td class='num'>80</td></tr><tr><td>Ingeniería Mecatrónica</td><td class='num'>70</td></tr><tr><td>Médico cirujano</td><td class='num'>57</td></tr><tr><td>Física</td><td class='num'>55</td></tr><tr><td>Ingeniería Química con área en Ingeniería de Procesos</td><td class='num'>48</td></tr><tr><td>Biología con área en Ecología</td><td class='num'>47</td></tr><tr><td>Ingeniería de Alimentos</td><td class='num'>46</td></tr><tr><td>Nanotecnología e Ingeniería Molecular</td><td class='num'>46</td></tr><tr><td>Ingeniería en Electrónica y Computadoras</td><td class='num'>43</td></tr><tr><td>Contaduría y Finanzas con orientación en Asesoría Externa</td><td class='num'>43</td></tr><tr><td>Mercadotecnia</td><td class='num'>43</td></tr><tr><td>International Business Administration</td><td class='num'>41</td></tr><tr><td>Danza</td><td class='num'>40</td></tr><tr><td>Diseño Gráfico</td><td class='num'>40</td></tr><tr><td>Derecho con especialidad en Derecho Internacional</td><td class='num'>39</td></tr><tr><td>Derecho con especialidad en Derecho Fiscal</td><td class='num'>37</td></tr><tr><td>Ingeniería Química con área en Ingeniería Ambiental</td><td class='num'>34</td></tr><tr><td>Diseño de Información Visual</td><td class='num'>28</td></tr><tr><td>Música con área en intérpretes</td><td class='num'>28</td></tr><tr><td>Ciencias de la Nutrición</td><td class='num'>25</td></tr><tr><td>Artes Plásticas</td><td class='num'>25</td></tr><tr><td>Ciencias Farmacéuticas</td><td class='num'>23</td></tr><tr><td>Innovaciones Educativas</td><td class='num'>18</td></tr><tr><td>Humanidades</td><td class='num'>17</td></tr><tr><td>Ciencia Política</td><td class='num'>16</td></tr><tr><td>Teatro</td><td class='num'>16</td></tr><tr><td>Química</td><td class='num'>15</td></tr><tr><td>Quimicofarmacobiología</td><td class='num'>15</td></tr><tr><td>Bioquímica Clínica</td><td class='num'>14</td></tr><tr><td>Literatura con área en Literatura</td><td class='num'>14</td></tr><tr><td>Derecho</td><td class='num'>14</td></tr><tr><td>Contaduría y Finanzas con orientación en Alta Dirección</td><td class='num'>13</td></tr><tr><td>Finanzas y Contaduría con orientación en Alta Dirección</td><td class='num'>13</td></tr><tr><td>Idiomas</td><td class='num'>12</td></tr><tr><td>Derecho con área en Derecho Internacional</td><td class='num'>12</td></tr><tr><td>Derecho con área en Derecho Fiscal</td><td class='num'>12</td></tr><tr><td>Animación Digital</td><td class='num'>12</td></tr><tr><td>Ingeniería en Sistemas y Tecnologías de Información</td><td class='num'>12</td></tr><tr><td>Ingeniería Biomédica</td><td class='num'>12</td></tr><tr><td>Historia del Arte</td><td class='num'>12</td></tr><tr><td>Ciencia de Alimentos</td><td class='num'>10</td></tr><tr><td>Relaciones Multiculturales</td><td class='num'>10</td></tr><tr><td>Antropología Cultural</td><td class='num'>9</td></tr><tr><td>Finanzas y Contaduría con orientación en Consultoría Externa</td><td class='num'>9</td></tr><tr><td>Ingeniería Ambiental</td><td class='num'>9</td></tr><tr><td>Antropología con área en Antropología Cultural</td><td class='num'>8</td></tr><tr><td>Matemáticas</td><td class='num'>8</td></tr><tr><td>Químico Farmaceútico Biólogo</td><td class='num'>7</td></tr><tr><td>Ingeniería Electrónica y Sistemas Inteligentes</td><td class='num'>7</td></tr><tr><td>Banca e Inversiones</td><td class='num'>6</td></tr><tr><td>Estrategias Financieras y Contaduría Pública</td><td class='num'>6</td></tr><tr><td>Administración de Empresas módulo en Negocios Internacionales</td><td class='num'>6</td></tr><tr><td>Matemáticas y Economía</td><td class='num'>6</td></tr><tr><td>Biología con área en Biotecnología</td><td class='num'>5</td></tr><tr><td>Tecnologías de Información y Negocios</td><td class='num'>5</td></tr><tr><td>Sistemas Inteligentes</td><td class='num'>5</td></tr><tr><td>Historia del Arte y Curaduría</td><td class='num'>5</td></tr><tr><td>Administración de Empresas módulo en Mercadotecnia</td><td class='num'>4</td></tr><tr><td>Ingeniería Química Industrial</td><td class='num'>4</td></tr><tr><td>Ciencias de la Educación</td><td class='num'>4</td></tr><tr><td>Comunicación y Producción de Medios</td><td class='num'>4</td></tr><tr><td>Educación de las Ciencias, Ingenierías y Tecnologías</td><td class='num'>4</td></tr><tr><td>Ciencias de la Comunicación con especialidad en Comunicación Aplicada e Investigación</td><td class='num'>3</td></tr><tr><td>Ingeniería Industrial con área en Ingeniería Textil</td><td class='num'>3</td></tr><tr><td>Ciencias del Agua</td><td class='num'>3</td></tr><tr><td>Finanzas y Contaduría</td><td class='num'>3</td></tr><tr><td>Ciencias de la Computación</td><td class='num'>3</td></tr><tr><td>Pedagogía</td><td class='num'>3</td></tr><tr><td>Ciencia de Datos</td><td class='num'>2</td></tr><tr><td>Ingeniería Textil</td><td class='num'>2</td></tr><tr><td>Administración de Empresas módulo en Administración de Servicios</td><td class='num'>2</td></tr><tr><td>Creación y Teorías de la Cultura</td><td class='num'>2</td></tr><tr><td>Ingeniería en Industrias Alimentarias</td><td class='num'>2</td></tr><tr><td>Arqueología</td><td class='num'>2</td></tr><tr><td>Comunicación y Relaciones Públicas</td><td class='num'>2</td></tr><tr><td>Música con especialidad en música general</td><td class='num'>2</td></tr><tr><td>Psicología Organizacional</td><td class='num'>2</td></tr><tr><td>Antropología</td><td class='num'>1</td></tr><tr><td>Ingeniería en Energía</td><td class='num'>1</td></tr><tr><td>Administración de Tecnologías de Información</td><td class='num'>1</td></tr><tr><td>Artes Plásticas con especialidad en Escultura</td><td class='num'>1</td></tr><tr><td>Antropología con área en Arqueología</td><td class='num'>1</td></tr><tr><td>Lengua y Lingüística Aplicada</td><td class='num'>1</td></tr><tr><td>Creation and Culture Theories</td><td class='num'>1</td></tr><tr><td>Cirujano Dentista</td><td class='num'>1</td></tr><tr><td>Administración de Empresas módulo en Finanzas</td><td class='num'>1</td></tr><tr><td>Hotelería</td><td class='num'>1</td></tr><tr><td>Biomedicina Molecular</td><td class='num'>1</td></tr><tr><td>Lengua y Lingüística Aplicada con especialidad en enseñanza de una segunda lengua</td><td class='num'>1</td></tr><tr><td>Ingeniería Mecánica Módulo en Automatización</td><td class='num'>1</td></tr><tr><td>Ingeniería en Robótica y Telecomunicaciones</td><td class='num'>1</td></tr></tbody></table></div></div>
+  </details>
+  <p class="ok-msg" style="padding:1rem 1.5rem">✓ No hay ZIPs sin registro en el Excel.</p>
+</div>
+  <div class="type-card"><div class="type-header" style="background:rgba(255,107,107,.08)"><h2 style="color:var(--warn)">Registros en Excel sin ZIP en ninguna carpeta</h2><span class="type-source">0 registros</span></div><p class="ok-msg" style="padding:1rem 1.5rem">✓ Todos los registros del Excel tienen su ZIP correspondiente.</p></div>
+
+</div>
+
+<script>
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Chart.js ──────────────────────────────────────────────────────────────────
+Chart.defaults.color = '#7c85a2';
+Chart.defaults.borderColor = '#2e3350';
+
+const labels  = ["Tesis Maestría"];
+const dEad    = [251];
+const dZip    = [536];
+const dMatch  = [233];
+const dFalt   = [1];
+const dExtra  = [261];
+
+const baseOpts = {
+  responsive: true,
+  plugins: {
+    legend: { display: true, position: 'bottom', labels: { color: '#7c85a2', font: { size: 11 } } },
+    tooltip: { backgroundColor: '#22263a', borderColor: '#2e3350', borderWidth: 1 }
+  },
+  scales: {
+    x: { ticks: { color: '#7c85a2' }, grid: { color: '#2e3350' } },
+    y: { ticks: { color: '#7c85a2' }, grid: { color: '#2e3350' } }
+  }
+};
+
+new Chart(document.getElementById('chartComparacion'), {
+  type: 'bar',
+  data: {
+    labels,
+    datasets: [
+      { label: 'En XML',         data: dEad,   backgroundColor: 'rgba(58,134,255,.7)',  borderRadius: 4 },
+      { label: 'En ZIP',         data: dZip,   backgroundColor: 'rgba(180,138,247,.7)', borderRadius: 4 },
+      { label: 'Coinciden',      data: dMatch, backgroundColor: 'rgba(46,196,182,.7)',  borderRadius: 4 },
+      { label: 'Faltan en ZIP',  data: dFalt,  backgroundColor: 'rgba(255,107,107,.7)', borderRadius: 4 },
+      { label: 'Extra en ZIP',   data: dExtra, backgroundColor: 'rgba(255,209,102,.7)', borderRadius: 4 },
+    ]
+  },
+  options: { ...baseOpts }
+});
+
+new Chart(document.getElementById('chartDonut'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Coinciden', 'Solo en XML (faltan)', 'Solo en ZIP (extra)'],
+    datasets: [{
+      data: [233, 1, 261],
+      backgroundColor: ['#2ec4b6', '#ff6b6b', '#ffd166'],
+      borderWidth: 0, hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: true, position: 'bottom', labels: { color: '#7c85a2', font: { size: 11 } } },
+      tooltip: { backgroundColor: '#22263a', borderColor: '#2e3350', borderWidth: 1 }
+    }
+  }
+});
+
+// ── Búsqueda en tablas ────────────────────────────────────────────────────────
+document.querySelectorAll('.tbl-search').forEach(input => {
+  input.addEventListener('input', () => {
+    const q = input.value.toLowerCase();
+    const tableId = input.dataset.table;
+    const table = document.getElementById(tableId);
+    if (!table) return;
+    const rows = table.querySelectorAll('tbody tr');
+    let visible = 0;
+    rows.forEach(row => {
+      const show = row.textContent.toLowerCase().includes(q);
+      row.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    const countEl = input.parentElement.querySelector('.tbl-count');
+    if (countEl) countEl.textContent = visible + ' registros';
+  });
+});
+</script>
+</body>
+</html>
